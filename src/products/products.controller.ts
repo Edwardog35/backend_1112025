@@ -8,15 +8,15 @@ export class ProductsController {
     
 @Get()
 getProducts(@Query('filter') filter: string){
-    this.productsService.getProducts(filter);
+     return this.productsService.getProducts(filter);
 }
 @Get(':id')
 getProductById(@Param('id') id: string){
-    this.productsService.getProductById(Number(id));
+     return this.productsService.getProductById(Number(id));
 }
 @Post(':id')
 addProductToCart(@Param('id') id: string){
-    this.productsService.addProductToCart(Number(id));
+     return this.productsService.addProductToCart(Number(id));
 }
 
 
