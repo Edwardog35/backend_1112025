@@ -3,10 +3,11 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ProductsModule } from './products/products.module';
 import { CartsModule } from './carts/carts.module';
-import { IntegrantesModule } from './integrantes/integrantes.module';
+import { EquipoModule } from './equipo/equipo.module';
+
 
 @Module({
-  imports: [ProductsModule, CartsModule, IntegrantesModule],
+  imports: [ProductsModule, CartsModule, EquipoModule],
   controllers: [AppController],
   providers: [AppService],
 })
