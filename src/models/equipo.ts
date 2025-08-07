@@ -1,4 +1,4 @@
-import { Integrante } from "./integrante";
+import Integrante from "./integrante";
 
 export default class Equipo{
     nombreEquipo: string;
