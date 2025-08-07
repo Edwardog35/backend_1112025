@@ -34,4 +34,8 @@ export class EquipoService {
   getEquipo = () => {
     return this.equipo;
   };
+
+  getAreas = () => {
+    return this.equipo[0].areas;
+  };
 }
