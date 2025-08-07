@@ -18,22 +18,38 @@ export class EquipoService {
     new IntegranteDTO('Andrea Aravena', '19616827-3', 'Frontend', false, true)
   ];
   
-  equipo: Equipo = new Equipo('Grupo 4', ['Frontend', 'Backend', 'Ux/Ui'], this.integrantes)
+  equipo: Equipo = new Equipo('Grupo 4', ['Frontend', 'Backend', 'Ux/Ui'], this.integrantes);
 
   getByRut = (rut: string) => {
-    return this.integrantes.find((integrante) => integrante.rut === rut);
+    try {
+      return this.integrantes.find((integrante) => integrante.rut === rut);
+    } catch (error) {
+      console.log(error.message);
+    }
   };
 
   getIntegrantes = (area?: string) => {
-    if (area) return this.integrantes.filter((integrante) => integrante.area.toLowerCase() === area.toLowerCase());
-    return this.integrantes;
+    try {
+      if (area) return this.integrantes.filter((integrante) => integrante.area.toLowerCase() === area.toLowerCase());
+      return this.integrantes;
+    } catch (error) {
+      console.log(error.message);
+    }
   };
   
   getEquipo = () => {
-    return this.equipo;
+    try {
+      return this.equipo;
+    } catch (error) {
+      console.log(error.message);
+    }
   };
 
   getAreas = () => {
-    return this.equipo.areas;
+    try {
+      return this.equipo.areas;
+    } catch (error) {
+      console.log(error.message);
+    }
   };
 }

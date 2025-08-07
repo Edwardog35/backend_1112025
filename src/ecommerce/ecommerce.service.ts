@@ -7,7 +7,11 @@ export class EcommerceService {
     ecommerce: Ecommerce = new Ecommerce("asdasdad", "asdasdda", "asdasdads", "asdadsads");
 
     getEcommerce = () => {
-        return this.ecommerce;
+        try {
+            return this.ecommerce;
+        } catch (error) {
+            console.log(error.message);
+        }
     };
 
 };
