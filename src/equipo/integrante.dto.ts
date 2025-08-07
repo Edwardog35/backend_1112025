@@ -1,6 +1,6 @@
 type Area = 'Backend' | 'Frontend' | 'Ux/Ui';
 
-export default class Integrante {
+export default class IntegranteDTO {
    nombre: string;
    rut: string;
    area: Area;
