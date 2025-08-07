@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import Equipo from 'src/models/equipo';
-import Integrante from 'src/models/integrante';
+import Integrante from 'src/equipo/integrante.dto';
 
 @Injectable()
 export class EquipoService {
@@ -15,12 +15,10 @@ export class EquipoService {
     new Integrante('Francisco Herbias', '16015928-6', 'Ux/Ui', false, false),
     new Integrante('Valentina Arriagada', '17959867-1', 'Ux/Ui', false, false),
     new Integrante( 'Bernardette Di Eugenio', '25535210-5', 'Ux/Ui', false, false),
-    new Integrante('Andrea Aravena', '19616827-3', 'Frontend', false, true),
+    new Integrante('Andrea Aravena', '19616827-3', 'Frontend', false, true)
   ];
   
-  equipo: Equipo[] = [
-    new Equipo('Grupo 4', ['Frontend', 'Backend', 'Ux/Ui'], this.integrantes),
-  ];
+  equipo: Equipo = new Equipo('Grupo 4', ['Frontend', 'Backend', 'Ux/Ui'], this.integrantes)
 
   getByRut = (rut: string) => {
     return this.integrantes.find((integrante) => integrante.rut === rut);
@@ -36,6 +34,6 @@ export class EquipoService {
   };
 
   getAreas = () => {
-    return this.equipo[0].areas;
+    return this.equipo.areas;
   };
 }
