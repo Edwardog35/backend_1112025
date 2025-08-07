@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import Equipo from 'src/models/equipo';
-import IntegranteDTO from 'src/equipo/integrante.dto';
+import IntegranteDTO from 'src/equipo/dto/integrante.dto';
+import AreaDTO from './dto/areas.dto';
 
 @Injectable()
 export class EquipoService {
@@ -18,11 +19,22 @@ export class EquipoService {
     new IntegranteDTO('Andrea Aravena', '19616827-3', 'Frontend', false, true)
   ];
   
-  equipo: Equipo = new Equipo('Grupo 4', ['Frontend', 'Backend', 'Ux/Ui'], this.integrantes);
+  equipo: Equipo = new Equipo('Grupo 4', ['Ux/Ui', 'Frontend', 'Backend'], this.integrantes);
 
-  getByRut = (rut: string) => {
+  getEquipo = () => {
     try {
-      return this.integrantes.find((integrante) => integrante.rut === rut);
+      return this.equipo;
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+  
+  getAreas = () => {
+    try {
+      const uxui = this.integrantes.filter(integrante => integrante.area.toLowerCase() === this.equipo.areas[0].toLowerCase());
+      const frontend = this.integrantes.filter(integrante => integrante.area.toLowerCase() === this.equipo.areas[1].toLowerCase());
+      const backend = this.integrantes.filter(integrante => integrante.area.toLowerCase() === this.equipo.areas[2].toLowerCase());
+      return new AreaDTO(uxui, frontend, backend);
     } catch (error) {
       console.log(error.message);
     }
@@ -36,20 +48,13 @@ export class EquipoService {
       console.log(error.message);
     }
   };
-  
-  getEquipo = () => {
+
+  getByRut = (rut: string) => {
     try {
-      return this.equipo;
+      return this.integrantes.find((integrante) => integrante.rut === rut);
     } catch (error) {
       console.log(error.message);
     }
   };
 
-  getAreas = () => {
-    try {
-      return this.equipo.areas;
-    } catch (error) {
-      console.log(error.message);
-    }
-  };
 }
