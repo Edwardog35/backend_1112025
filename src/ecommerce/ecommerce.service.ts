@@ -4,7 +4,7 @@ import Ecommerce from 'src/models/e-commerce';
 @Injectable()
 export class EcommerceService {
 
-    ecommerce: Ecommerce = new Ecommerce("asdasdad", "asdasdda", "asdasdads", "asdadsads");
+    ecommerce: Ecommerce = new Ecommerce("Kids4Kids", "Es una plataforma e-commerce que promueve el consumo responsable mediante la compraventa de ropa infantil de segunda mano", "B2C", ["busqueda facil y organizada", "compra venta rapida y confiable", "tecnologia escalable"]);
 
     getEcommerce = () => {
         try {
