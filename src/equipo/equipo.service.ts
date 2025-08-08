@@ -53,7 +53,7 @@ export class EquipoService {
   getByRut = (rut: string): Integrante | void => {
     try {
       const integrante = this.integrantes.find((integrante) => integrante.rut === rut);
-      if(!integrante) throw new NotFoundException(`Integrante con RUT: ${rut}, no encontrado..`);
+      if(!integrante) throw new NotFoundException(`Integrante con RUT: ${rut}, no existe..`);
       return integrante;
     } catch (error) {
       console.log(error.message);

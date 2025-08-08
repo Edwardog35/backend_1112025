@@ -2,8 +2,11 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
+  const PORT = process.env.PORT ?? 3000;
+  const HOST = process.env.HOST ?? "localhost";
   const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
-  console.log('Escuchando en http://localhost:3000')
+  app.enableCors();
+  await app.listen(PORT);
+  console.log(`Escuchando en http://${HOST}:${PORT}`);
 }
 bootstrap();
