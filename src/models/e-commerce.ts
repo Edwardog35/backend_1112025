@@ -1,9 +1,9 @@
 export default class Ecommerce {
 
-    nombre: string;
-    descripcion: string;
-    tipo: string;
-    objetivos: string[];
+    private nombre: string;
+    private descripcion: string;
+    private tipo: string;
+    private objetivos: string[];
 
     constructor( nombre: string, descripcion: string, tipo: string, objetivos: string[] ) {
         this.nombre = nombre;

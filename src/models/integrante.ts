@@ -2,11 +2,11 @@ type Area = 'Backend' | 'Frontend' | 'Ux/Ui';
 
 export default class IntegranteDTO {
 
-  nombre: string;
+  private nombre: string;
   rut: string;
   area: Area;
-  liderArea: boolean;
-  liderEquipo: boolean;
+  private liderArea: boolean;
+  private liderEquipo: boolean;
 
   constructor( nombre: string, rut: string, area: Area, liderArea: boolean, liderEquipo: boolean ) {
     this.nombre = nombre;

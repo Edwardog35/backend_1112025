@@ -6,7 +6,7 @@ import AreaDTO from './dto/areas.dto';
 @Injectable()
 export class EquipoService {
 
-  integrantes: Integrante[] = [
+  private integrantes: Integrante[] = [
     new Integrante('Eduardo Orellana Gutierrez', '12694312-1', 'Backend', false, false),
     new Integrante('Jose Pablo Lubiano', '15070503-7', 'Backend', false, false),
     new Integrante('Gabriel Jones', '17375400-0', 'Backend', true, false),
@@ -19,7 +19,7 @@ export class EquipoService {
     new Integrante('Andrea Aravena', '19616827-3', 'Frontend', false, true)
   ];
   
-  equipo: EquipoDTO = new EquipoDTO('Grupo 4', ['Ux/Ui', 'Frontend', 'Backend'], this.integrantes);
+  private equipo: EquipoDTO = new EquipoDTO('Grupo 4', ['Ux/Ui', 'Frontend', 'Backend'], this.integrantes);
 
   getEquipo = (): EquipoDTO | undefined => {
     try {
