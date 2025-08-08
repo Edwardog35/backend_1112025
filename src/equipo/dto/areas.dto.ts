@@ -1,12 +1,12 @@
-import IntegranteDTO from "./integrante.dto";
+import Integrante from "../../models/integrante";
 
 export default class AreaDTO {
 
-    UxUi: IntegranteDTO[] = [];
-    Frontend: IntegranteDTO[] = [];
-    Backend: IntegranteDTO[] = [];
+    UxUi: Integrante[] = [];
+    Frontend: Integrante[] = [];
+    Backend: Integrante[] = [];
 
-    constructor(UxUi: IntegranteDTO[] = [], Frontend: IntegranteDTO[] = [], Backend: IntegranteDTO[] = []) {
+    constructor(UxUi: Integrante[] = [], Frontend: Integrante[] = [], Backend: Integrante[] = []) {
         this.UxUi = UxUi;
         this.Frontend = Frontend;
         this.Backend = Backend;
