@@ -1,6 +1,7 @@
 import Integrante from "../../models/integrante";
 
-export default class Equipo{
+export default class EquipoDTO {
+    
     nombreEquipo: string;
     areas: string[];
     integrantes: Integrante[];
