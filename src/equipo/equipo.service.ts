@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import Equipo from 'src/equipo/dto/equipo.dto';
+import EquipoDTO from 'src/equipo/dto/equipo.dto';
 import Integrante from 'src/models/integrante';
 import AreaDTO from './dto/areas.dto';
 
@@ -19,9 +19,9 @@ export class EquipoService {
     new Integrante('Andrea Aravena', '19616827-3', 'Frontend', false, true)
   ];
   
-  equipo: Equipo = new Equipo('Grupo 4', ['Ux/Ui', 'Frontend', 'Backend'], this.integrantes);
+  equipo: EquipoDTO = new EquipoDTO('Grupo 4', ['Ux/Ui', 'Frontend', 'Backend'], this.integrantes);
 
-  getEquipo = (): Equipo | undefined => {
+  getEquipo = (): EquipoDTO | undefined => {
     try {
       return this.equipo;
     } catch (error) {
