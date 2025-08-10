@@ -1,4 +1,4 @@
-type Area = 'Backend' | 'Frontend' | 'Ux/Ui';
+import { Area } from "src/enum/area.enum";
 
 export default class IntegranteDTO {
 

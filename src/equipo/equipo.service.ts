@@ -2,24 +2,25 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import Integrante from 'src/models/integrante';
 import EquipoDTO from 'src/equipo/dto/equipo.dto';
 import AreaDTO from './dto/area.dto';
+import { Area } from 'src/enum/area.enum';
 
 @Injectable()
 export class EquipoService {
 
   private integrantes: Integrante[] = [
-    new Integrante('Eduardo Orellana Gutierrez', '12694312-1', 'Backend', false, false),
-    new Integrante('Jose Pablo Lubiano', '15070503-7', 'Backend', false, false),
-    new Integrante('Gabriel Jones', '17375400-0', 'Backend', true, false),
-    new Integrante('Laury Angulo', '27139293-1', 'Frontend', true, false),
-    new Integrante('Nicole Lagos', '19164989-3', 'Ux/Ui', false, false),
-    new Integrante('Delfina Harms', '17533617-6', 'Ux/Ui', true, false),
-    new Integrante('Francisco Herbias', '16015928-6', 'Ux/Ui', false, false),
-    new Integrante('Valentina Arriagada', '17959867-1', 'Ux/Ui', false, false),
-    new Integrante( 'Bernardette Di Eugenio', '25535210-5', 'Ux/Ui', false, false),
-    new Integrante('Andrea Aravena', '19616827-3', 'Frontend', false, true)
+    new Integrante('Nicole Lagos', '19164989-3', Area.UxUi, false, false),
+    new Integrante('Delfina Harms', '17533617-6', Area.UxUi, true, false),
+    new Integrante('Francisco Herbias', '16015928-6', Area.UxUi, false, false),
+    new Integrante('Valentina Arriagada', '17959867-1', Area.UxUi, false, false),
+    new Integrante( 'Bernardette Di Eugenio', '25535210-5', Area.UxUi, false, false),
+    new Integrante('Laury Angulo', '27139293-1', Area.Frontend, true, false),
+    new Integrante('Andrea Aravena', '19616827-3', Area.Frontend, false, true),
+    new Integrante('Eduardo Orellana Gutierrez', '12694312-1', Area.Backend, false, false),
+    new Integrante('Jose Pablo Lubiano', '15070503-7', Area.Backend, false, false),
+    new Integrante('Gabriel Jones', '17375400-0', Area.Backend, true, false)
   ];
   
-  private equipo: EquipoDTO = new EquipoDTO('Grupo 4', ['Ux/Ui', 'Frontend', 'Backend'], this.integrantes);
+  private equipo: EquipoDTO = new EquipoDTO('Grupo 4', [Area.UxUi, Area.Frontend, Area.Backend], this.integrantes);
 
   getEquipo = (): EquipoDTO | undefined => {
     try {
