@@ -32,6 +32,7 @@ La estructura y funcionalidad del proyecto están diseñadas para ejercitar conc
 ---
 
 ## 📂 Endpoints disponibles
+
 Carts
 Método	Ruta	Descripción
 GET	/carts	Obtiene todos los productos del carrito.
@@ -65,4 +66,5 @@ Buscar integrante por RUT:
 GET http://localhost:3000/equipo/integrantes/15070503-7
 
 ## 📜 Licencia
+
 Este proyecto fue desarrollado con fines académicos como parte del Bootcamp de Desarrollo Backend de la Universidad de Chile.
