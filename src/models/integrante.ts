@@ -1,4 +1,4 @@
-import { Area } from "src/enum/area.enum";
+import { Area } from "../equipo/enum/area.enum";
 
 export default class IntegranteDTO {
 

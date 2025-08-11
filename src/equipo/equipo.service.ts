@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import Integrante from 'src/models/integrante';
 import EquipoDTO from 'src/equipo/dto/equipo.dto';
 import AreaDTO from './dto/area.dto';
-import { Area } from 'src/enum/area.enum';
+import { Area } from './enum/area.enum';
 
 @Injectable()
 export class EquipoService {
