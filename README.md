@@ -49,6 +49,15 @@ GET	/equipo/integrantes/:rut	Busca un integrante por su RUT.
 
 ## 📖 Ejemplos de uso
 
+Filtrar productos:
+GET http://localhost:3000/products?filter=ropa
+
+Obtener producto por ID:
+GET http://localhost:3000/products/2
+
+Agregar producto al carrito:
+POST http://localhost:3000/products/2
+
 Obtener integrantes por área:
 GET http://localhost:3000/equipo/integrantes?area=Backend
 
