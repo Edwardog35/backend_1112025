@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import Ecommerce from 'src/models/e-commerce';
+import Ecommerce from 'src/ecommerce/models/e-commerce.model';
 
 @Injectable()
 export class EcommerceService {

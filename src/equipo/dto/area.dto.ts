@@ -1,4 +1,4 @@
-import Integrante from "../../models/integrante";
+import Integrante from "../models/integrante.model";
 
 export default class AreaDTO {
 

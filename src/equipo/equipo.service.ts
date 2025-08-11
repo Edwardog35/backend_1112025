@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import Integrante from 'src/models/integrante';
+import Integrante from 'src/equipo/models/integrante.model';
 import EquipoDTO from 'src/equipo/dto/equipo.dto';
 import AreaDTO from './dto/area.dto';
 import { Area } from './enum/area.enum';
