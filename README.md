@@ -7,6 +7,7 @@ Fue desarrollado con **NestJS** siguiendo principios de arquitectura modular y b
 
 La aplicación implementa una API REST que expone múltiples recursos relacionados con:
 
+- **Products**: gestión de productos y simulación de agregado al carrito.
 - **Carrito de compras (Carts)**: obtener productos del carrito.
 - **E-commerce (Kids4Kids)**: obtener información general del e-commerce.
 - **Equipo de trabajo**: gestión de integrantes, áreas y búsqueda por RUT.
