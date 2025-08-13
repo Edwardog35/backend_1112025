@@ -10,6 +10,7 @@ export class AppService {
                 <a href="http://localhost:3000/equipo/areas" target="_blank"><button>areas</button></a>
                 <a href="http://localhost:3000/equipo/integrantes" target="_blank"><button>integrantes</button></a>
                 <a href="http://localhost:3000/ecommerce" target="_blank"><button>ecommerce</button></a>
+                <a href="http://localhost:3000/docs" target="_blank"><button>docs</button></a>
               </div>
             </div>`;
   }
