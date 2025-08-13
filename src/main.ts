@@ -9,14 +9,13 @@ async function bootstrap() {
   app.enableCors();
 
   const config = new DocumentBuilder()
-    .setTitle('API Ejercicios')
-    .setDescription('Esta api es de un ejercicio en clases..')
+    .setTitle('API Taller')
+    .setDescription('Esta api es del taller..')
     .setVersion('1.0')
-    .addTag('ejercicio')
+    .addTag('taller')
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, document);
-
 
   await app.listen(PORT);
   console.log(`Escuchando en http://${HOST}:${PORT}`);
