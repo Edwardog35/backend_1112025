@@ -7,7 +7,7 @@ export class AppService {
               <h1>Proyecto backend grupo 4</h1>
               <div style="display: flex; justify-content: center; align-items: center; gap: 4px;">
                 <a href="http://localhost:3000/equipo" target="_blank"><button>equipo</button></a>
-                <a href="http://localhost:3000/equipo/grupo" target="_blank"><button>grupo</button></a>
+                <a href="http://localhost:3000/equipo/areas" target="_blank"><button>areas</button></a>
                 <a href="http://localhost:3000/equipo/integrantes" target="_blank"><button>integrantes</button></a>
                 <a href="http://localhost:3000/ecommerce" target="_blank"><button>ecommerce</button></a>
               </div>
