@@ -2,16 +2,17 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class ProductsService {
+
   getProducts = (filter?: string) => {
     try {
-      if (filter)
-        return `Todos los productos obtenidos por el filter: ${filter}`;
-      return 'Todos los productos';
+      if (!filter) return 'Todos los productos';
+      return `Todos los productos obtenidos por el filter: ${filter}`;
     } catch (error) {
       console.log(error.message);
     }
   }
-  getProductById = (id: number) => {
+
+  getProductById = (id?: number) => {
     try {
       return `producto obtenido por id: ${id}`;
     } catch (error) {
@@ -26,4 +27,5 @@ export class ProductsService {
       console.log(error.message);
     }
   }
+  
 }
