@@ -3,6 +3,14 @@ import { Injectable } from '@nestjs/common';
 @Injectable()
 export class AppService {
   getHello(): string {
-    return 'Proyecto backend grupo 4';
+    return `<div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+              <h1>Proyecto backend grupo 4</h1>
+              <div style="display: flex; justify-content: center; align-items: center; gap: 4px;">
+                <a href="http://localhost:3000/equipo" target="_blank"><button>equipo</button></a>
+                <a href="http://localhost:3000/equipo/grupo" target="_blank"><button>grupo</button></a>
+                <a href="http://localhost:3000/equipo/integrantes" target="_blank"><button>integrantes</button></a>
+                <a href="http://localhost:3000/ecommerce" target="_blank"><button>ecommerce</button></a>
+              </div>
+            </div>`;
   }
-}
+};
