@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { HttpException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import Integrante from 'src/equipo/models/integrante.model';
 import EquipoDTO from 'src/equipo/dto/equipo.dto';
 import AreaDTO from './dto/area.dto';
@@ -26,7 +26,7 @@ export class EquipoService {
     try {
       return this.equipo;
     } catch (error) {
-      console.log(error.message);
+      throw new InternalServerErrorException("Hubo un error en el servidor..");
     }
   };
   
@@ -37,7 +37,7 @@ export class EquipoService {
       const backend = this.integrantes.filter(integrante => integrante.area.toLowerCase() === this.equipo.areas[2].toLowerCase());
       return new AreaDTO(uxui, frontend, backend);
     } catch (error) {
-      console.log(error.message);
+      throw new InternalServerErrorException("Hubo un error en el servidor..");
     }
   };
 
@@ -47,7 +47,8 @@ export class EquipoService {
       if(integrantesFound?.length === 0) throw new NotFoundException(`El area con nombre: ${area}, no existe..`)
       return integrantesFound;
     } catch (error) {
-      console.log(error.message);
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException("Hubo un error en el servidor..");
     }
   };
 
@@ -57,7 +58,8 @@ export class EquipoService {
       if(!integrante) throw new NotFoundException(`Integrante con RUT: ${rut}, no existe..`);
       return integrante;
     } catch (error) {
-      console.log(error.message);
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException("Hubo un error en el servidor..");
     }
   };
 
