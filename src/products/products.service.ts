@@ -9,9 +9,59 @@ export class ProductsService {
   private products: Product[] = [];
 
   constructor() {
-    this.products.push(new Product(this.generarId(), "polera niño", "polera de verano especial para niños de 4 años", "poleras", 2, 10000)),
-    this.products.push(new Product(this.generarId(), "falda niña", "falda de primavera especial para niñas de 3 años", "faldas", 1, 15000)),
-    this.products.push(new Product(this.generarId(), "buzo niño/a", "buzo especial para niños de 3-5 años, toda temporada", "buzos", 3, 20000))
+    this.products.push(new Product(
+      this.generarId(),
+      "chaqueta invierno niño",
+      "Chaqueta térmica impermeable para niños de 5 a 7 años, con forro polar interior y capucha desmontable.",
+      "chaquetas",
+      4,
+      35000
+      )
+    );
+
+    this.products.push(new Product(
+      this.generarId(),
+        "pantalón jeans niña",
+        "Jeans elasticados para niñas de 6 a 8 años, corte slim fit, color azul oscuro.",
+        "pantalones",
+        6,
+        22000
+      )
+    );
+
+    this.products.push(
+      new Product(
+        this.generarId(),
+        "zapatillas deportivas unisex",
+        "Zapatillas deportivas livianas, con suela antideslizante y ventilación, tallas 28 a 33.",
+        "zapatillas",
+        10,
+        28000
+      )
+    );
+
+    this.products.push(
+      new Product(
+        this.generarId(),
+        "polerón niño",
+        "Polerón de algodón con cierre frontal y bolsillos, ideal para días fríos de otoño e invierno.",
+        "polerones",
+        5,
+        18000
+      )
+    );
+
+    this.products.push(
+      new Product(
+        this.generarId(),
+        "vestido niña verano",
+        "Vestido de algodón fresco, estampado floral, ideal para niñas de 3 a 5 años en días soleados.",
+        "vestidos",
+        3,
+        25000
+      )
+    );
+
   };
 
   private generarId = (): number => {
