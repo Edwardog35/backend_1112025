@@ -1,7 +1,7 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { EquipoService } from './equipo.service';
-import EquipoDTO from './dto/equipo.dto';
-import AreaDTO from './dto/area.dto';
+import EquipoDTO from './dtos/equipo.dto';
+import AreaDTO from './dtos/area.dto';
 import Integrante from './models/integrante.model';
 import { ApiResponse } from '@nestjs/swagger';
 
@@ -12,27 +12,27 @@ export class EquipoController {
 
   @ApiResponse({ status: 200, description: "Obtiene el equipo" })
   @Get()
-  getEquipo(): EquipoDTO | undefined {
+  getEquipo(): EquipoDTO {
     return this.equipoService.getEquipo();
   }
 
   @ApiResponse({ status: 200, description: "Obtiene las Areas" })
   @Get('areas')
-  getAreas(): AreaDTO | undefined {
+  getAreas(): AreaDTO {
     return this.equipoService.getAreas();
   };
 
   @ApiResponse({ status: 200, description: "Obtiene el equipo" })
   @ApiResponse({ status: 404, description: "Esa area no existe" })
   @Get('integrantes')
-  getIntegrantes(@Query('area') area?: string): Integrante[] | void { 
+  getIntegrantes(@Query('area') area?: string): Integrante[] { 
     return this.equipoService.getIntegrantes(area);
   }
 
   @ApiResponse({ status: 200, description: "Obtiene el detalle de un integrante" })
   @ApiResponse({ status: 404, description: "El integrante con ese rut no existe" })
   @Get('integrantes/:rut')
-  getByRut(@Param('rut') rut: string): Integrante | void {
+  getByRut(@Param('rut') rut: string): Integrante {
     return this.equipoService.getByRut(rut);
   }
 

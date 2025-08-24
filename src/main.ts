@@ -13,7 +13,7 @@ async function bootstrap() {
   const config = new DocumentBuilder()
     .setTitle('API Taller')
     .setDescription('Esta api es del taller..')
-    .setVersion('1.0')
+    .setVersion('1.0.1')
     .addTag('taller')
     .build();
   const document = SwaggerModule.createDocument(app, config);

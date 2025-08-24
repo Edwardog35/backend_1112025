@@ -1,7 +1,7 @@
 import { HttpException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import Integrante from 'src/equipo/models/integrante.model';
-import EquipoDTO from 'src/equipo/dto/equipo.dto';
-import AreaDTO from './dto/area.dto';
+import EquipoDTO from 'src/equipo/dtos/equipo.dto';
+import AreaDTO from './dtos/area.dto';
 import { Area } from './enum/area.enum';
 
 @Injectable()
@@ -22,7 +22,7 @@ export class EquipoService {
   
   private equipo: EquipoDTO = new EquipoDTO('Grupo 4', [Area.UxUi, Area.Frontend, Area.Backend], this.integrantes);
 
-  getEquipo = (): EquipoDTO | undefined => {
+  getEquipo = (): EquipoDTO => {
     try {
       return this.equipo;
     } catch (error) {
@@ -30,7 +30,7 @@ export class EquipoService {
     }
   };
   
-  getAreas = (): AreaDTO | undefined => {
+  getAreas = (): AreaDTO => {
     try {
       const uxui = this.integrantes.filter(integrante => integrante.area.toLowerCase() === this.equipo.areas[0].toLowerCase());
       const frontend = this.integrantes.filter(integrante => integrante.area.toLowerCase() === this.equipo.areas[1].toLowerCase());
@@ -41,7 +41,7 @@ export class EquipoService {
     }
   };
 
-  getIntegrantes = (area?: string): Integrante[] | void => {
+  getIntegrantes = (area?: string): Integrante[] => {
     try { 
       const integrantesFound = area ? this.integrantes.filter((integrante) => integrante.area.toLowerCase() === area.toLowerCase()) : this.integrantes;
       if(integrantesFound?.length === 0) throw new NotFoundException(`El area con nombre: ${area}, no existe..`)
@@ -52,7 +52,7 @@ export class EquipoService {
     }
   };
 
-  getByRut = (rut: string): Integrante | void => {
+  getByRut = (rut: string): Integrante => {
     try {
       const integrante = this.integrantes.find((integrante) => integrante.rut === rut);
       if(!integrante) throw new NotFoundException(`Integrante con RUT: ${rut}, no existe..`);
