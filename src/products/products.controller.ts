@@ -47,10 +47,10 @@ export class ProductsController {
      };
 
      @ApiResponse({ status: 200, description: "Producto agregado al carrito por el id.." })
-     @ApiResponse({ status: 404, description: "Ese producto no existe.." })
-     @Post(':id')
-     addProductToCart(@Param('id') id: string) {
-          return this.productsService.addProductToCart(Number(id));
+     @ApiResponse({ status: 404, description: "Ese producto o carrito no existe.." })
+     @Post(':pid/carts/:cid')
+     addProductToCart(@Param('pid') pid: string, @Param('cid') cid: string) {
+          return this.productsService.addProductToCart(+pid, +cid);
      }
 
 }

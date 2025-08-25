@@ -1,14 +1,18 @@
-import { BadRequestException, HttpException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, HttpException, Injectable, InternalServerErrorException, NotFoundException, Inject, forwardRef } from '@nestjs/common';
 import Product from './models/product.model';
 import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
+import { CartsService } from 'src/carts/carts.service';
+import Cart from 'src/carts/models/cart.model';
 
 @Injectable()
 export class ProductsService {
 
   private products: Product[] = [];
 
-  constructor() {
+  constructor( 
+    @Inject(forwardRef(() => CartsService))
+    private readonly cartService: CartsService ) {
     this.products.push(new Product(
       this.generarId(),
       "chaqueta invierno niño",
@@ -147,12 +151,27 @@ export class ProductsService {
     }
   };
 
-  addProductToCart = (id: number) => {
+  addProductToCart = (pid: number, cid: number): Cart => {
     try {
-      return `Producto con id: ${id} fue agregado al carrito`;
+      const product = this.getProductById(pid);
+      if(!product) throw new NotFoundException("Ese producto no existe..");
+      const cart = this.cartService.getCartById(cid);
+      if(!cart) throw new NotFoundException("Ese carrito no existe..");
+      const newProduct = { id: product.id, name: product.name, description: product.descripction, category: product.category, quantity: 1, price: product.price };
+      const productFounded = cart.products.find(product => product.id === pid);
+      if(productFounded) {
+        productFounded.quantity++
+      } else {
+        cart.products.push(newProduct);
+      }
+      const cartTotal = cart.products.reduce((acc, product) => {
+        return acc + (product.price * product.quantity);
+      }, 0);
+      cart.total = cartTotal;
+      return cart;
     } catch (error) {
-      console.log(error.message);
+      if(error instanceof HttpException) throw error;
+      throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   }
-  
 }
