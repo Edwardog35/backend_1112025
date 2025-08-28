@@ -27,13 +27,6 @@ export class CartsController {
         return this.cartsService.createCart();
     };
 
-    @ApiResponse({ status: 200, description: "Producto rebajado del carrito.." })
-    @ApiResponse({ status: 404, description: "Ese carrito o producto no existe.." })
-    @Delete(':cid/products/:pid')
-    deleteProductFromCart(@Param('cid') cid: string, @Param('pid') pid: string) {
-        return this.cartsService.deleteProductFromCart(+cid, +pid);
-    };
-
     @ApiResponse({ status: 200, description: "Carrito eliminado por el id.." })
     @ApiResponse({ status: 404, description: "Ese carrito no existe.." })
     @Delete(':id')

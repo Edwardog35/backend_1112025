@@ -2,17 +2,13 @@ import { BadRequestException, HttpException, Injectable, InternalServerErrorExce
 import Product from './models/product.model';
 import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
-import { CartsService } from 'src/carts/carts.service';
-import Cart from 'src/carts/models/cart.model';
 
 @Injectable()
 export class ProductsService {
 
   private products: Product[] = [];
 
-  constructor( 
-    @Inject(forwardRef(() => CartsService))
-    private readonly cartService: CartsService ) {
+  constructor() {
     this.products.push(new Product(
       this.generarId(),
       "chaqueta invierno niño",
@@ -63,6 +59,61 @@ export class ProductsService {
         "vestidos",
         3,
         25000
+      )
+    );
+
+    this.products.push(
+      new Product(
+        this.generarId(),
+        "camisa manga larga niño",
+        "Camisa de algodón 100%, color celeste, con botones al frente y bolsillo lateral.",
+        "camisas",
+        7,
+        21000
+      )
+    );
+
+    this.products.push(
+      new Product(
+        this.generarId(),
+        "falda plisada niña",
+        "Falda plisada en tela ligera, color rosado pastel, con elástico ajustable en la cintura.",
+        "faldas",
+        4,
+        19000
+      )
+    );
+
+    this.products.push(
+      new Product(
+        this.generarId(),
+        "buzo deportivo unisex",
+        "Conjunto deportivo de dos piezas (chaqueta + pantalón), material respirable, ideal para actividad física.",
+        "buzos",
+        8,
+        30000
+      )
+    );
+
+    this.products.push(
+      new Product(
+        this.generarId(),
+        "chaqueta jeans niña",
+        "Chaqueta de mezclilla clásica, resistente y con bolsillos frontales, tallas 6 a 10 años.",
+        "chaquetas",
+        5,
+        27000
+      )
+    );
+
+    this.products.push(
+      new Product(
+        this.generarId(),
+        "sandalias verano unisex",
+        "Sandalias cómodas con ajuste de velcro, suela antideslizante, disponibles en tallas 25 a 30.",
+        "sandalias",
+        12,
+        15000
       )
     );
 
@@ -138,6 +189,18 @@ export class ProductsService {
     }
   };
 
+  changeOutstanding = (id: number): Product => {
+    try {
+      let product = this.getProductById(id);
+      if(!product) throw new NotFoundException("Ese producto no existe..");
+      product.outstanding = !product.outstanding
+      return product;
+    } catch (error) {
+      if(error instanceof HttpException) throw error;
+      throw new InternalServerErrorException("Hubo un error en el backend..");
+    }
+  };
+
   deleteProduct = (id: number): Product => {
     try {
       const product = this.getProductById(id);
@@ -151,27 +214,4 @@ export class ProductsService {
     }
   };
 
-  addProductToCart = (pid: number, cid: number): Cart => {
-    try {
-      const product = this.getProductById(pid);
-      if(!product) throw new NotFoundException("Ese producto no existe..");
-      const cart = this.cartService.getCartById(cid);
-      if(!cart) throw new NotFoundException("Ese carrito no existe..");
-      const newProduct = { id: product.id, name: product.name, description: product.descripction, category: product.category, quantity: 1, price: product.price };
-      const productFounded = cart.products.find(product => product.id === pid);
-      if(productFounded) {
-        productFounded.quantity++
-      } else {
-        cart.products.push(newProduct);
-      }
-      const cartTotal = cart.products.reduce((acc, product) => {
-        return acc + (product.price * product.quantity);
-      }, 0);
-      cart.total = cartTotal;
-      return cart;
-    } catch (error) {
-      if(error instanceof HttpException) throw error;
-      throw new InternalServerErrorException("Hubo un error en el backend..");
-    }
-  }
 }

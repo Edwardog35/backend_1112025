@@ -39,18 +39,18 @@ export class ProductsController {
           return this.productsService.updateProduct(+id, updateProductDto);
      };
 
+     @ApiResponse({ status: 200, description: "Producto modificado por el id.." })
+     @ApiResponse({ status: 404, description: "Ese producto no existe.." })
+     @Patch('outstanding/:id')
+     changeOutstanding(@Param('id') id: string) {
+          return this.productsService.changeOutstanding(+id);
+     };
+
      @ApiResponse({ status: 200, description: "Producto eliminado por el id.." })
      @ApiResponse({ status: 404, description: "Ese producto no existe.." })
      @Delete(':id')
      deleteProduct(@Param('id') id: string) {
           return this.productsService.deleteProduct(+id);
      };
-
-     @ApiResponse({ status: 200, description: "Producto agregado al carrito por el id.." })
-     @ApiResponse({ status: 404, description: "Ese producto o carrito no existe.." })
-     @Post(':pid/carts/:cid')
-     addProductToCart(@Param('pid') pid: string, @Param('cid') cid: string) {
-          return this.productsService.addProductToCart(+pid, +cid);
-     }
 
 }
