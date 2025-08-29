@@ -6,6 +6,7 @@ import { CartsModule } from './carts/carts.module';
 import { EquipoModule } from './equipo/equipo.module';
 import { PurchasesModule } from './purchases/purchases.module';
 import { EcommerceModule } from './ecommerce/ecommerce.module';
+import { HomeModule } from './home/home.module';
 
 async function bootstrap() {
   // Variables
@@ -26,11 +27,13 @@ async function bootstrap() {
   const documentProducts = SwaggerModule.createDocument(app, config, { include: [ProductsModule] });
   const documentCarts = SwaggerModule.createDocument(app, config, { include: [CartsModule] });
   const documentPurchases = SwaggerModule.createDocument(app, config, { include: [PurchasesModule] });
+  const documentHome = SwaggerModule.createDocument(app, config, { include: [HomeModule] });
   SwaggerModule.setup('docs/ecommerce', app, documentEcommerce);
   SwaggerModule.setup('docs/equipo', app, documentEquipo);
   SwaggerModule.setup('docs/products', app, documentProducts);
   SwaggerModule.setup('docs/carts', app, documentCarts);
   SwaggerModule.setup('docs/purchases', app, documentPurchases);
+  SwaggerModule.setup('docs/home', app, documentHome);
   // Listen
   await app.listen(PORT);
   console.log(`Escuchando en http://${HOST}:${PORT}`);
