@@ -38,7 +38,7 @@ export class PurchasesService {
     deleteProductFromCart = (cid: number, pid: number) => {
         try {
             let cart = this.cartService.getCartById(cid);
-            const product = this.productsService.getProductById(pid);
+            this.productsService.getProductById(pid);
             const productFounded = cart.products.find(product => product.id === pid);
             if(!productFounded) throw new NotFoundException("Ese producto no existe en el carrito..");
             if(productFounded.quantity === 1) {
