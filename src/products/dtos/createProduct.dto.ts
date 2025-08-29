@@ -17,4 +17,8 @@ export default class CreateProductDto {
     @ApiProperty({ description: "precio del producto", example: 25000, minimum: 100 })
     price: number;
 
+    @ApiProperty({description: "producto destacado", example: false})
+    outstanding: boolean; // agregue la propiedad outstanding
+
+
 };

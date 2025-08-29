@@ -15,6 +15,7 @@ export default class Product {
         category: string,
         quantity: number,
         price: number,
+        outstanding: boolean // agregue la propiedad outstanding al constructor
     ) {
         this.id = id;
         this.name = name.toLowerCase().trim();
@@ -22,7 +23,7 @@ export default class Product {
         this.category = category.toLowerCase().trim();
         this.quantity = Number(quantity);
         this.price = Number(price);
-        this.outstanding = false;
+        this.outstanding = outstanding;
     };
 
 };

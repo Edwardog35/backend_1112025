@@ -6,7 +6,7 @@ import UpdateProductDto from './dtos/updateProduct.dto';
 @Injectable()
 export class ProductsService {
 
-  private products: Product[] = [];
+  products: Product[] = [];
 
   constructor() {
     this.products.push(new Product(
@@ -15,7 +15,8 @@ export class ProductsService {
       "Chaqueta térmica impermeable para niños de 5 a 7 años, con forro polar interior y capucha desmontable.",
       "chaquetas",
       4,
-      35000
+      35000,
+      true
       )
     );
 
@@ -25,7 +26,8 @@ export class ProductsService {
         "Jeans elasticados para niñas de 6 a 8 años, corte slim fit, color azul oscuro.",
         "pantalones",
         6,
-        22000
+        22000,
+        true
       )
     );
 
@@ -36,7 +38,8 @@ export class ProductsService {
         "Zapatillas deportivas livianas, con suela antideslizante y ventilación, tallas 28 a 33.",
         "zapatillas",
         10,
-        28000
+        28000,
+        true
       )
     );
 
@@ -47,7 +50,8 @@ export class ProductsService {
         "Polerón de algodón con cierre frontal y bolsillos, ideal para días fríos de otoño e invierno.",
         "polerones",
         5,
-        18000
+        18000,
+        false
       )
     );
 
@@ -58,7 +62,8 @@ export class ProductsService {
         "Vestido de algodón fresco, estampado floral, ideal para niñas de 3 a 5 años en días soleados.",
         "vestidos",
         3,
-        25000
+        25000,
+        false
       )
     );
 
@@ -69,7 +74,8 @@ export class ProductsService {
         "Camisa de algodón 100%, color celeste, con botones al frente y bolsillo lateral.",
         "camisas",
         7,
-        21000
+        21000,
+        false
       )
     );
 
@@ -80,7 +86,8 @@ export class ProductsService {
         "Falda plisada en tela ligera, color rosado pastel, con elástico ajustable en la cintura.",
         "faldas",
         4,
-        19000
+        19000,
+        false
       )
     );
 
@@ -91,7 +98,8 @@ export class ProductsService {
         "Conjunto deportivo de dos piezas (chaqueta + pantalón), material respirable, ideal para actividad física.",
         "buzos",
         8,
-        30000
+        30000,
+        false
       )
     );
 
@@ -102,7 +110,8 @@ export class ProductsService {
         "Chaqueta de mezclilla clásica, resistente y con bolsillos frontales, tallas 6 a 10 años.",
         "chaquetas",
         5,
-        27000
+        27000,
+        false
       )
     );
 
@@ -113,7 +122,8 @@ export class ProductsService {
         "Sandalias cómodas con ajuste de velcro, suela antideslizante, disponibles en tallas 25 a 30.",
         "sandalias",
         12,
-        15000
+        15000,
+        false
       )
     );
 
@@ -163,7 +173,8 @@ export class ProductsService {
         createProductDto.descripction,
         createProductDto.category,
         createProductDto.quantity,
-        createProductDto.price
+        createProductDto.price,
+        createProductDto.outstanding
       );
       this.products.push(newProduct);
       return newProduct;
