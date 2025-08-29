@@ -5,6 +5,7 @@ import { ProductsModule } from './products/products.module';
 import { CartsModule } from './carts/carts.module';
 import { EquipoModule } from './equipo/equipo.module';
 import { PurchasesModule } from './purchases/purchases.module';
+import { EcommerceModule } from './ecommerce/ecommerce.module';
 
 async function bootstrap() {
   // Variables
@@ -20,10 +21,12 @@ async function bootstrap() {
     .setVersion('1.0.1')
     .addTag('Taller:')
     .build();
+  const documentEcommerce = SwaggerModule.createDocument(app, config, { include: [EcommerceModule] });
   const documentEquipo = SwaggerModule.createDocument(app, config, { include: [EquipoModule] });
   const documentProducts = SwaggerModule.createDocument(app, config, { include: [ProductsModule] });
   const documentCarts = SwaggerModule.createDocument(app, config, { include: [CartsModule] });
   const documentPurchases = SwaggerModule.createDocument(app, config, { include: [PurchasesModule] });
+  SwaggerModule.setup('docs/ecommerce', app, documentEcommerce);
   SwaggerModule.setup('docs/equipo', app, documentEquipo);
   SwaggerModule.setup('docs/products', app, documentProducts);
   SwaggerModule.setup('docs/carts', app, documentCarts);

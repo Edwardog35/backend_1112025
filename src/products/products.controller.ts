@@ -10,8 +10,8 @@ export class ProductsController {
 
      constructor( private readonly productsService: ProductsService ){};
     
-     @ApiResponse({ status: 200, description: "Todos los productos.." })
-     @ApiResponse({ status: 404, description: "Esa categoria no existe.." })
+     @ApiResponse({ status: 200, description: "Todos los productos" })
+     @ApiResponse({ status: 404, description: "Esa categoria no existe" })
      @ApiQuery({ name: 'category', required: false, type: String, description: 'Categoría del producto (opcional)', example: "chaquetas" })
      @ApiOperation({ summary: "Muestra los productos", description: "Muestra los productos pudiendo filtrar por la categoria" })
      @Get()
@@ -19,8 +19,8 @@ export class ProductsController {
           return this.productsService.getProducts(category);
      }
      
-     @ApiResponse({ status: 200, description: "Producto obtenido por el id.." })
-     @ApiResponse({ status: 404, description: "Ese producto no existe.." })
+     @ApiResponse({ status: 200, description: "Producto obtenido por el id" })
+     @ApiResponse({ status: 404, description: "Ese producto no existe" })
      @ApiParam({ name: 'id', description: "id del producto", example: 1 })
      @ApiOperation({ summary: "Muestra un producto", description: "Muestra el detalle de un producto por el id" })
      @Get(':id')
@@ -28,8 +28,8 @@ export class ProductsController {
           return this.productsService.getProductById(Number(id));
      }
 
-     @ApiResponse({ status: 200, description: "Producto creado con exito.." })
-     @ApiResponse({ status: 400, description: "Ese producto con ese nombre ya existe.." })
+     @ApiResponse({ status: 200, description: "Producto creado con exito" })
+     @ApiResponse({ status: 400, description: "Ese producto con ese nombre ya existe" })
      @ApiBody({ type: CreateProductDto })
      @ApiOperation({ summary: "Crea un producto", description: "Permite crear un producto ingresando los datos en el body" })
      @Post()
@@ -37,8 +37,8 @@ export class ProductsController {
           return this.productsService.createProduct(createProductDto);
      };
 
-     @ApiResponse({ status: 200, description: "Producto modificado por el id.." })
-     @ApiResponse({ status: 404, description: "Ese producto no existe.." })
+     @ApiResponse({ status: 200, description: "Producto modificado por el id" })
+     @ApiResponse({ status: 404, description: "Ese producto no existe" })
      @ApiParam({ name: 'id', description: "id del producto", example: 11 })
      @ApiBody({ type: UpdateProductDto })
      @ApiOperation({ summary: "Modifica un producto", description: "Permite modificar un producto ingresando los datos en el body y el id en el param" })
@@ -47,8 +47,8 @@ export class ProductsController {
           return this.productsService.updateProduct(+id, updateProductDto);
      };
 
-     @ApiResponse({ status: 200, description: "Producto modificado por el id.." })
-     @ApiResponse({ status: 404, description: "Ese producto no existe.." })
+     @ApiResponse({ status: 200, description: "Producto modificado por el id" })
+     @ApiResponse({ status: 404, description: "Ese producto no existe" })
      @ApiParam({ name: 'id', description: "id del producto", example: 1 })
      @ApiOperation({ summary: "Modifica un producto", description: "Permite colocar un producto como destacado o no destacado" })
      @Patch('outstanding/:id')
@@ -56,8 +56,8 @@ export class ProductsController {
           return this.productsService.changeOutstanding(+id);
      };
 
-     @ApiResponse({ status: 200, description: "Producto eliminado por el id.." })
-     @ApiResponse({ status: 404, description: "Ese producto no existe.." })
+     @ApiResponse({ status: 200, description: "Producto eliminado por el id" })
+     @ApiResponse({ status: 404, description: "Ese producto no existe" })
      @ApiParam({ name: 'id', description: "id del producto", example: 1 })
      @ApiOperation({ summary: "Elimina un producto", description: "Permite Eliminar un producto por el id" })
      @Delete(':id')

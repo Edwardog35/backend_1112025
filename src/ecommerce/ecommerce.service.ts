@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import Ecommerce from 'src/ecommerce/models/e-commerce.model';
 
 @Injectable()
@@ -10,7 +10,7 @@ export class EcommerceService {
         try {
             return this.ecommerce;
         } catch (error) {
-            console.log(error.message);
+            throw new InternalServerErrorException("Hubo un error en el backend..");
         }
     };
 
