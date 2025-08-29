@@ -1,6 +1,6 @@
 import { Controller, Delete, Param, Post } from '@nestjs/common';
 import { PurchasesService } from './purchases.service';
-import { ApiResponse } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 
 @Controller('purchases')
 export class PurchasesController {
@@ -10,6 +10,9 @@ export class PurchasesController {
 
     @ApiResponse({ status: 200, description: "Producto agregado al carrito por el id.." })
     @ApiResponse({ status: 404, description: "Ese producto o carrito no existe.." })
+    @ApiParam({ name: 'pid', description: "id del producto", example: 1 })
+    @ApiParam({ name: 'cid', description: "id del carrito", example: 1 })
+    @ApiOperation({ summary: "Agrega un producto al carrito", description: "Agrega un producto especifico por el id,  a un carrito especifico por el id" })
     @Post(':pid/:cid')
     addProductToCart(@Param('pid') pid: string, @Param('cid') cid: string) {
         return this.purchasesService.addProductToCart(+pid, +cid);
@@ -17,6 +20,9 @@ export class PurchasesController {
 
     @ApiResponse({ status: 200, description: "Producto rebajado del carrito.." })
     @ApiResponse({ status: 404, description: "Ese carrito o producto no existe.." })
+    @ApiParam({ name: 'cid', description: "id del carrito", example: 1 })
+    @ApiParam({ name: 'pid', description: "id del producto", example: 1 })
+    @ApiOperation({ summary: "Elimina un producto del carrito", description: "Elimina o rebaja en 1 la cantidad de un producto especifico por el id, en un  un producto especifico por el id,  a un carrito especifico por el id" })
     @Delete(':cid/:pid')
     deleteProductFromCart(@Param('cid') cid: string, @Param('pid') pid: string) {
         return this.purchasesService.deleteProductFromCart(+cid, +pid);

@@ -1,6 +1,10 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { ProductsModule } from './products/products.module';
+import { CartsModule } from './carts/carts.module';
+import { EquipoModule } from './equipo/equipo.module';
+import { PurchasesModule } from './purchases/purchases.module';
 
 async function bootstrap() {
   // Variables
@@ -14,10 +18,16 @@ async function bootstrap() {
     .setTitle('API Taller')
     .setDescription('Esta api es del taller..')
     .setVersion('1.0.1')
-    .addTag('taller')
+    .addTag('Taller:')
     .build();
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('docs', app, document);
+  const documentEquipo = SwaggerModule.createDocument(app, config, { include: [EquipoModule] });
+  const documentProducts = SwaggerModule.createDocument(app, config, { include: [ProductsModule] });
+  const documentCarts = SwaggerModule.createDocument(app, config, { include: [CartsModule] });
+  const documentPurchases = SwaggerModule.createDocument(app, config, { include: [PurchasesModule] });
+  SwaggerModule.setup('docs/equipo', app, documentEquipo);
+  SwaggerModule.setup('docs/products', app, documentProducts);
+  SwaggerModule.setup('docs/carts', app, documentCarts);
+  SwaggerModule.setup('docs/purchases', app, documentPurchases);
   // Listen
   await app.listen(PORT);
   console.log(`Escuchando en http://${HOST}:${PORT}`);

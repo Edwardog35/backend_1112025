@@ -1,4 +1,4 @@
-import { BadRequestException, HttpException, Injectable, InternalServerErrorException, NotFoundException, Inject, forwardRef } from '@nestjs/common';
+import { BadRequestException, HttpException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import Product from './models/product.model';
 import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';

@@ -2,19 +2,19 @@ import { ApiProperty } from "@nestjs/swagger";
 
 export default class UpdateProductDto {
 
-   @ApiProperty({ default: "Zapatillas Deportivas" })
+   @ApiProperty({ description: "nombre del producto", example: "Zapatillas Deportivas" })
     name?: string;
 
-    @ApiProperty({ default: "Zapatillas para niños de 6 a 8 años, ideales para correr" })
+    @ApiProperty({ description: "descripcion del producto", example: "Zapatillas para niños de 6 a 8 años, ideales para correr" })
     descripction?: string;
 
-    @ApiProperty({ default: "Zapatillas" })
+    @ApiProperty({ description: "categoria del producto", example: "Zapatillas" })
     category?: string;
 
-    @ApiProperty({ default: 15 })
+    @ApiProperty({ description: "cantidad del producto", example: 15, minimum: 1 })
     quantity?: number;
 
-    @ApiProperty({ default: 35000 })
+    @ApiProperty({ description: "precio del producto", example: 35000, minimum: 1 })
     price?: number;
 
 };

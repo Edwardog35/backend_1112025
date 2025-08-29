@@ -2,22 +2,22 @@ import { ApiProperty } from "@nestjs/swagger";
 
 export default class ProductToCart {
 
-    @ApiProperty({ default: 1 })
+    @ApiProperty({ description: "id del producto", example: 1 })
     id: number;
 
-    @ApiProperty({ default: "chaqueta invierno niño" })
+    @ApiProperty({ description: "nombre del producto", example: "chaqueta invierno niño" })
     name: string;
 
-    @ApiProperty({ default: "Chaqueta térmica impermeable para niños de 5 a 7 años, con forro polar interior y capucha desmontable." })
+    @ApiProperty({ description: "descripcion del producto", example: "Chaqueta térmica impermeable para niños de 5 a 7 años, con forro polar interior y capucha desmontable." })
     description: string;
 
-    @ApiProperty({ default: "chaquetas" })
+    @ApiProperty({ description: "categoria del producto", example: "chaquetas" })
     category: string;
 
-    @ApiProperty({ default: 1 })
+    @ApiProperty({ description: "cantidad del producto", example: 1, minimum: 1, maximum: 1 })
     quantity: number;
 
-    @ApiProperty({ default: 35000 })
+    @ApiProperty({ description: "precio del producto", example: 35000, minimum: 100 })
     price: number;
 
     constructor(

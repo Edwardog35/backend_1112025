@@ -1,11 +1,14 @@
-import { HttpException, Injectable, InternalServerErrorException, NotFoundException, Inject, forwardRef } from '@nestjs/common';
+import { HttpException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import Cart from './models/cart.model';
-import { ProductsService } from 'src/products/products.service';
 
 @Injectable()
 export class CartsService {
 
   private carts: Cart[] = [];
+
+  constructor() {
+    this.carts.push(new Cart(this.generarId()))
+  };
 
   private generarId = (): number => {
     let idMayor = 0;
