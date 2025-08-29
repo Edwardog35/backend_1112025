@@ -24,7 +24,6 @@ export class CartsService {
     try {
       return this.carts;
     } catch (error) {
-      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   };
@@ -46,7 +45,6 @@ export class CartsService {
       this.carts.push(newCart);
       return newCart;
     } catch (error) {
-      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   };
@@ -54,11 +52,9 @@ export class CartsService {
   deleteCart = (id: number): Cart[] => {
     try {
       const cart = this.getCartById(id);
-      if(!cart) throw new NotFoundException("Ese carrito no existe..");
       const cartsFiltered = this.carts.filter(cart => cart.id !== id);
       return cartsFiltered;
     } catch (error) {
-      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   };

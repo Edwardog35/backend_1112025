@@ -176,7 +176,6 @@ export class ProductsService {
   updateProduct = (id: number, updateProductDto: UpdateProductDto): Product => {
     try {
       let product = this.getProductById(id);
-      if(!product) throw new NotFoundException("Ese producto no existe..");
       product.name = updateProductDto.name ?? product.name;
       product.descripction = updateProductDto.descripction ?? product.descripction;
       product.category = updateProductDto.category ?? product.category;
@@ -184,7 +183,6 @@ export class ProductsService {
       product.price = updateProductDto.price ?? product.price;
       return product;
     } catch (error) {
-      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   };
@@ -192,11 +190,9 @@ export class ProductsService {
   changeOutstanding = (id: number): Product => {
     try {
       let product = this.getProductById(id);
-      if(!product) throw new NotFoundException("Ese producto no existe..");
       product.outstanding = !product.outstanding
       return product;
     } catch (error) {
-      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   };
@@ -204,12 +200,10 @@ export class ProductsService {
   deleteProduct = (id: number): Product => {
     try {
       const product = this.getProductById(id);
-      if(!product) throw new NotFoundException("Ese producto no existe..");
       const productDeleted = this.products.filter(product => product.id !== id);
       this.products = productDeleted;
       return product;
     } catch (error) {
-      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   };
