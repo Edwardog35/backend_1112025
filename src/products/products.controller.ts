@@ -4,7 +4,7 @@ import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
 import { ApiBody, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 
-@ApiTags("Documentacion Products:")
+@ApiTags("Documentación Productos:")
 @Controller('products')
 export class ProductsController {
 

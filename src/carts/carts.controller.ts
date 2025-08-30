@@ -3,7 +3,7 @@ import { CartsService } from './carts.service';
 import Cart from './models/cart.model';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 
-@ApiTags("Documentacion Carts:")
+@ApiTags("Documentación Carrito:")
 @Controller('carts')
 export class CartsController {
     constructor(private readonly cartsService: CartsService){}
