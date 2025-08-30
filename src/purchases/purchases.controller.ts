@@ -1,7 +1,8 @@
 import { Controller, Delete, Param, Post } from '@nestjs/common';
 import { PurchasesService } from './purchases.service';
-import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags("Documentacion Purchases:")
 @Controller('purchases')
 export class PurchasesController {
 

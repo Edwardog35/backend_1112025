@@ -1,8 +1,9 @@
 import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import { CartsService } from './carts.service';
 import Cart from './models/cart.model';
-import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags("Documentacion Carts:")
 @Controller('carts')
 export class CartsController {
     constructor(private readonly cartsService: CartsService){}

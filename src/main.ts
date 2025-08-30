@@ -20,14 +20,16 @@ async function bootstrap() {
     .setTitle('API Taller')
     .setDescription('Esta api es del taller..')
     .setVersion('1.0.1')
-    .addTag('Taller:')
+    // .addTag('Taller:')
     .build();
+  // Swagger Config
   const documentEcommerce = SwaggerModule.createDocument(app, config, { include: [EcommerceModule] });
   const documentEquipo = SwaggerModule.createDocument(app, config, { include: [EquipoModule] });
   const documentProducts = SwaggerModule.createDocument(app, config, { include: [ProductsModule] });
   const documentCarts = SwaggerModule.createDocument(app, config, { include: [CartsModule] });
   const documentPurchases = SwaggerModule.createDocument(app, config, { include: [PurchasesModule] });
   const documentHome = SwaggerModule.createDocument(app, config, { include: [HomeModule] });
+  // Swagger Setup
   SwaggerModule.setup('docs/ecommerce', app, documentEcommerce);
   SwaggerModule.setup('docs/equipo', app, documentEquipo);
   SwaggerModule.setup('docs/products', app, documentProducts);

@@ -1,7 +1,8 @@
 import { Controller, Get } from '@nestjs/common';
 import { EcommerceService } from './ecommerce.service';
-import { ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags("Documentacion Ecommerce:")
 @Controller('ecommerce')
 export class EcommerceController {
 

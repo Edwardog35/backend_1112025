@@ -5,6 +5,7 @@ import AreaDTO from './dtos/area.dto';
 import Integrante from './models/integrante.model';
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags("Documentacion Equipo:")
 @Controller('equipo')
 export class EquipoController {
 
