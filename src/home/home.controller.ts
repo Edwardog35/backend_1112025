@@ -30,7 +30,7 @@ export class HomeController {
 
     @ApiResponse({ status: 200, description: "Productos por categoria" })
     @ApiOperation({ summary: "Productos por categoria", description: "Muestra todos los productos de una categoria determinada" })
-    @ApiQuery({ name: 'category', required: false, type: String, description: 'Categoría del producto (opcional)', example: "chaquetas" })
+    @ApiQuery({ name: 'category', required: true, type: String, description: 'Categoría del producto (obligatorio)', example: "chaquetas" })
     @Get('productos-por-categoria')
     productosPorCategoria(@Query('category') category: string) {
         return this.productosPorCategoriaService.productosPorCategoria().filter(product => product.category === category.toLowerCase().trim());
