@@ -12,7 +12,7 @@ export class HomeController {
     @ApiOperation({ summary: "Ultimos productos agregados", description: "Muestra los ultimos 5 productos agregados" })
     @Get('ultimos-productos-agregados')
     ultimosProductosAgregados() {
-        return this.productsService.getProducts().slice(-5);
+        return this.productsService.getProducts().slice(-5).reverse();
     };
 
     @ApiResponse({ status: 200, description: "Productos destacados" })
