@@ -11,8 +11,8 @@ export class ProductsController {
      constructor( private readonly productsService: ProductsService ){};
     
      @ApiResponse({ status: 200, description: "Todos los productos" })
-     @ApiQuery({ name: 'category', required: false, type: String, description: 'Categoría del producto (opcional)', example: "chaquetas" })
-     @ApiQuery({ name: 'outstanding', required: false, type: String, description: 'Producto destacado o no (opcional)', example: "false" })
+     @ApiQuery({ name: 'category', required: false, type: String, description: 'Categoría del producto (opcional)' })
+     @ApiQuery({ name: 'outstanding', required: false, type: String, description: 'Producto destacado o no (opcional)' })
      @ApiOperation({ summary: "Muestra los productos", description: "Muestra los productos pudiendo filtrar por la categoria" })
      @Get()
      getProducts(@Query('category') category?: string, @Query('outstanding') outstanding?: string) {
