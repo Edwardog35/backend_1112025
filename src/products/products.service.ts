@@ -129,14 +129,15 @@ export class ProductsService {
     return idMayor + 1;
   };
 
-  getProducts = (category?: string): Product[] => {
+  getProducts = (category?: string, outstanding?: string): Product[] => {
     try {
-      if (!category || category === null) return this.products;
-      const productosFiltrados = this.products.filter(product => product.category === category.toLowerCase().trim());
-      if(productosFiltrados.length === 0) throw new NotFoundException("Esa categoria no existe..");
-      return productosFiltrados;
+      const outstandingTrue = outstanding?.toLowerCase().trim() === "true" ? true : false;
+      const products = (category && outstanding) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.outstanding === outstandingTrue)
+      : category ? this.products.filter(product => product.category === category.toLowerCase().trim())
+      : outstanding ? this.products.filter(product => product.outstanding === outstandingTrue)
+      : this.products;
+      return products;
     } catch (error) {
-      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   }
