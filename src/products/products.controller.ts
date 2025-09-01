@@ -13,10 +13,11 @@ export class ProductsController {
      @ApiResponse({ status: 200, description: "Todos los productos" })
      @ApiQuery({ name: 'category', required: false, type: String, description: 'Categoría del producto (opcional)' })
      @ApiQuery({ name: 'outstanding', required: false, type: String, description: 'Producto destacado o no (opcional)' })
+     @ApiQuery({ name: 'state', required: false, type: String, description: 'Estado del producto (opcional)' })
      @ApiOperation({ summary: "Muestra los productos", description: "Muestra los productos pudiendo filtrar por la categoria" })
      @Get()
-     getProducts(@Query('category') category?: string, @Query('outstanding') outstanding?: string) {
-          return this.productsService.getProducts(category, outstanding);
+     getProducts(@Query('category') category?: string, @Query('outstanding') outstanding?: string, @Query('state') state?: string) {
+          return this.productsService.getProducts(category, outstanding, state);
      }
      
      @ApiResponse({ status: 200, description: "Producto obtenido por el id" })

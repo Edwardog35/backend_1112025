@@ -1,4 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
+import { State } from "src/products/enums/state.enum";
 
 export default class ProductToCart {
 
@@ -20,12 +21,16 @@ export default class ProductToCart {
     @ApiProperty({ description: "precio del producto", example: 35000, minimum: 100 })
     price: number;
 
+    @ApiProperty({ description: "estado del producto", example: "como nuevo" })
+    state: State;
+
     constructor(
         id: number,
         name: string,
         description: string,
         category: string,
         price: number,
+        state: State
     ) {
         this.id = id;
         this.name = name;
@@ -33,6 +38,7 @@ export default class ProductToCart {
         this.category = category;
         this.quantity = 1;
         this.price = price;
+        this.state = state
     };
 
 };

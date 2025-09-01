@@ -1,4 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
+import { State } from "../enums/state.enum";
 
 export default class CreateProductDto {
 
@@ -16,5 +17,8 @@ export default class CreateProductDto {
 
     @ApiProperty({ description: "precio del producto", example: 25000, minimum: 100 })
     price: number;
+
+    @ApiProperty({ description: "estado del producto", example: "como nuevo" })
+    state: State;
 
 };

@@ -1,3 +1,5 @@
+import { State } from "../enums/state.enum";
+
 export default class Product {
 
     id: number;
@@ -7,6 +9,7 @@ export default class Product {
     quantity: number;
     price: number;
     outstanding: boolean;
+    state: State;
 
     constructor(
         id: number,
@@ -15,6 +18,7 @@ export default class Product {
         category: string,
         quantity: number,
         price: number,
+        state: State
     ) {
         this.id = id;
         this.name = name.toLowerCase().trim();
@@ -23,6 +27,7 @@ export default class Product {
         this.quantity = Number(quantity);
         this.price = Number(price);
         this.outstanding = false;
+        this.state = state;
     };
 
 };

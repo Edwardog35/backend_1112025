@@ -2,6 +2,7 @@ import { BadRequestException, HttpException, Injectable, InternalServerErrorExce
 import Product from './models/product.model';
 import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
+import { State } from './enums/state.enum';
 
 @Injectable()
 export class ProductsService {
@@ -15,7 +16,8 @@ export class ProductsService {
       "Chaqueta térmica impermeable para niños de 5 a 7 años, con forro polar interior y capucha desmontable.",
       "chaquetas",
       4,
-      35000
+      35000,
+      State.likeNew
       )
     );
 
@@ -25,7 +27,8 @@ export class ProductsService {
         "Jeans elasticados para niñas de 6 a 8 años, corte slim fit, color azul oscuro.",
         "pantalones",
         6,
-        22000
+        22000,
+        State.lowUsage
       )
     );
 
@@ -36,7 +39,8 @@ export class ProductsService {
         "Zapatillas deportivas livianas, con suela antideslizante y ventilación, tallas 28 a 33.",
         "zapatillas",
         10,
-        28000
+        28000,
+        State.withOutDetail
       )
     );
 
@@ -47,7 +51,8 @@ export class ProductsService {
         "Polerón de algodón con cierre frontal y bolsillos, ideal para días fríos de otoño e invierno.",
         "polerones",
         5,
-        18000
+        18000,
+        State.likeNew
       )
     );
 
@@ -58,7 +63,8 @@ export class ProductsService {
         "Vestido de algodón fresco, estampado floral, ideal para niñas de 3 a 5 años en días soleados.",
         "vestidos",
         3,
-        25000
+        25000,
+        State.lowUsage
       )
     );
 
@@ -69,7 +75,8 @@ export class ProductsService {
         "Camisa de algodón 100%, color celeste, con botones al frente y bolsillo lateral.",
         "camisas",
         7,
-        21000
+        21000,
+        State.withOutDetail
       )
     );
 
@@ -80,7 +87,8 @@ export class ProductsService {
         "Falda plisada en tela ligera, color rosado pastel, con elástico ajustable en la cintura.",
         "faldas",
         4,
-        19000
+        19000,
+        State.likeNew
       )
     );
 
@@ -91,7 +99,8 @@ export class ProductsService {
         "Conjunto deportivo de dos piezas (chaqueta + pantalón), material respirable, ideal para actividad física.",
         "buzos",
         8,
-        30000
+        30000,
+        State.lowUsage
       )
     );
 
@@ -102,7 +111,8 @@ export class ProductsService {
         "Chaqueta de mezclilla clásica, resistente y con bolsillos frontales, tallas 6 a 10 años.",
         "chaquetas",
         5,
-        27000
+        27000,
+        State.withOutDetail
       )
     );
 
@@ -113,7 +123,8 @@ export class ProductsService {
         "Sandalias cómodas con ajuste de velcro, suela antideslizante, disponibles en tallas 25 a 30.",
         "sandalias",
         12,
-        15000
+        15000,
+        State.likeNew
       )
     );
 
@@ -129,12 +140,16 @@ export class ProductsService {
     return idMayor + 1;
   };
 
-  getProducts = (category?: string, outstanding?: string): Product[] => {
+  getProducts = (category?: string, outstanding?: string, state?: string): Product[] => {
     try {
       const outstandingTrue = outstanding?.toLowerCase().trim() === "true" ? true : false;
-      const products = (category && outstanding) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.outstanding === outstandingTrue)
+      const products = (category && outstanding && state) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.outstanding === outstandingTrue && product.state === state.toLowerCase().trim())
+      : ( category && outstanding ) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.outstanding === outstandingTrue)
+      : ( category && state ) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.state === state.toLowerCase().trim())
+      : ( outstanding && state ) ? this.products.filter(product => product.outstanding === outstandingTrue && product.state === state.toLowerCase().trim())
       : category ? this.products.filter(product => product.category === category.toLowerCase().trim())
       : outstanding ? this.products.filter(product => product.outstanding === outstandingTrue)
+      : state ? this.products.filter(product => product.state === state.toLowerCase().trim())
       : this.products;
       return products;
     } catch (error) {
@@ -164,7 +179,8 @@ export class ProductsService {
         createProductDto.descripction,
         createProductDto.category,
         createProductDto.quantity,
-        createProductDto.price
+        createProductDto.price,
+        createProductDto.state
       );
       this.products.push(newProduct);
       return newProduct;
@@ -182,6 +198,7 @@ export class ProductsService {
       product.category = updateProductDto.category ?? product.category;
       product.quantity = updateProductDto.quantity ?? product.quantity;
       product.price = updateProductDto.price ?? product.price;
+      product.state = updateProductDto.state ?? product.state;
       return product;
     } catch (error) {
       throw new InternalServerErrorException("Hubo un error en el backend..");

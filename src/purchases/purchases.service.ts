@@ -16,7 +16,7 @@ export class PurchasesService {
         try {
             const product = this.productsService.getProductById(pid);
             const cart = this.cartService.getCartById(cid);
-            const newProduct = new ProductToCart( product.id, product.name, product.descripction, product.category, product.price );
+            const newProduct = new ProductToCart( product.id, product.name, product.descripction, product.category, product.price, product.state );
             const productFounded = cart.products.find(product => product.id === pid);
             if(productFounded) {
                 if(productFounded.quantity === product.quantity) throw new BadRequestException("llegaste el maximo de stock disponible..");
