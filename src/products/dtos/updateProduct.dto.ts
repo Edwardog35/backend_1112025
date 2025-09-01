@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { State } from "../enums/state.enum";
+import { Category } from "../enums/category.enum";
 
 export default class UpdateProductDto {
 
@@ -10,7 +11,7 @@ export default class UpdateProductDto {
     descripction?: string;
 
     @ApiProperty({ description: "categoria del producto", example: "Zapatillas" })
-    category?: string;
+    category?: Category;
 
     @ApiProperty({ description: "cantidad del producto", example: 15, minimum: 1 })
     quantity?: number;
