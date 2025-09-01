@@ -3,6 +3,9 @@ import { ProductsService } from './products.service';
 import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
 import { ApiBody, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Outstanding } from './enums/outstanding.enum';
+import { Category } from './enums/category.enum';
+import { State } from './enums/state.enum';
 
 @ApiTags("Documentación Productos:")
 @Controller('products')
@@ -11,9 +14,9 @@ export class ProductsController {
      constructor( private readonly productsService: ProductsService ){};
     
      @ApiResponse({ status: 200, description: "Todos los productos" })
-     @ApiQuery({ name: 'category', required: false, type: String, description: 'Categoría del producto (opcional)' })
-     @ApiQuery({ name: 'outstanding', required: false, type: String, description: 'Producto destacado o no (opcional)' })
-     @ApiQuery({ name: 'state', required: false, type: String, description: 'Estado del producto (opcional)' })
+     @ApiQuery({ name: 'category', required: false, type: String, description: 'Categoría del producto (opcional)', enum: [ Category.category1, Category.category2, Category.category3, Category.category4, Category.category5, Category.category6, Category.category7, Category.category8, Category.category9 ] })
+     @ApiQuery({ name: 'outstanding', required: false, type: String, description: 'Producto destacado o no (opcional)', enum: [ Outstanding.true, Outstanding.false ] })
+     @ApiQuery({ name: 'state', required: false, type: String, description: 'Estado del producto (opcional)', enum: [ State.withOutDetail, State.likeNew, State.lowUsage ] })
      @ApiOperation({ summary: "Muestra los productos", description: "Muestra los productos pudiendo filtrar por la categoria" })
      @Get()
      getProducts(@Query('category') category?: string, @Query('outstanding') outstanding?: string, @Query('state') state?: string) {
