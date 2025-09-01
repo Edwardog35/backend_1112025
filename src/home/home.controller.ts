@@ -34,7 +34,7 @@ export class HomeController {
 
     @ApiResponse({ status: 200, description: "Productos por estado" })
     @ApiOperation({ summary: "Productos por estado", description: "Muestra todos los productos de un estado determinado" })
-    @ApiQuery({ name: 'state', required: true, type: String, description: 'Categoría del producto (obligatorio)', enum: [ "sin detalle", "como nuevo", "poco uso" ] })
+    @ApiQuery({ name: 'state', required: true, type: String, description: 'Estado del producto (obligatorio)', enum: [ "sin detalle", "como nuevo", "poco uso" ] })
     @Get('productos-por-estado')
     productosPorEstado(@Query('state') state: string) {
         return this.productsService.getProducts().filter(product => product.state === state.toLowerCase().trim());
