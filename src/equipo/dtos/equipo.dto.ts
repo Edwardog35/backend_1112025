@@ -1,5 +1,5 @@
 import Integrante from "../models/integrante.model";
-import { Area } from "../enum/area.enum";
+import { Area } from "../enums/area.enum";
 
 export default class EquipoDTO {
     

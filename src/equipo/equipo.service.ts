@@ -2,8 +2,8 @@ import { HttpException, Injectable, InternalServerErrorException, NotFoundExcept
 import Integrante from 'src/equipo/models/integrante.model';
 import EquipoDTO from 'src/equipo/dtos/equipo.dto';
 import AreaDTO from './dtos/area.dto';
-import { Area } from './enum/area.enum';
-import { Rut } from './enum/rut.enum';
+import { Area } from './enums/area.enum';
+import { Rut } from './enums/rut.enum';
 
 @Injectable()
 export class EquipoService {

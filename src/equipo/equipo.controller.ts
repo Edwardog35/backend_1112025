@@ -4,8 +4,8 @@ import EquipoDTO from './dtos/equipo.dto';
 import AreaDTO from './dtos/area.dto';
 import Integrante from './models/integrante.model';
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { Area } from './enum/area.enum';
-import { Rut } from './enum/rut.enum';
+import { Area } from './enums/area.enum';
+import { Rut } from './enums/rut.enum';
 
 @ApiTags("Documentación Equipo:")
 @Controller('equipo')
