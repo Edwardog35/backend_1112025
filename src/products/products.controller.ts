@@ -62,7 +62,7 @@ export class ProductsController {
 
      @ApiResponse({ status: 200, description: "Producto eliminado por el id" })
      @ApiResponse({ status: 404, description: "Ese producto no existe" })
-     @ApiParam({ name: 'id', description: "id del producto", example: 1 })
+     @ApiParam({ name: 'id', description: "id del producto", example: 11 })
      @ApiOperation({ summary: "Elimina un producto", description: "Permite Eliminar un producto por el id" })
      @Delete(':id')
      deleteProduct(@Param('id') id: string) {
