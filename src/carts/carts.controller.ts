@@ -34,7 +34,7 @@ export class CartsController {
 
     @ApiResponse({ status: 200, description: "Carrito eliminado por el id.." })
     @ApiResponse({ status: 404, description: "Ese carrito no existe.." })
-    @ApiParam({ name: 'id', description: "id del carrito", example: 1 })
+    @ApiParam({ name: 'id', description: "id del carrito", example: 2 })
     @ApiOperation({ summary: "Elimina un carrito", description: "Permite eliminar un carrito por el id" })
     @Delete(':id')
     deleteCart(@Param('id') id: string) {
