@@ -43,7 +43,7 @@ export class ProductsController {
 
      @ApiResponse({ status: 200, description: "Producto modificado por el id" })
      @ApiResponse({ status: 404, description: "Ese producto no existe" })
-     @ApiParam({ name: 'id', description: "id del producto", example: 1 })
+     @ApiParam({ name: 'id', description: "id del producto", example: 11 })
      @ApiBody({ type: UpdateProductDto })
      @ApiOperation({ summary: "Modifica un producto", description: "Permite modificar un producto ingresando los datos en el body y el id en el param" })
      @Patch(':id')
