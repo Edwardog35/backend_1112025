@@ -4,6 +4,8 @@ import EquipoDTO from './dtos/equipo.dto';
 import AreaDTO from './dtos/area.dto';
 import Integrante from './models/integrante.model';
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Area } from './enum/area.enum';
+import { Rut } from './enum/rut.enum';
 
 @ApiTags("Documentación Equipo:")
 @Controller('equipo')
@@ -27,7 +29,7 @@ export class EquipoController {
 
   @ApiResponse({ status: 200, description: "Obtiene el equipo" })
   @ApiResponse({ status: 404, description: "Esa area no existe" })
-  @ApiQuery({ name: 'area', description: "Area que se va a buscar", example: "backend" })
+  @ApiQuery({ name: 'area', required: false, description: "Area que se va a buscar", enum: [ Area.UxUi, Area.Frontend, Area.Backend ] })
   @ApiOperation({ summary: "Muestra todos integrantes", description: "Muestra los integrantes y permite filtrar por areas" })
   @Get('integrantes')
   getIntegrantes(@Query('area') area?: string): Integrante[] { 
@@ -36,7 +38,7 @@ export class EquipoController {
 
   @ApiResponse({ status: 200, description: "Obtiene el detalle de un integrante" })
   @ApiResponse({ status: 404, description: "El integrante con ese rut no existe" })
-  @ApiParam({ name: 'rut', description: "Rut del integrante", example: "15070503-7" })
+  @ApiParam({ name: 'rut', required: true, description: "Rut del integrante", enum: [ Rut.rut1, Rut.rut2, Rut.rut3, Rut.rut4, Rut.rut5, Rut.rut6, Rut.rut7, Rut.rut8, Rut.rut9, Rut.rut10 ] })
   @ApiOperation({ summary: "Muestra un integrante", description: "Muestra el detalle de un integrante por el id" })
   @Get('integrantes/:rut')
   getByRut(@Param('rut') rut: string): Integrante {

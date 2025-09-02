@@ -3,21 +3,22 @@ import Integrante from 'src/equipo/models/integrante.model';
 import EquipoDTO from 'src/equipo/dtos/equipo.dto';
 import AreaDTO from './dtos/area.dto';
 import { Area } from './enum/area.enum';
+import { Rut } from './enum/rut.enum';
 
 @Injectable()
 export class EquipoService {
 
   private integrantes: Integrante[] = [
-    new Integrante('Nicole Lagos', '19164989-3', Area.UxUi, false, false),
-    new Integrante('Delfina Harms', '17533617-6', Area.UxUi, true, false),
-    new Integrante('Francisco Herbias', '16015928-6', Area.UxUi, false, false),
-    new Integrante('Valentina Arriagada', '17959867-1', Area.UxUi, false, false),
-    new Integrante( 'Bernardette Di Eugenio', '25535210-5', Area.UxUi, false, false),
-    new Integrante('Laury Angulo', '27139293-1', Area.Frontend, true, false),
-    new Integrante('Andrea Aravena', '19616827-3', Area.Frontend, false, true),
-    new Integrante('Eduardo Orellana Gutierrez', '12694312-1', Area.Backend, false, false),
-    new Integrante('Jose Pablo Lubiano', '15070503-7', Area.Backend, false, false),
-    new Integrante('Gabriel Jones', '17375400-0', Area.Backend, true, false)
+    new Integrante('Nicole Lagos', Rut.rut1, Area.UxUi, false, false),
+    new Integrante('Delfina Harms', Rut.rut2, Area.UxUi, true, false),
+    new Integrante('Francisco Herbias', Rut.rut3, Area.UxUi, false, false),
+    new Integrante('Valentina Arriagada', Rut.rut4, Area.UxUi, false, false),
+    new Integrante( 'Bernardette Di Eugenio', Rut.rut5, Area.UxUi, false, false),
+    new Integrante('Laury Angulo', Rut.rut6, Area.Frontend, true, false),
+    new Integrante('Andrea Aravena', Rut.rut7, Area.Frontend, false, true),
+    new Integrante('Eduardo Orellana', Rut.rut8, Area.Backend, false, false),
+    new Integrante('Jose Pablo Lubiano', Rut.rut9, Area.Backend, false, false),
+    new Integrante('Gabriel Jones', Rut.rut10, Area.Backend, true, false)
   ];
   
   private equipo: EquipoDTO = new EquipoDTO('Grupo 4', [Area.UxUi, Area.Frontend, Area.Backend], this.integrantes);
