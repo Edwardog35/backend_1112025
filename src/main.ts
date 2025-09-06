@@ -15,14 +15,14 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   // Cors
   app.enableCors();
-  // Swagger
+  // Swagger Config
   const config = new DocumentBuilder()
     .setTitle('API Taller')
     .setDescription('Esta api es del taller..')
     .setVersion('1.0.1')
     // .addTag('Taller:')
     .build();
-  // Swagger Config
+  // Swagger Document
   const documentEcommerce = SwaggerModule.createDocument(app, config, { include: [EcommerceModule] });
   const documentEquipo = SwaggerModule.createDocument(app, config, { include: [EquipoModule] });
   const documentProducts = SwaggerModule.createDocument(app, config, { include: [ProductsModule] });
