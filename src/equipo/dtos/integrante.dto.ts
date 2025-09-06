@@ -3,11 +3,11 @@ import { Rut } from "../enums/rut.enum";
 
 export default class IntegranteDTO {
 
-  private nombre: string;
+  nombre: string;
   rut: Rut;
   area: Area;
-  private liderArea: boolean;
-  private liderEquipo: boolean;
+  liderArea: boolean;
+  liderEquipo: boolean;
 
   constructor( nombre: string, rut: Rut, area: Area, liderArea: boolean, liderEquipo: boolean ) {
     this.nombre = nombre;

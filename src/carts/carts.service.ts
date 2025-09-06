@@ -1,13 +1,13 @@
 import { HttpException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import Cart from './models/cart.model';
+import CartDto from './dtos/cart.dto';
 
 @Injectable()
 export class CartsService {
 
-  private carts: Cart[] = [];
+  private carts: CartDto[] = [];
 
   constructor() {
-    this.carts.push(new Cart(this.generarId()))
+    this.carts.push(new CartDto(this.generarId()))
   };
 
   private generarId = (): number => {
@@ -20,7 +20,7 @@ export class CartsService {
     return idMayor + 1;
   };
 
-  getCarts = (): Cart[] => {
+  getCarts = (): CartDto[] => {
     try {
       return this.carts;
     } catch (error) {
@@ -28,7 +28,7 @@ export class CartsService {
     }
   };
 
-  getCartById = (id: number): Cart => {
+  getCartById = (id: number): CartDto => {
     try {
       const cart = this.carts.find(cart => cart.id === id);
       if(!cart) throw new NotFoundException("Ese carrito no existe..");
@@ -39,9 +39,9 @@ export class CartsService {
     }
   };
 
-  createCart = (): Cart => {
+  createCart = (): CartDto => {
     try {
-      const newCart = new Cart(this.generarId());
+      const newCart = new CartDto(this.generarId());
       this.carts.push(newCart);
       return newCart;
     } catch (error) {
@@ -49,7 +49,7 @@ export class CartsService {
     }
   };
 
-  deleteCart = (id: number): Cart[] => {
+  deleteCart = (id: number): CartDto[] => {
     try {
       const cart = this.getCartById(id);
       const cartsFiltered = this.carts.filter(cart => cart.id !== id);

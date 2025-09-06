@@ -1,12 +1,12 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
-import Ecommerce from 'src/ecommerce/models/e-commerce.model';
+import EcommerceDto from './dtos/e-commerce.dto';
 
 @Injectable()
 export class EcommerceService {
 
-    private ecommerce: Ecommerce = new Ecommerce("Kids4Kids", "Es una plataforma e-commerce que promueve el consumo responsable mediante la compraventa de ropa infantil de segunda mano", "B2C", ["busqueda facil y organizada", "compra venta rapida y confiable", "tecnologia escalable"]);
+    private ecommerce: EcommerceDto = new EcommerceDto("Kids4Kids", "Es una plataforma e-commerce que promueve el consumo responsable mediante la compraventa de ropa infantil de segunda mano", "B2C", ["busqueda facil y organizada", "compra venta rapida y confiable", "tecnologia escalable"]);
 
-    getEcommerce = () => {
+    getEcommerce = (): EcommerceDto => {
         try {
             return this.ecommerce;
         } catch (error) {

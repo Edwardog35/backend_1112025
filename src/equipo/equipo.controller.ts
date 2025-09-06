@@ -2,7 +2,7 @@ import { Controller, Get, Param, Query } from '@nestjs/common';
 import { EquipoService } from './equipo.service';
 import EquipoDTO from './dtos/equipo.dto';
 import AreaDTO from './dtos/area.dto';
-import Integrante from './models/integrante.model';
+import IntegranteDto from './dtos/integrante.dto';
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Area } from './enums/area.enum';
 import { Rut } from './enums/rut.enum';
@@ -32,7 +32,7 @@ export class EquipoController {
   @ApiQuery({ name: 'area', required: false, description: "Area que se va a buscar", enum: [ Area.UxUi, Area.Frontend, Area.Backend ] })
   @ApiOperation({ summary: "Muestra todos integrantes", description: "Muestra los integrantes y permite filtrar por areas" })
   @Get('integrantes')
-  getIntegrantes(@Query('area') area?: string): Integrante[] { 
+  getIntegrantes(@Query('area') area?: string): IntegranteDto[] { 
     return this.equipoService.getIntegrantes(area);
   }
 
@@ -41,7 +41,7 @@ export class EquipoController {
   @ApiParam({ name: 'rut', required: true, description: "Rut del integrante", enum: [ Rut.rut1, Rut.rut2, Rut.rut3, Rut.rut4, Rut.rut5, Rut.rut6, Rut.rut7, Rut.rut8, Rut.rut9, Rut.rut10 ] })
   @ApiOperation({ summary: "Muestra un integrante", description: "Muestra el detalle de un integrante por el id" })
   @Get('integrantes/:rut')
-  getByRut(@Param('rut') rut: string): Integrante {
+  getByRut(@Param('rut') rut: string): IntegranteDto {
     return this.equipoService.getByRut(rut);
   }
 

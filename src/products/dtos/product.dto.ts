@@ -1,7 +1,7 @@
 import { Category } from "../enums/category.enum";
 import { State } from "../enums/state.enum";
 
-export default class Product {
+export default class ProductDto {
 
     id: number;
     name: string;

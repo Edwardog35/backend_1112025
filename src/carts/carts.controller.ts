@@ -1,6 +1,6 @@
-import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import { CartsService } from './carts.service';
-import Cart from './models/cart.model';
+import CartDto from './dtos/cart.dto';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 
 @ApiTags("Documentación Carrito:")
@@ -11,7 +11,7 @@ export class CartsController {
     @ApiResponse({ status: 200, description: "Todos los carritos.." })
     @ApiOperation({ summary: "Muestra los carritos", description: "Muestra todos los carritos creados" })
     @Get()
-    getCarts(): Cart[] {
+    getCarts(): CartDto[] {
         return this.cartsService.getCarts();
     }
 
@@ -20,7 +20,7 @@ export class CartsController {
     @ApiParam({ name: 'id', description: "id del carrito", example: 1 })
     @ApiOperation({ summary: "Muestra un carrito", description: "Muestra el detalle de un carrito por el id" })
     @Get(':id')
-    getCartById(@Param('id') id: string): Cart {
+    getCartById(@Param('id') id: string): CartDto {
         return this.cartsService.getCartById(+id);
     };
 
@@ -28,7 +28,7 @@ export class CartsController {
     @ApiResponse({ status: 200, description: "Carrito creado con exito.." })
     @ApiOperation({ summary: "Crea un carrito", description: "Permite crear un carrito" })
     @Post()
-    createCart(): Cart {
+    createCart(): CartDto {
         return this.cartsService.createCart();
     };
 
@@ -37,7 +37,7 @@ export class CartsController {
     @ApiParam({ name: 'id', description: "id del carrito", example: 2 })
     @ApiOperation({ summary: "Elimina un carrito", description: "Permite eliminar un carrito por el id" })
     @Delete(':id')
-    deleteCart(@Param('id') id: string) {
+    deleteCart(@Param('id') id: string): CartDto[] {
         return this.cartsService.deleteCart(+id);
     };
 }

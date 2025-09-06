@@ -1,6 +1,6 @@
 import { BadRequestException, HttpException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import { CartsService } from 'src/carts/carts.service';
-import Cart from 'src/carts/models/cart.model';
+import CartDto from './../carts/dtos/cart.dto';
 import { ProductsService } from 'src/products/products.service';
 import ProductToCart from './dtos/productToCart.dto';
 
@@ -12,7 +12,7 @@ export class PurchasesService {
         private readonly cartService: CartsService
     ) {};
 
-    addProductToCart = (pid: number, cid: number): Cart => {
+    addProductToCart = (pid: number, cid: number): CartDto => {
         try {
             const product = this.productsService.getProductById(pid);
             const cart = this.cartService.getCartById(cid);
@@ -35,7 +35,7 @@ export class PurchasesService {
         }
     }
 
-    deleteProductFromCart = (cid: number, pid: number) => {
+    deleteProductFromCart = (cid: number, pid: number): CartDto => {
         try {
             let cart = this.cartService.getCartById(cid);
             this.productsService.getProductById(pid);
