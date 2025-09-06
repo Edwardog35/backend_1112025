@@ -6,6 +6,7 @@ import { ApiBody, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from 
 import { Outstanding } from './enums/outstanding.enum';
 import { Category } from './enums/category.enum';
 import { State } from './enums/state.enum';
+import ProductDto from './dtos/product.dto';
 
 @ApiTags("Documentación Productos:")
 @Controller('products')
@@ -19,7 +20,7 @@ export class ProductsController {
      @ApiQuery({ name: 'state', required: false, type: String, description: 'Estado del producto (opcional)', enum: [ State.withOutDetail, State.likeNew, State.lowUsage ] })
      @ApiOperation({ summary: "Muestra los productos", description: "Muestra los productos pudiendo filtrar por la categoria" })
      @Get()
-     getProducts(@Query('category') category?: string, @Query('outstanding') outstanding?: string, @Query('state') state?: string) {
+     getProducts(@Query('category') category?: string, @Query('outstanding') outstanding?: string, @Query('state') state?: string): ProductDto[] {
           return this.productsService.getProducts(category, outstanding, state);
      }
      
@@ -28,7 +29,7 @@ export class ProductsController {
      @ApiParam({ name: 'id', description: "id del producto", example: 1 })
      @ApiOperation({ summary: "Muestra un producto", description: "Muestra el detalle de un producto por el id" })
      @Get(':id')
-     getProductById(@Param('id') id: string) {
+     getProductById(@Param('id') id: string): ProductDto {
           return this.productsService.getProductById(Number(id));
      }
 
@@ -37,7 +38,7 @@ export class ProductsController {
      @ApiBody({ type: CreateProductDto })
      @ApiOperation({ summary: "Crea un producto", description: "Permite crear un producto ingresando los datos en el body" })
      @Post()
-     createProduct(@Body() createProductDto: CreateProductDto) {
+     createProduct(@Body() createProductDto: CreateProductDto): ProductDto {
           return this.productsService.createProduct(createProductDto);
      };
 
@@ -47,7 +48,7 @@ export class ProductsController {
      @ApiBody({ type: UpdateProductDto })
      @ApiOperation({ summary: "Modifica un producto", description: "Permite modificar un producto ingresando los datos en el body y el id en el param" })
      @Patch(':id')
-     updateProduct(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto) {
+     updateProduct(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto): ProductDto {
           return this.productsService.updateProduct(+id, updateProductDto);
      };
 
@@ -56,7 +57,7 @@ export class ProductsController {
      @ApiParam({ name: 'id', description: "id del producto", example: 1 })
      @ApiOperation({ summary: "Modifica un producto", description: "Permite colocar un producto como destacado o no destacado" })
      @Patch('outstanding/:id')
-     changeOutstanding(@Param('id') id: string) {
+     changeOutstanding(@Param('id') id: string): ProductDto {
           return this.productsService.changeOutstanding(+id);
      };
 
@@ -65,7 +66,7 @@ export class ProductsController {
      @ApiParam({ name: 'id', description: "id del producto", example: 11 })
      @ApiOperation({ summary: "Elimina un producto", description: "Permite Eliminar un producto por el id" })
      @Delete(':id')
-     deleteProduct(@Param('id') id: string) {
+     deleteProduct(@Param('id') id: string): ProductDto {
           return this.productsService.deleteProduct(+id);
      };
 
