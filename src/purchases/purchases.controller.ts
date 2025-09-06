@@ -9,7 +9,7 @@ export class PurchasesController {
     constructor( private readonly purchasesService: PurchasesService ) {};
 
 
-    @ApiResponse({ status: 200, description: "Producto agregado al carrito por el id.." })
+    @ApiResponse({ status: 201, description: "Producto agregado al carrito por el id.." })
     @ApiResponse({ status: 404, description: "Ese producto o carrito no existe.." })
     @ApiParam({ name: 'pid', description: "id del producto", example: 1 })
     @ApiParam({ name: 'cid', description: "id del carrito", example: 1 })
