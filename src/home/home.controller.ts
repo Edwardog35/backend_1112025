@@ -13,9 +13,10 @@ export class HomeController {
 
     @ApiResponse({ status: 200, description: "Ultimos productos" })
     @ApiOperation({ summary: "Ultimos productos agregados", description: "Muestra los ultimos 5 productos agregados" })
+    @ApiQuery({ name: 'number', required: true, type: String, description: 'Cantidad de productos que deseas ver (obligatorio)', default: "5" })
     @Get('ultimos-productos-agregados')
-    ultimosProductosAgregados() {
-        return this.productsService.getProducts().slice(-5).reverse();
+    ultimosProductosAgregados(@Query('number') number: string) {
+        return this.productsService.getProducts().slice(-Number(number)).reverse();
     };
 
     @ApiResponse({ status: 200, description: "Productos destacados" })
