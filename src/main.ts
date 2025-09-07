@@ -7,12 +7,15 @@ import { EquipoModule } from './equipo/equipo.module';
 import { PurchasesModule } from './purchases/purchases.module';
 import { EcommerceModule } from './ecommerce/ecommerce.module';
 import { HomeModule } from './home/home.module';
+import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   // Variables
   const PORT = process.env.PORT ?? 8080;
   const HOST = process.env.HOST ?? "localhost";
   const app = await NestFactory.create(AppModule);
+  // Pipes
+  app.useGlobalPipes(new ValidationPipe());
   // Cors
   app.enableCors();
   // Swagger Config
