@@ -1,15 +1,31 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { Category } from "../enums/category.enum";
 import { State } from "../enums/state.enum";
 
 export default class ProductDto {
 
+    @ApiProperty({ description: "id del producto" })
     id: number;
+
+    @ApiProperty({ description: "nombre del producto" })
     name: string;
+
+    @ApiProperty({ description: "descripcion del producto" })
     descripction: string;
+
+    @ApiProperty({ description: "categoria del producto" })
     category: Category;
+
+    @ApiProperty({ description: "cantidad del producto" })
     quantity: number;
+
+    @ApiProperty({ description: "precio del producto" })
     price: number;
+
+    @ApiProperty({ description: "producto destacado o no" })
     outstanding: boolean;
+
+    @ApiProperty({ description: "estado del producto" })
     state: State;
 
     constructor(

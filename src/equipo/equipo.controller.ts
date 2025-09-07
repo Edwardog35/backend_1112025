@@ -13,21 +13,21 @@ export class EquipoController {
 
   constructor(private readonly equipoService: EquipoService) {}
 
-  @ApiResponse({ status: 200, description: "Obtiene el equipo" })
+  @ApiResponse({ status: 200, description: "Obtiene el equipo", type: EquipoDTO })
   @ApiOperation({ summary: "Muestra al equipo", description: "Muestra la informacion del equipo con sus grupos e integrantes" })
   @Get()
   getEquipo(): EquipoDTO {
     return this.equipoService.getEquipo();
   }
 
-  @ApiResponse({ status: 200, description: "Obtiene las Areas" })
+  @ApiResponse({ status: 200, description: "Obtiene las Areas", type: AreaDTO })
   @ApiOperation({ summary: "Muestra las areas", description: "Muestra cada area con sus respectivos integrantes" })
   @Get('areas')
   getAreas(): AreaDTO {
     return this.equipoService.getAreas();
   };
 
-  @ApiResponse({ status: 200, description: "Obtiene el equipo" })
+  @ApiResponse({ status: 200, description: "Obtiene el equipo", type: IntegranteDto })
   @ApiResponse({ status: 404, description: "Esa area no existe" })
   @ApiQuery({ name: 'liderEquipo', required: false, description: "coloca el lider de equipo en valor true para buscarlo", enum: [ "true", "false" ] })
   @ApiQuery({ name: 'liderArea', required: false, description: "coloca el lider de area en valor true para buscarlo", enum: [ "true", "false" ] })
@@ -38,7 +38,7 @@ export class EquipoController {
     return this.equipoService.getIntegrantes(liderEquipo, liderArea, area);
   }
 
-  @ApiResponse({ status: 200, description: "Obtiene el detalle de un integrante" })
+  @ApiResponse({ status: 200, description: "Obtiene el detalle de un integrante", type: IntegranteDto })
   @ApiResponse({ status: 404, description: "El integrante con ese rut no existe" })
   @ApiParam({ name: 'rut', required: true, description: "Rut del integrante", enum: [ Rut.delfinaHarms, Rut.nicoleLagos, Rut.franciscoHerbias, Rut.valentinaArriagada, Rut.bernardetteDiEugenio, Rut.andreaAravena, Rut.lauryAngulo, Rut.gabrielJones, Rut.eduardoOrellana, Rut.josePabloLubiano ]})
   @ApiOperation({ summary: "Muestra un integrante por el rut", description: "Muestra el detalle de un integrante por el rut" })

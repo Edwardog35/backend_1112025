@@ -2,6 +2,7 @@ import { Controller, Delete, Param, Post } from '@nestjs/common';
 import { PurchasesService } from './purchases.service';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import CartDto from 'src/carts/dtos/cart.dto';
+import ProductToCart from './dtos/productToCart.dto';
 
 @ApiTags("Documentación Purchases:")
 @Controller('purchases')
@@ -10,7 +11,7 @@ export class PurchasesController {
     constructor( private readonly purchasesService: PurchasesService ) {};
 
 
-    @ApiResponse({ status: 201, description: "Producto agregado al carrito por el id.." })
+    @ApiResponse({ status: 201, description: "Producto agregado al carrito por el id..", type: CartDto })
     @ApiResponse({ status: 404, description: "Ese producto o carrito no existe.." })
     @ApiParam({ name: 'pid', description: "id del producto", example: 1 })
     @ApiParam({ name: 'cid', description: "id del carrito", example: 1 })
@@ -20,7 +21,7 @@ export class PurchasesController {
         return this.purchasesService.addProductToCart(+pid, +cid);
     }
 
-    @ApiResponse({ status: 200, description: "Producto rebajado del carrito.." })
+    @ApiResponse({ status: 200, description: "Producto rebajado del carrito..", type: CartDto })
     @ApiResponse({ status: 404, description: "Ese carrito o producto no existe.." })
     @ApiParam({ name: 'cid', description: "id del carrito", example: 1 })
     @ApiParam({ name: 'pid', description: "id del producto", example: 1 })

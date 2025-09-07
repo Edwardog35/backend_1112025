@@ -8,14 +8,14 @@ import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 export class CartsController {
     constructor(private readonly cartsService: CartsService){}
 
-    @ApiResponse({ status: 200, description: "Todos los carritos.." })
+    @ApiResponse({ status: 200, description: "Todos los carritos..", type: CartDto })
     @ApiOperation({ summary: "Muestra los carritos", description: "Muestra todos los carritos creados" })
     @Get()
     getCarts(): CartDto[] {
         return this.cartsService.getCarts();
     }
 
-    @ApiResponse({ status: 200, description: "Carrito obtenido por el id.." })
+    @ApiResponse({ status: 200, description: "Carrito obtenido por el id..", type: CartDto })
     @ApiResponse({ status: 404, description: "Ese carrito no existe.." })
     @ApiParam({ name: 'id', description: "id del carrito", example: 1 })
     @ApiOperation({ summary: "Muestra un carrito", description: "Muestra el detalle de un carrito por el id" })
@@ -25,14 +25,14 @@ export class CartsController {
     };
 
 
-    @ApiResponse({ status: 200, description: "Carrito creado con exito.." })
+    @ApiResponse({ status: 200, description: "Carrito creado con exito..", type: CartDto })
     @ApiOperation({ summary: "Crea un carrito", description: "Permite crear un carrito" })
     @Post()
     createCart(): CartDto {
         return this.cartsService.createCart();
     };
 
-    @ApiResponse({ status: 200, description: "Carrito eliminado por el id.." })
+    @ApiResponse({ status: 200, description: "Carrito eliminado por el id..", type: CartDto })
     @ApiResponse({ status: 404, description: "Ese carrito no existe.." })
     @ApiParam({ name: 'id', description: "id del carrito", example: 2 })
     @ApiOperation({ summary: "Elimina un carrito", description: "Permite eliminar un carrito por el id" })

@@ -14,7 +14,7 @@ export class ProductsController {
 
      constructor( private readonly productsService: ProductsService ){};
     
-     @ApiResponse({ status: 200, description: "Todos los productos" })
+     @ApiResponse({ status: 200, description: "Todos los productos", type: ProductDto })
      @ApiQuery({ name: 'category', required: false, type: String, description: 'Categoría del producto (opcional)', enum: [ Category.category1, Category.category2, Category.category3, Category.category4, Category.category5, Category.category6, Category.category7, Category.category8, Category.category9 ] })
      @ApiQuery({ name: 'outstanding', required: false, type: String, description: 'Producto destacado o no (opcional)', enum: [ Outstanding.true, Outstanding.false ] })
      @ApiQuery({ name: 'state', required: false, type: String, description: 'Estado del producto (opcional)', enum: [ State.withOutDetail, State.likeNew, State.lowUsage ] })
@@ -24,7 +24,7 @@ export class ProductsController {
           return this.productsService.getProducts(category, outstanding, state);
      }
      
-     @ApiResponse({ status: 200, description: "Producto obtenido por el id" })
+     @ApiResponse({ status: 200, description: "Producto obtenido por el id", type: ProductDto })
      @ApiResponse({ status: 404, description: "Ese producto no existe" })
      @ApiParam({ name: 'id', description: "id del producto", example: 1 })
      @ApiOperation({ summary: "Muestra un producto", description: "Muestra el detalle de un producto por el id" })
@@ -33,7 +33,7 @@ export class ProductsController {
           return this.productsService.getProductById(Number(id));
      }
 
-     @ApiResponse({ status: 200, description: "Producto creado con exito" })
+     @ApiResponse({ status: 200, description: "Producto creado con exito", type: ProductDto })
      @ApiResponse({ status: 400, description: "Ese producto con ese nombre ya existe" })
      @ApiBody({ type: CreateProductDto })
      @ApiOperation({ summary: "Crea un producto", description: "Permite crear un producto ingresando los datos en el body" })
@@ -42,7 +42,7 @@ export class ProductsController {
           return this.productsService.createProduct(createProductDto);
      };
 
-     @ApiResponse({ status: 200, description: "Producto modificado por el id" })
+     @ApiResponse({ status: 200, description: "Producto modificado por el id", type: ProductDto })
      @ApiResponse({ status: 404, description: "Ese producto no existe" })
      @ApiParam({ name: 'id', description: "id del producto", example: 11 })
      @ApiBody({ type: UpdateProductDto })
@@ -52,7 +52,7 @@ export class ProductsController {
           return this.productsService.updateProduct(+id, updateProductDto);
      };
 
-     @ApiResponse({ status: 200, description: "Producto modificado por el id" })
+     @ApiResponse({ status: 200, description: "Producto modificado por el id", type: ProductDto })
      @ApiResponse({ status: 404, description: "Ese producto no existe" })
      @ApiParam({ name: 'id', description: "id del producto", example: 1 })
      @ApiOperation({ summary: "Modifica un producto", description: "Permite colocar un producto como destacado o no destacado" })
@@ -61,7 +61,7 @@ export class ProductsController {
           return this.productsService.changeOutstanding(+id);
      };
 
-     @ApiResponse({ status: 200, description: "Producto eliminado por el id" })
+     @ApiResponse({ status: 200, description: "Producto eliminado por el id", type: ProductDto })
      @ApiResponse({ status: 404, description: "Ese producto no existe" })
      @ApiParam({ name: 'id', description: "id del producto", example: 11 })
      @ApiOperation({ summary: "Elimina un producto", description: "Permite Eliminar un producto por el id" })
