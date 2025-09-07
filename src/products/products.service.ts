@@ -4,6 +4,7 @@ import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
 import { State } from './enums/state.enum';
 import { Category } from './enums/category.enum';
+import { v4 as uuidv4 } from 'uuid';
 
 @Injectable()
 export class ProductsService {
@@ -12,7 +13,7 @@ export class ProductsService {
 
   constructor() {
     this.products.push(new ProductDto(
-      this.generarId(),
+      uuidv4(),
       "chaqueta invierno niño",
       "Chaqueta térmica impermeable para niños de 5 a 7 años, con forro polar interior y capucha desmontable.",
       Category.category1,
@@ -23,7 +24,7 @@ export class ProductsService {
     );
 
     this.products.push(new ProductDto(
-      this.generarId(),
+        uuidv4(),
         "pantalón jeans niña",
         "Jeans elasticados para niñas de 6 a 8 años, corte slim fit, color azul oscuro.",
         Category.category2,
@@ -35,7 +36,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        this.generarId(),
+        uuidv4(),
         "zapatillas deportivas unisex",
         "Zapatillas deportivas livianas, con suela antideslizante y ventilación, tallas 28 a 33.",
         Category.category3,
@@ -47,7 +48,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        this.generarId(),
+        uuidv4(),
         "polerón niño",
         "Polerón de algodón con cierre frontal y bolsillos, ideal para días fríos de otoño e invierno.",
         Category.category4,
@@ -59,7 +60,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        this.generarId(),
+        uuidv4(),
         "vestido niña verano",
         "Vestido de algodón fresco, estampado floral, ideal para niñas de 3 a 5 años en días soleados.",
         Category.category5,
@@ -71,7 +72,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        this.generarId(),
+        uuidv4(),
         "camisa manga larga niño",
         "Camisa de algodón 100%, color celeste, con botones al frente y bolsillo lateral.",
         Category.category6,
@@ -83,7 +84,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        this.generarId(),
+        uuidv4(),
         "falda plisada niña",
         "Falda plisada en tela ligera, color rosado pastel, con elástico ajustable en la cintura.",
         Category.category7,
@@ -95,7 +96,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        this.generarId(),
+        uuidv4(),
         "buzo deportivo unisex",
         "Conjunto deportivo de dos piezas (chaqueta + pantalón), material respirable, ideal para actividad física.",
         Category.category8,
@@ -107,7 +108,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        this.generarId(),
+        uuidv4(),
         "chaqueta jeans niña",
         "Chaqueta de mezclilla clásica, resistente y con bolsillos frontales, tallas 6 a 10 años.",
         Category.category1,
@@ -119,7 +120,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        this.generarId(),
+        uuidv4(),
         "sandalias verano unisex",
         "Sandalias cómodas con ajuste de velcro, suela antideslizante, disponibles en tallas 25 a 30.",
         Category.category9,
@@ -129,16 +130,6 @@ export class ProductsService {
       )
     );
 
-  };
-
-  private generarId = (): number => {
-    let idMayor = 0;
-    this.products.forEach(item => {
-        if (item.id > idMayor) {
-          idMayor = item.id;
-        }
-    });
-    return idMayor + 1;
   };
 
   getProducts = (category?: string, outstanding?: string, state?: string): ProductDto[] => {
@@ -158,7 +149,7 @@ export class ProductsService {
     }
   }
 
-  getProductById = (id?: number): ProductDto => {
+  getProductById = (id?: string): ProductDto => {
     try {
       const product = this.products.find(product => product.id === id);
       if(!product) throw new NotFoundException("Ese producto no existe..");
@@ -175,7 +166,7 @@ export class ProductsService {
       const productExist = this.products.find(product => product.name === createProductDto.name.toLowerCase().trim());
       if(productExist) throw new BadRequestException("Ese producto con ese nombre ya existe..");
       const newProduct = new ProductDto(
-        this.generarId(),
+        uuidv4(),
         createProductDto.name,
         createProductDto.descripction,
         createProductDto.category,
@@ -191,9 +182,11 @@ export class ProductsService {
     }
   };
 
-  updateProduct = (id: number, updateProductDto: UpdateProductDto): ProductDto => {
+  updateProduct = (id: string, updateProductDto: UpdateProductDto): ProductDto => {
     try {
       let product = this.getProductById(id);
+      const productExist = this.products.find(product => product.name === updateProductDto?.name?.toLowerCase().trim());
+      if(productExist) throw new BadRequestException("Ese producto con ese nombre ya existe..");
       product.name = updateProductDto.name ?? product.name;
       product.descripction = updateProductDto.descripction ?? product.descripction;
       product.category = updateProductDto.category ?? product.category;
@@ -202,27 +195,30 @@ export class ProductsService {
       product.state = updateProductDto.state ?? product.state;
       return product;
     } catch (error) {
+      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   };
 
-  changeOutstanding = (id: number): ProductDto => {
+  changeOutstanding = (id: string): ProductDto => {
     try {
       let product = this.getProductById(id);
       product.outstanding = !product.outstanding
       return product;
     } catch (error) {
+      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   };
 
-  deleteProduct = (id: number): ProductDto => {
+  deleteProduct = (id: string): ProductDto => {
     try {
       const product = this.getProductById(id);
       const productDeleted = this.products.filter(product => product.id !== id);
       this.products = productDeleted;
       return product;
     } catch (error) {
+      if(error instanceof HttpException) throw error;
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
   };

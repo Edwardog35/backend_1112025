@@ -5,7 +5,7 @@ import { State } from "../enums/state.enum";
 export default class ProductDto {
 
     @ApiProperty({ description: "id del producto" })
-    id: number;
+    id: string;
 
     @ApiProperty({ description: "nombre del producto" })
     name: string;
@@ -29,7 +29,7 @@ export default class ProductDto {
     state: State;
 
     constructor(
-        id: number,
+        id: string,
         name: string,
         descripction: string,
         category: Category,

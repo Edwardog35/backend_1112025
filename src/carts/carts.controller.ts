@@ -17,11 +17,11 @@ export class CartsController {
 
     @ApiResponse({ status: 200, description: "Carrito obtenido por el id..", type: CartDto })
     @ApiResponse({ status: 404, description: "Ese carrito no existe.." })
-    @ApiParam({ name: 'id', description: "id del carrito", example: 1 })
+    @ApiParam({ name: 'id', description: "id del carrito" })
     @ApiOperation({ summary: "Muestra un carrito", description: "Muestra el detalle de un carrito por el id" })
     @Get(':id')
     getCartById(@Param('id') id: string): CartDto {
-        return this.cartsService.getCartById(+id);
+        return this.cartsService.getCartById(id);
     };
 
 
@@ -34,10 +34,10 @@ export class CartsController {
 
     @ApiResponse({ status: 200, description: "Carrito eliminado por el id..", type: CartDto })
     @ApiResponse({ status: 404, description: "Ese carrito no existe.." })
-    @ApiParam({ name: 'id', description: "id del carrito", example: 2 })
+    @ApiParam({ name: 'id', description: "id del carrito" })
     @ApiOperation({ summary: "Elimina un carrito", description: "Permite eliminar un carrito por el id" })
     @Delete(':id')
     deleteCart(@Param('id') id: string): CartDto[] {
-        return this.cartsService.deleteCart(+id);
+        return this.cartsService.deleteCart(id);
     };
 }

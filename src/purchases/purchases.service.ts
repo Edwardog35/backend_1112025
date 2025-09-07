@@ -12,7 +12,7 @@ export class PurchasesService {
         private readonly cartService: CartsService
     ) {};
 
-    addProductToCart = (pid: number, cid: number): CartDto => {
+    addProductToCart = (pid: string, cid: string): CartDto => {
         try {
             const product = this.productsService.getProductById(pid);
             const cart = this.cartService.getCartById(cid);
@@ -35,7 +35,7 @@ export class PurchasesService {
         }
     }
 
-    deleteProductFromCart = (cid: number, pid: number): CartDto => {
+    deleteProductFromCart = (cid: string, pid: string): CartDto => {
         try {
             let cart = this.cartService.getCartById(cid);
             this.productsService.getProductById(pid);

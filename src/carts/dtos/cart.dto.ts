@@ -3,7 +3,7 @@ import { ApiProperty } from "@nestjs/swagger";
 export default class CartDto {
 
     @ApiProperty({ description: "id del carrito" })
-    id: number;
+    id: string;
 
     @ApiProperty({ description: "productos del carrito" })
     products: any[];
@@ -12,7 +12,7 @@ export default class CartDto {
     total: number;
 
     constructor(
-        id: number,
+        id: string,
     ) {
         this.id = id;
         this.products = [];
