@@ -7,10 +7,14 @@ import { EquipoModule } from './equipo/equipo.module';
 import { EcommerceModule } from './ecommerce/ecommerce.module';
 import { PurchasesModule } from './purchases/purchases.module';
 import { HomeModule } from './home/home.module';
+import { ConfigModule } from '@nestjs/config';
 
 
 @Module({
-  imports: [ProductsModule, CartsModule, EquipoModule, EcommerceModule, PurchasesModule, HomeModule],
+  imports: [ProductsModule, CartsModule, EquipoModule, EcommerceModule, PurchasesModule, HomeModule, ConfigModule.forRoot({
+      isGlobal: true, // hace que esté disponible en toda la app sin volver a importarlo
+      envFilePath: '.env.example',
+    }),],
   controllers: [AppController],
   providers: [AppService],
 })

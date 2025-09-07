@@ -10,7 +10,7 @@ import { HomeModule } from './home/home.module';
 
 async function bootstrap() {
   // Variables
-  const PORT = process.env.PORT ?? 3000;
+  const PORT = process.env.PORT ?? 8080;
   const HOST = process.env.HOST ?? "localhost";
   const app = await NestFactory.create(AppModule);
   // Cors
