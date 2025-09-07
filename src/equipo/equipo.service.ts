@@ -33,18 +33,21 @@ export class EquipoService {
   
   getAreas = (): AreaDTO => {
     try {
-      const uxui = this.integrantes.filter(integrante => integrante.area.toLowerCase() === this.equipo.areas[0].toLowerCase());
-      const frontend = this.integrantes.filter(integrante => integrante.area.toLowerCase() === this.equipo.areas[1].toLowerCase());
-      const backend = this.integrantes.filter(integrante => integrante.area.toLowerCase() === this.equipo.areas[2].toLowerCase());
-      return new AreaDTO(uxui, frontend, backend);
+      return new AreaDTO( Area.UxUi, Area.Frontend, Area.Backend );
     } catch (error) {
       throw new InternalServerErrorException("Hubo un error en el servidor..");
     }
   };
 
-  getIntegrantes = (area?: string): IntegranteDto[] => {
-    try { 
-      const integrantesFound = area ? this.integrantes.filter((integrante) => integrante.area.toLowerCase() === area.toLowerCase()) : this.integrantes;
+  getIntegrantes = (liderEquipo?: string, liderArea?: string, area?: string): IntegranteDto[] => {
+    try {
+      const equipoTrue = liderEquipo?.toLowerCase().trim() === "true" ? true : false;
+      const areaTrue = liderArea?.toLowerCase().trim() === "true" ? true : false;
+      const integrantesFound = liderEquipo ? this.integrantes.filter(integrante => integrante.liderEquipo === equipoTrue)
+      : area && liderArea ? this.integrantes.filter((integrante) => integrante.area.toLowerCase() === area.toLowerCase().trim() && integrante.liderArea === areaTrue)
+      : area ? this.integrantes.filter((integrante) => integrante.area.toLowerCase() === area.toLowerCase())
+      : liderArea ? this.integrantes.filter((integrante) => integrante.liderArea === areaTrue)
+      : this.integrantes;
       if(integrantesFound?.length === 0) throw new NotFoundException(`El area con nombre: ${area}, no existe..`)
       return integrantesFound;
     } catch (error) {

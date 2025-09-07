@@ -1,6 +1,7 @@
 import { Controller, Delete, Param, Post } from '@nestjs/common';
 import { PurchasesService } from './purchases.service';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import CartDto from 'src/carts/dtos/cart.dto';
 
 @ApiTags("Documentación Purchases:")
 @Controller('purchases')
@@ -15,7 +16,7 @@ export class PurchasesController {
     @ApiParam({ name: 'cid', description: "id del carrito", example: 1 })
     @ApiOperation({ summary: "Agrega un producto al carrito", description: "Agrega un producto especifico por el id,  a un carrito especifico por el id" })
     @Post(':pid/:cid')
-    addProductToCart(@Param('pid') pid: string, @Param('cid') cid: string) {
+    addProductToCart(@Param('pid') pid: string, @Param('cid') cid: string): CartDto {
         return this.purchasesService.addProductToCart(+pid, +cid);
     }
 
@@ -25,7 +26,7 @@ export class PurchasesController {
     @ApiParam({ name: 'pid', description: "id del producto", example: 1 })
     @ApiOperation({ summary: "Elimina un producto del carrito", description: "Elimina o rebaja en 1 la cantidad de un producto especifico por el id, en un  un producto especifico por el id,  a un carrito especifico por el id" })
     @Delete(':cid/:pid')
-    deleteProductFromCart(@Param('cid') cid: string, @Param('pid') pid: string) {
+    deleteProductFromCart(@Param('cid') cid: string, @Param('pid') pid: string): CartDto {
         return this.purchasesService.deleteProductFromCart(+cid, +pid);
     };
 

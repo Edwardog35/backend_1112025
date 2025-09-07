@@ -29,11 +29,13 @@ export class EquipoController {
 
   @ApiResponse({ status: 200, description: "Obtiene el equipo" })
   @ApiResponse({ status: 404, description: "Esa area no existe" })
+  @ApiQuery({ name: 'liderEquipo', required: false, description: "coloca el lider de equipo en valor true para buscarlo", enum: [ "true", "false" ] })
+  @ApiQuery({ name: 'liderArea', required: false, description: "coloca el lider de area en valor true para buscarlo", enum: [ "true", "false" ] })
   @ApiQuery({ name: 'area', required: false, description: "Area que se va a buscar", enum: [ Area.UxUi, Area.Frontend, Area.Backend ] })
   @ApiOperation({ summary: "Muestra todos integrantes", description: "Muestra los integrantes y permite filtrar por areas" })
   @Get('integrantes')
-  getIntegrantes(@Query('area') area?: string): IntegranteDto[] { 
-    return this.equipoService.getIntegrantes(area);
+  getIntegrantes(@Query('liderEquipo') liderEquipo?: string, @Query('liderArea') liderArea?: string, @Query('area') area?: string): IntegranteDto[] { 
+    return this.equipoService.getIntegrantes(liderEquipo, liderArea, area);
   }
 
   @ApiResponse({ status: 200, description: "Obtiene el detalle de un integrante" })
