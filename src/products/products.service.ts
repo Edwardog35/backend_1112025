@@ -152,7 +152,7 @@ export class ProductsService {
       : outstanding ? this.products.filter(product => product.outstanding === outstandingTrue)
       : state ? this.products.filter(product => product.state === state.toLowerCase().trim())
       : this.products;
-      return products;
+      return products.sort((a, b) => Number(b.outstanding) - Number(a.outstanding));
     } catch (error) {
       throw new InternalServerErrorException("Hubo un error en el backend..");
     }
