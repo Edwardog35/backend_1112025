@@ -1,14 +1,14 @@
 export enum Rut {
 
-    rut1 = '19164989-3',
-    rut2 = '17533617-6',
-    rut3 = '16015928-6',
-    rut4 = '17959867-1',
-    rut5 = '25535210-5',
-    rut6 = '27139293-1',
-    rut7 = '19616827-3',
-    rut8 = '12694312-1',
-    rut9 = '15070503-7',
-    rut10 = '17375400-0'
+    delfinaHarms = '17533617-6',
+    nicoleLagos = '19164989-3',
+    franciscoHerbias = '16015928-6',
+    valentinaArriagada = '17959867-1',
+    bernardetteDiEugenio = '25535210-5',
+    andreaAravena = '19616827-3',
+    lauryAngulo = '27139293-1',
+    gabrielJones = '17375400-0',
+    eduardoOrellana = '12694312-1',
+    josePabloLubiano = '15070503-7'
 
 };

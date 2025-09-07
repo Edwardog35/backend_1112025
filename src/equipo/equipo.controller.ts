@@ -31,8 +31,8 @@ export class EquipoController {
   @ApiResponse({ status: 404, description: "Esa area no existe" })
   @ApiQuery({ name: 'liderEquipo', required: false, description: "coloca el lider de equipo en valor true para buscarlo", enum: [ "true", "false" ] })
   @ApiQuery({ name: 'liderArea', required: false, description: "coloca el lider de area en valor true para buscarlo", enum: [ "true", "false" ] })
-  @ApiQuery({ name: 'area', required: false, description: "Area que se va a buscar", enum: [ Area.UxUi, Area.Frontend, Area.Backend ] })
-  @ApiOperation({ summary: "Muestra todos integrantes", description: "Muestra los integrantes y permite filtrar por areas" })
+  @ApiQuery({ name: 'area', required: false, description: "coloca el area que quieres buscar", enum: [ Area.UxUi, Area.Frontend, Area.Backend ] })
+  @ApiOperation({ summary: "Muestra todos integrantes", description: "Muestra los integrantes y permite filtrar por lider de equipo, lider de area o areas" })
   @Get('integrantes')
   getIntegrantes(@Query('liderEquipo') liderEquipo?: string, @Query('liderArea') liderArea?: string, @Query('area') area?: string): IntegranteDto[] { 
     return this.equipoService.getIntegrantes(liderEquipo, liderArea, area);
@@ -40,8 +40,8 @@ export class EquipoController {
 
   @ApiResponse({ status: 200, description: "Obtiene el detalle de un integrante" })
   @ApiResponse({ status: 404, description: "El integrante con ese rut no existe" })
-  @ApiParam({ name: 'rut', required: true, description: "Rut del integrante", enum: [ Rut.rut1, Rut.rut2, Rut.rut3, Rut.rut4, Rut.rut5, Rut.rut6, Rut.rut7, Rut.rut8, Rut.rut9, Rut.rut10 ] })
-  @ApiOperation({ summary: "Muestra un integrante", description: "Muestra el detalle de un integrante por el id" })
+  @ApiParam({ name: 'rut', required: true, description: "Rut del integrante", enum: [ Rut.delfinaHarms, Rut.nicoleLagos, Rut.franciscoHerbias, Rut.valentinaArriagada, Rut.bernardetteDiEugenio, Rut.andreaAravena, Rut.lauryAngulo, Rut.gabrielJones, Rut.eduardoOrellana, Rut.josePabloLubiano ]})
+  @ApiOperation({ summary: "Muestra un integrante por el rut", description: "Muestra el detalle de un integrante por el rut" })
   @Get('integrantes/:rut')
   getByRut(@Param('rut') rut: string): IntegranteDto {
     return this.equipoService.getByRut(rut);

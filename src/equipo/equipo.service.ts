@@ -4,24 +4,25 @@ import EquipoDTO from 'src/equipo/dtos/equipo.dto';
 import AreaDTO from './dtos/area.dto';
 import { Area } from './enums/area.enum';
 import { Rut } from './enums/rut.enum';
+import { Person } from './enums/person.enum';
 
 @Injectable()
 export class EquipoService {
 
   private integrantes: IntegranteDto[] = [
-    new IntegranteDto('Nicole Lagos', Rut.rut1, Area.UxUi, false, false),
-    new IntegranteDto('Delfina Harms', Rut.rut2, Area.UxUi, true, false),
-    new IntegranteDto('Francisco Herbias', Rut.rut3, Area.UxUi, false, false),
-    new IntegranteDto('Valentina Arriagada', Rut.rut4, Area.UxUi, false, false),
-    new IntegranteDto( 'Bernardette Di Eugenio', Rut.rut5, Area.UxUi, false, false),
-    new IntegranteDto('Laury Angulo', Rut.rut6, Area.Frontend, true, false),
-    new IntegranteDto('Andrea Aravena', Rut.rut7, Area.Frontend, false, true),
-    new IntegranteDto('Eduardo Orellana', Rut.rut8, Area.Backend, false, false),
-    new IntegranteDto('Jose Pablo Lubiano', Rut.rut9, Area.Backend, false, false),
-    new IntegranteDto('Gabriel Jones', Rut.rut10, Area.Backend, true, false)
+    new IntegranteDto(Person.delfinaHarms, Rut.delfinaHarms, Area.UxUi, true, false),
+    new IntegranteDto(Person.nicoleLagos, Rut.nicoleLagos, Area.UxUi, false, false),
+    new IntegranteDto(Person.franciscoHerbias, Rut.franciscoHerbias, Area.UxUi, false, false),
+    new IntegranteDto(Person.valentinaArriagada, Rut.valentinaArriagada, Area.UxUi, false, false),
+    new IntegranteDto(Person.bernardetteDiEugenio, Rut.bernardetteDiEugenio, Area.UxUi, false, false),
+    new IntegranteDto(Person.andreaAravena, Rut.andreaAravena, Area.Frontend, false, true),
+    new IntegranteDto(Person.lauryAngulo, Rut.lauryAngulo, Area.Frontend, true, false),
+    new IntegranteDto(Person.gabrielJones, Rut.gabrielJones, Area.Backend, true, false),
+    new IntegranteDto(Person.eduardoOrellana, Rut.eduardoOrellana, Area.Backend, false, false),
+    new IntegranteDto(Person.josePabloLubiano, Rut.josePabloLubiano, Area.Backend, false, false)
   ];
   
-  private equipo: EquipoDTO = new EquipoDTO('Grupo 4', [Area.UxUi, Area.Frontend, Area.Backend], this.integrantes);
+  private equipo: EquipoDTO = new EquipoDTO('Grupo 4: Loopi', [Area.UxUi, Area.Frontend, Area.Backend], this.integrantes);
 
   getEquipo = (): EquipoDTO => {
     try {
@@ -43,10 +44,13 @@ export class EquipoService {
     try {
       const equipoTrue = liderEquipo?.toLowerCase().trim() === "true" ? true : false;
       const areaTrue = liderArea?.toLowerCase().trim() === "true" ? true : false;
-      const integrantesFound = liderEquipo ? this.integrantes.filter(integrante => integrante.liderEquipo === equipoTrue)
-      : area && liderArea ? this.integrantes.filter((integrante) => integrante.area.toLowerCase() === area.toLowerCase().trim() && integrante.liderArea === areaTrue)
-      : area ? this.integrantes.filter((integrante) => integrante.area.toLowerCase() === area.toLowerCase())
+      const integrantesFound = liderEquipo && liderArea && area ? this.integrantes.filter(integrante => integrante.liderEquipo === equipoTrue && integrante.liderArea === areaTrue && integrante.area.toLowerCase() === area.toLowerCase().trim())
+      : liderEquipo && liderArea ? this.integrantes.filter((integrante) => integrante.liderEquipo === equipoTrue && integrante.liderArea === areaTrue)
+      : liderEquipo && area ? this.integrantes.filter((integrante) => integrante.liderEquipo === equipoTrue && integrante.area.toLowerCase() === area.toLowerCase().trim())
+      : liderArea && area ? this.integrantes.filter((integrante) => integrante.liderArea === areaTrue && integrante.area.toLowerCase() === area.toLowerCase().trim())
+      : liderEquipo ? this.integrantes.filter((integrante) => integrante.liderEquipo === equipoTrue)
       : liderArea ? this.integrantes.filter((integrante) => integrante.liderArea === areaTrue)
+      : area ? this.integrantes.filter((integrante) => integrante.area.toLowerCase() === area.toLowerCase())
       : this.integrantes;
       if(integrantesFound?.length === 0) throw new NotFoundException(`El area con nombre: ${area}, no existe..`)
       return integrantesFound;
