@@ -32,7 +32,7 @@ export class EquipoController {
   @ApiQuery({ name: 'liderEquipo', required: false, description: "coloca el lider de equipo en valor true para buscarlo", enum: [ "true", "false" ] })
   @ApiQuery({ name: 'liderArea', required: false, description: "coloca el lider de area en valor true para buscarlo", enum: [ "true", "false" ] })
   @ApiQuery({ name: 'area', required: false, description: "coloca el area que quieres buscar", enum: [ Area.UxUi, Area.Frontend, Area.Backend ] })
-  @ApiOperation({ summary: "Muestra todos integrantes", description: "Muestra los integrantes y permite filtrar por lider de equipo, lider de area o areas" })
+  @ApiOperation({ summary: "Muestra todos integrantes", description: "Muestra los integrantes y permite filtrar por lider de equipo, lider de area o por area" })
   @Get('integrantes')
   getIntegrantes(@Query('liderEquipo') liderEquipo?: string, @Query('liderArea') liderArea?: string, @Query('area') area?: string): IntegranteDto[] { 
     return this.equipoService.getIntegrantes(liderEquipo, liderArea, area);
