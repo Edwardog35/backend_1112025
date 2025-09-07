@@ -4,22 +4,22 @@ import EquipoDTO from 'src/equipo/dtos/equipo.dto';
 import AreaDTO from './dtos/area.dto';
 import { Area } from './enums/area.enum';
 import { Rut } from './enums/rut.enum';
-import { Person } from './enums/person.enum';
+import { Name } from './enums/name.enum';
 
 @Injectable()
 export class EquipoService {
 
   private integrantes: IntegranteDto[] = [
-    new IntegranteDto(Person.delfinaHarms, Rut.delfinaHarms, Area.UxUi, true, false),
-    new IntegranteDto(Person.nicoleLagos, Rut.nicoleLagos, Area.UxUi, false, false),
-    new IntegranteDto(Person.franciscoHerbias, Rut.franciscoHerbias, Area.UxUi, false, false),
-    new IntegranteDto(Person.valentinaArriagada, Rut.valentinaArriagada, Area.UxUi, false, false),
-    new IntegranteDto(Person.bernardetteDiEugenio, Rut.bernardetteDiEugenio, Area.UxUi, false, false),
-    new IntegranteDto(Person.andreaAravena, Rut.andreaAravena, Area.Frontend, false, true),
-    new IntegranteDto(Person.lauryAngulo, Rut.lauryAngulo, Area.Frontend, true, false),
-    new IntegranteDto(Person.gabrielJones, Rut.gabrielJones, Area.Backend, true, false),
-    new IntegranteDto(Person.eduardoOrellana, Rut.eduardoOrellana, Area.Backend, false, false),
-    new IntegranteDto(Person.josePabloLubiano, Rut.josePabloLubiano, Area.Backend, false, false)
+    new IntegranteDto(Name.delfinaHarms, Rut.delfinaHarms, Area.UxUi, true, false),
+    new IntegranteDto(Name.nicoleLagos, Rut.nicoleLagos, Area.UxUi, false, false),
+    new IntegranteDto(Name.franciscoHerbias, Rut.franciscoHerbias, Area.UxUi, false, false),
+    new IntegranteDto(Name.valentinaArriagada, Rut.valentinaArriagada, Area.UxUi, false, false),
+    new IntegranteDto(Name.bernardetteDiEugenio, Rut.bernardetteDiEugenio, Area.UxUi, false, false),
+    new IntegranteDto(Name.andreaAravena, Rut.andreaAravena, Area.Frontend, false, true),
+    new IntegranteDto(Name.lauryAngulo, Rut.lauryAngulo, Area.Frontend, true, false),
+    new IntegranteDto(Name.gabrielJones, Rut.gabrielJones, Area.Backend, true, false),
+    new IntegranteDto(Name.eduardoOrellana, Rut.eduardoOrellana, Area.Backend, false, false),
+    new IntegranteDto(Name.josePabloLubiano, Rut.josePabloLubiano, Area.Backend, false, false)
   ];
   
   private equipo: EquipoDTO = new EquipoDTO('Grupo 4: Loopi', [Area.UxUi, Area.Frontend, Area.Backend], this.integrantes);

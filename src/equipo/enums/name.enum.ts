@@ -1,4 +1,4 @@
-export enum Person {
+export enum Name {
 
     delfinaHarms = 'Delfina Harms',
     nicoleLagos = 'Nicole Lagos',
