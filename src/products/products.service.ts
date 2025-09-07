@@ -162,7 +162,6 @@ export class ProductsService {
 
   createProduct = (createProductDto: CreateProductDto): ProductDto => {
     try {
-      if(!createProductDto.name || !createProductDto.descripction || !createProductDto.category || !createProductDto.quantity || !createProductDto.price || !createProductDto.state) throw new BadRequestException("Todos los campos son requeridos..");
       const productExist = this.products.find(product => product.name === createProductDto.name.toLowerCase().trim());
       if(productExist) throw new BadRequestException("Ese producto con ese nombre ya existe..");
       const newProduct = new ProductDto(

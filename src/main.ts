@@ -15,7 +15,7 @@ async function bootstrap() {
   const HOST = process.env.HOST ?? "localhost";
   const app = await NestFactory.create(AppModule);
   // Pipes
-  app.useGlobalPipes(new ValidationPipe());
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }));
   // Cors
   app.enableCors();
   // Swagger Config

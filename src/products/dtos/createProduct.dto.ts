@@ -12,7 +12,7 @@ export default class CreateProductDto {
 
     @ApiProperty({ description: "descripcion del producto", example: "Zapatillas para niños de 6 a 8 años, ideales para correr" })
     @IsString({ message: "la desripcion es un string" })
-    @Length(10, 50, { message: 'La descripcion debe contener entre 10 a 50 caracteres' })
+    @Length(30, 100, { message: 'La descripcion debe contener entre 10 a 50 caracteres' })
     descripction: string;
 
     @ApiProperty({ description: "categoria del producto", example: "Zapatillas" })
