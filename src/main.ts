@@ -8,12 +8,15 @@ import { PurchasesModule } from './purchases/purchases.module';
 import { EcommerceModule } from './ecommerce/ecommerce.module';
 import { HomeModule } from './home/home.module';
 import { ValidationPipe } from '@nestjs/common';
+import { MostrarUuidInterceptor } from './mostrar-uuid/mostrar-uuid.interceptor';
 
 async function bootstrap() {
   // Variables
   const PORT = process.env.PORT ?? 8080;
   const HOST = process.env.HOST ?? "localhost";
   const app = await NestFactory.create(AppModule);
+  // Interceptors
+  app.useGlobalInterceptors(new MostrarUuidInterceptor());
   // Pipes
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }));
   // Cors

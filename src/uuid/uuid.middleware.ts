@@ -4,7 +4,7 @@ import { Injectable, NestMiddleware } from '@nestjs/common';
 export class UuidMiddleware implements NestMiddleware {
   use(req: any, res: any, next: () => void) {
     const { id } = req.params;
-    console.log(id);
+    console.log("Middleware:", id);
     next();
   }
 }
