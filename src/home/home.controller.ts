@@ -1,6 +1,7 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Category } from 'src/products/enums/category.enum';
+import { Gender } from 'src/products/enums/gender.emun';
 import { Outstanding } from 'src/products/enums/outstanding.enum';
 import { State } from 'src/products/enums/state.enum';
 import { ProductsService } from 'src/products/products.service';
@@ -42,6 +43,14 @@ export class HomeController {
     @Get('productos-por-estado')
     productosPorEstado(@Query('state') state: string) {
         return this.productsService.getProducts().filter(product => product.state === state.toLowerCase().trim());
+    };
+
+    @ApiResponse({ status: 200, description: "Productos por genero" })
+    @ApiOperation({ summary: "Productos por genero", description: "Muestra todos los productos de un genero determinado" })
+    @ApiQuery({ name: 'gender', required: true, type: String, description: 'Estado del producto (obligatorio)', enum: [ Gender.male, Gender.female, Gender.unisex ] })
+    @Get('productos-por-genero')
+    productosPorGenero(@Query('gender') gender: string) {
+        return this.productsService.getProducts().filter(product => product.gender === gender.toLowerCase().trim());
     };
 
 };

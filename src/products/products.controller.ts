@@ -3,7 +3,6 @@ import { ProductsService } from './products.service';
 import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
 import { ApiBody, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { Outstanding } from './enums/outstanding.enum';
 import { Category } from './enums/category.enum';
 import { State } from './enums/state.enum';
 import ProductDto from './dtos/product.dto';
