@@ -6,14 +6,13 @@ export class MostrarUuidInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const req = context.switchToHttp().getRequest();
     const { id } = req.params;
-    console.log("Interceptor:")
     return next.handle()
     .pipe(
        tap((res) => {
-        console.log("existe:", id);
+        console.log("Interceptor:", id);
       }),
       catchError((error) => {
-        console.log("no existe:", id)
+        console.log("Interceptor:", error.message);
         return throwError(() => error);
       }),
       );
