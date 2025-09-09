@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ProductsModule } from './products/products.module';
@@ -8,7 +8,7 @@ import { EcommerceModule } from './ecommerce/ecommerce.module';
 import { PurchasesModule } from './purchases/purchases.module';
 import { HomeModule } from './home/home.module';
 import { ConfigModule } from '@nestjs/config';
-
+import { UuidMiddleware } from './uuid/uuid.middleware';
 
 @Module({
   imports: [ProductsModule, CartsModule, EquipoModule, EcommerceModule, PurchasesModule, HomeModule, ConfigModule.forRoot({
@@ -18,4 +18,12 @@ import { ConfigModule } from '@nestjs/config';
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(UuidMiddleware)  // el middleware que creaste
+      .forRoutes(
+        { path: '*/:id', method: RequestMethod.ALL },
+      ); // lo aplicas a todas las rutas, o puedes pasar controladores específicos
+  }
+};
