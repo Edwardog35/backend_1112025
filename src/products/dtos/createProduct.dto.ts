@@ -2,6 +2,7 @@ import { ApiProperty } from "@nestjs/swagger";
 import { State } from "../enums/state.enum";
 import { Category } from "../enums/category.enum";
 import { IsInt, IsString, Length, Min } from "class-validator";
+import { Gender } from "../enums/gender.emun";
 
 export default class CreateProductDto {
 
@@ -32,5 +33,9 @@ export default class CreateProductDto {
     @ApiProperty({ description: "estado del producto", example: "como nuevo" })
     @IsString({ message: "el estado es un string" })
     state: State;
+
+    @ApiProperty({ description: "genero del producto", example: "masculino" })
+    @IsString({ message: "el genero es un string" })
+    gender: Gender;
 
 };

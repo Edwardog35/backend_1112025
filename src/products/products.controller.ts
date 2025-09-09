@@ -7,6 +7,7 @@ import { Outstanding } from './enums/outstanding.enum';
 import { Category } from './enums/category.enum';
 import { State } from './enums/state.enum';
 import ProductDto from './dtos/product.dto';
+import { Gender } from './enums/gender.emun';
 
 @ApiTags("Documentación Productos:")
 @Controller('products')
@@ -16,12 +17,12 @@ export class ProductsController {
     
      @ApiResponse({ status: 200, description: "Todos los productos", type: ProductDto })
      @ApiQuery({ name: 'category', required: false, type: String, description: 'Categoría del producto (opcional)', enum: [ Category.category1, Category.category2, Category.category3, Category.category4, Category.category5, Category.category6, Category.category7, Category.category8, Category.category9 ] })
-     @ApiQuery({ name: 'outstanding', required: false, type: String, description: 'Producto destacado o no (opcional)', enum: [ Outstanding.true, Outstanding.false ] })
      @ApiQuery({ name: 'state', required: false, type: String, description: 'Estado del producto (opcional)', enum: [ State.withOutDetail, State.likeNew, State.lowUsage ] })
+     @ApiQuery({ name: 'gender', required: false, type: String, description: 'Producto por genero (opcional)', enum: [ Gender.male, Gender.female, Gender.unisex ] })
      @ApiOperation({ summary: "Muestra los productos", description: "Muestra los productos pudiendo filtrar por la categoria" })
      @Get()
-     getProducts(@Query('category') category?: string, @Query('outstanding') outstanding?: string, @Query('state') state?: string): ProductDto[] {
-          return this.productsService.getProducts(category, outstanding, state);
+     getProducts(@Query('category') category?: string, @Query('state') state?: string, @Query('gender') gender?: string): ProductDto[] {
+          return this.productsService.getProducts(category, state, gender);
      }
      
      @ApiResponse({ status: 200, description: "Producto obtenido por el id", type: ProductDto })

@@ -5,6 +5,7 @@ import UpdateProductDto from './dtos/updateProduct.dto';
 import { State } from './enums/state.enum';
 import { Category } from './enums/category.enum';
 import { v4 as uuidv4 } from 'uuid';
+import { Gender } from './enums/gender.emun';
 
 @Injectable()
 export class ProductsService {
@@ -19,7 +20,8 @@ export class ProductsService {
       Category.category1,
       4,
       35000,
-      State.likeNew
+      State.likeNew,
+      Gender.male
       )
     );
 
@@ -30,7 +32,8 @@ export class ProductsService {
         Category.category2,
         6,
         22000,
-        State.lowUsage
+        State.lowUsage,
+        Gender.female
       )
     );
 
@@ -42,7 +45,8 @@ export class ProductsService {
         Category.category3,
         10,
         28000,
-        State.withOutDetail
+        State.withOutDetail,
+        Gender.unisex
       )
     );
 
@@ -54,7 +58,8 @@ export class ProductsService {
         Category.category4,
         5,
         18000,
-        State.likeNew
+        State.likeNew,
+        Gender.male
       )
     );
 
@@ -66,7 +71,8 @@ export class ProductsService {
         Category.category5,
         3,
         25000,
-        State.lowUsage
+        State.lowUsage,
+        Gender.female
       )
     );
 
@@ -78,7 +84,8 @@ export class ProductsService {
         Category.category6,
         7,
         21000,
-        State.withOutDetail
+        State.withOutDetail,
+        Gender.male
       )
     );
 
@@ -90,7 +97,8 @@ export class ProductsService {
         Category.category7,
         4,
         19000,
-        State.likeNew
+        State.likeNew,
+        Gender.female
       )
     );
 
@@ -102,7 +110,8 @@ export class ProductsService {
         Category.category8,
         8,
         30000,
-        State.lowUsage
+        State.lowUsage,
+        Gender.unisex
       )
     );
 
@@ -114,7 +123,8 @@ export class ProductsService {
         Category.category1,
         5,
         27000,
-        State.withOutDetail
+        State.withOutDetail,
+        Gender.female
       )
     );
 
@@ -126,22 +136,22 @@ export class ProductsService {
         Category.category9,
         12,
         15000,
-        State.likeNew
+        State.likeNew,
+        Gender.unisex
       )
     );
 
   };
 
-  getProducts = (category?: string, outstanding?: string, state?: string): ProductDto[] => {
+  getProducts = (category?: string, state?: string, gender?: string): ProductDto[] => {
     try {
-      const outstandingTrue = outstanding?.toLowerCase().trim() === "true" ? true : false;
-      const products = (category && outstanding && state) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.outstanding === outstandingTrue && product.state === state.toLowerCase().trim())
-      : ( category && outstanding ) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.outstanding === outstandingTrue)
+      const products = (category && state && gender) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.state === state.toLowerCase().trim() && product.gender === gender.toLowerCase().trim())
       : ( category && state ) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.state === state.toLowerCase().trim())
-      : ( outstanding && state ) ? this.products.filter(product => product.outstanding === outstandingTrue && product.state === state.toLowerCase().trim())
+      : ( category && gender ) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.gender === gender.toLowerCase().trim())
+      : ( state && gender ) ? this.products.filter(product => product.state === state.toLowerCase().trim() && product.gender === gender.toLowerCase().trim())
       : category ? this.products.filter(product => product.category === category.toLowerCase().trim())
-      : outstanding ? this.products.filter(product => product.outstanding === outstandingTrue)
       : state ? this.products.filter(product => product.state === state.toLowerCase().trim())
+      : gender ? this.products.filter(product => product.gender === gender.toLowerCase().trim())
       : this.products;
       return products.sort((a, b) => Number(b.outstanding) - Number(a.outstanding));
     } catch (error) {
@@ -171,7 +181,8 @@ export class ProductsService {
         createProductDto.category,
         createProductDto.quantity,
         createProductDto.price,
-        createProductDto.state
+        createProductDto.state,
+        createProductDto.gender
       );
       this.products.push(newProduct);
       return newProduct;
@@ -192,6 +203,7 @@ export class ProductsService {
       product.quantity = updateProductDto.quantity ?? product.quantity;
       product.price = updateProductDto.price ?? product.price;
       product.state = updateProductDto.state ?? product.state;
+      product.gender = updateProductDto.gender ?? product.gender;
       return product;
     } catch (error) {
       if(error instanceof HttpException) throw error;
