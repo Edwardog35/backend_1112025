@@ -9,12 +9,15 @@ import { EcommerceModule } from './ecommerce/ecommerce.module';
 import { HomeModule } from './home/home.module';
 import { ValidationPipe } from '@nestjs/common';
 import { MostrarUuidInterceptor } from './mostrar-uuid/mostrar-uuid.interceptor';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
-  // Variables
-  const PORT = process.env.PORT ?? 8080;
-  const HOST = process.env.HOST ?? "localhost";
   const app = await NestFactory.create(AppModule);
+  // env
+  const configService = app.get(ConfigService);
+  // Variables
+  const PORT: number = configService.get<number>('PORT') || 8080;
+  const HOST: string = configService.get<string>('HOST') || "127.0.0.1";
   // Interceptors
   app.useGlobalInterceptors(new MostrarUuidInterceptor());
   // Pipes
