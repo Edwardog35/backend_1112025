@@ -145,6 +145,7 @@ export class ProductsService {
 
   getProducts = (category?: string, state?: string, gender?: string): ProductDto[] => {
     try {
+      console.log("Paso por el controllador");
       const products = (category && state && gender) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.state === state.toLowerCase().trim() && product.gender === gender.toLowerCase().trim())
       : ( category && state ) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.state === state.toLowerCase().trim())
       : ( category && gender ) ? this.products.filter(product => product.category === category.toLowerCase().trim() && product.gender === gender.toLowerCase().trim())

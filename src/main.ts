@@ -8,7 +8,7 @@ import { PurchasesModule } from './purchases/purchases.module';
 import { EcommerceModule } from './ecommerce/ecommerce.module';
 import { HomeModule } from './home/home.module';
 import { ValidationPipe } from '@nestjs/common';
-import { MostrarUuidInterceptor } from './mostrar-uuid/mostrar-uuid.interceptor';
+import { MostrarUuidInterceptor } from './interceptor/mostrar-uuid.interceptor';
 import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {

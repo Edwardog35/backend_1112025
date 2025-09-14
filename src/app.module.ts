@@ -8,7 +8,7 @@ import { EcommerceModule } from './ecommerce/ecommerce.module';
 import { PurchasesModule } from './purchases/purchases.module';
 import { HomeModule } from './home/home.module';
 import { ConfigModule } from '@nestjs/config';
-import { UuidMiddleware } from './uuid/uuid.middleware';
+import { UuidMiddleware } from './middleware/uuid.middleware';
 
 @Module({
   imports: [ProductsModule, CartsModule, EquipoModule, EcommerceModule, PurchasesModule, HomeModule, ConfigModule.forRoot({
@@ -22,8 +22,6 @@ export class AppModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(UuidMiddleware)  // el middleware que creaste
-      .forRoutes(
-        { path: '*/:id', method: RequestMethod.ALL },
-      ); // lo aplicas a todas las rutas, o puedes pasar controladores específicos
+      .forRoutes('*'); // lo aplicas a todas las rutas, o puedes pasar controladores específicos
   }
 };
