@@ -4,7 +4,7 @@ import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
 import { State } from './enums/state.enum';
 import { Category } from './enums/category.enum';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { Gender } from './enums/gender.emun';
 
 @Injectable()
@@ -14,7 +14,7 @@ export class ProductsService {
 
   constructor() {
     this.products.push(new ProductDto(
-      uuidv4(),
+      randomUUID(),
       "chaqueta invierno niño",
       "Chaqueta térmica impermeable para niños de 5 a 7 años, con forro polar interior y capucha desmontable.",
       Category.category1,
@@ -26,7 +26,7 @@ export class ProductsService {
     );
 
     this.products.push(new ProductDto(
-        uuidv4(),
+        randomUUID(),
         "pantalón jeans niña",
         "Jeans elasticados para niñas de 6 a 8 años, corte slim fit, color azul oscuro.",
         Category.category2,
@@ -39,7 +39,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        uuidv4(),
+        randomUUID(),
         "zapatillas deportivas unisex",
         "Zapatillas deportivas livianas, con suela antideslizante y ventilación, tallas 28 a 33.",
         Category.category3,
@@ -52,7 +52,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        uuidv4(),
+        randomUUID(),
         "polerón niño",
         "Polerón de algodón con cierre frontal y bolsillos, ideal para días fríos de otoño e invierno.",
         Category.category4,
@@ -65,7 +65,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        uuidv4(),
+        randomUUID(),
         "vestido niña verano",
         "Vestido de algodón fresco, estampado floral, ideal para niñas de 3 a 5 años en días soleados.",
         Category.category5,
@@ -78,7 +78,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        uuidv4(),
+        randomUUID(),
         "camisa manga larga niño",
         "Camisa de algodón 100%, color celeste, con botones al frente y bolsillo lateral.",
         Category.category6,
@@ -91,7 +91,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        uuidv4(),
+        randomUUID(),
         "falda plisada niña",
         "Falda plisada en tela ligera, color rosado pastel, con elástico ajustable en la cintura.",
         Category.category7,
@@ -104,7 +104,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        uuidv4(),
+        randomUUID(),
         "buzo deportivo unisex",
         "Conjunto deportivo de dos piezas (chaqueta + pantalón), material respirable, ideal para actividad física.",
         Category.category8,
@@ -117,7 +117,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        uuidv4(),
+        randomUUID(),
         "chaqueta jeans niña",
         "Chaqueta de mezclilla clásica, resistente y con bolsillos frontales, tallas 6 a 10 años.",
         Category.category1,
@@ -130,7 +130,7 @@ export class ProductsService {
 
     this.products.push(
       new ProductDto(
-        uuidv4(),
+        randomUUID(),
         "sandalias verano unisex",
         "Sandalias cómodas con ajuste de velcro, suela antideslizante, disponibles en tallas 25 a 30.",
         Category.category9,
@@ -175,7 +175,7 @@ export class ProductsService {
       const productExist = this.products.find(product => product.name === createProductDto.name.toLowerCase().trim());
       if(productExist) throw new BadRequestException("Ese producto con ese nombre ya existe..");
       const newProduct = new ProductDto(
-        uuidv4(),
+        randomUUID(),
         createProductDto.name,
         createProductDto.descripction,
         createProductDto.category,

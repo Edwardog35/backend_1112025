@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
@@ -29,7 +29,9 @@ export class ProductsController {
      @ApiParam({ name: 'id', description: "id del producto" })
      @ApiOperation({ summary: "Muestra un producto", description: "Muestra el detalle de un producto por el id" })
      @Get(':id')
-     getProductById(@Param('id') id: string): ProductDto {
+     getProductById(@Req() req, @Param('id') id: string): ProductDto {
+          const requestId = req.params;
+          console.log('Desde controller:', requestId);
           return this.productsService.getProductById(id);
      }
 

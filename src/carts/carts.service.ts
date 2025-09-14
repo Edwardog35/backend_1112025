@@ -1,6 +1,6 @@
 import { HttpException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import CartDto from './dtos/cart.dto';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 @Injectable()
 export class CartsService {
@@ -8,7 +8,7 @@ export class CartsService {
   private carts: CartDto[] = [];
 
   constructor() {
-    this.carts.push(new CartDto(uuidv4()))
+    this.carts.push(new CartDto(randomUUID()))
   };
 
   getCarts = (): CartDto[] => {
@@ -32,7 +32,7 @@ export class CartsService {
 
   createCart = (): CartDto => {
     try {
-      const newCart = new CartDto(uuidv4());
+      const newCart = new CartDto(randomUUID());
       this.carts.push(newCart);
       return newCart;
     } catch (error) {
