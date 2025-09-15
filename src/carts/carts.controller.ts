@@ -1,8 +1,10 @@
-import { Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { Controller, Delete, Get, Param, Post, UseFilters } from '@nestjs/common';
 import { CartsService } from './carts.service';
 import CartDto from './dtos/cart.dto';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ExceptionErrorFilter } from 'src/filter/exception-error.filter';
 
+@UseFilters(new ExceptionErrorFilter())
 @ApiTags("Documentación Carrito:")
 @Controller('carts')
 export class CartsController {

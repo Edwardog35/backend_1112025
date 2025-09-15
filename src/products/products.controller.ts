@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseFilters } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import CreateProductDto from './dtos/createProduct.dto';
 import UpdateProductDto from './dtos/updateProduct.dto';
@@ -7,7 +7,9 @@ import { Category } from './enums/category.enum';
 import { State } from './enums/state.enum';
 import ProductDto from './dtos/product.dto';
 import { Gender } from './enums/gender.emun';
+import { ExceptionErrorFilter } from 'src/filter/exception-error.filter';
 
+@UseFilters(new ExceptionErrorFilter())
 @ApiTags("Documentación Productos:")
 @Controller('products')
 export class ProductsController {
