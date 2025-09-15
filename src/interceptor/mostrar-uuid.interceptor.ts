@@ -13,7 +13,7 @@ export class MostrarUuidInterceptor implements NestInterceptor {
         console.log("Despues de la respuesta del controlador:");
         console.log("requestId:", req.requestId);
         console.log("metodo Http:", req.method);
-        console.log("Path:", `http://${req.headers.host}${req.originalUrl}`);
+        console.log("Path:", req.originalUrl);
         if(req.body) {
           console.log("Body:", req.body);
         }
