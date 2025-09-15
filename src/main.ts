@@ -10,6 +10,7 @@ import { HomeModule } from './home/home.module';
 import { ValidationPipe } from '@nestjs/common';
 import { MostrarUuidInterceptor } from './interceptor/mostrar-uuid.interceptor';
 import { ConfigService } from '@nestjs/config';
+import { ExceptionErrorFilter } from './filter/exception-error.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -20,6 +21,8 @@ async function bootstrap() {
   const HOST: string = configService.get<string>('HOST') || "127.0.0.1";
   // Interceptors
   app.useGlobalInterceptors(new MostrarUuidInterceptor());
+  // Filters
+  app.useGlobalFilters(new ExceptionErrorFilter());
   // Pipes
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }));
   // Cors
