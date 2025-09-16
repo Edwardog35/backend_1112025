@@ -22,7 +22,7 @@ async function bootstrap() {
   // Interceptors
   app.useGlobalInterceptors(new MostrarUuidInterceptor());
   // Filters
-  app.useGlobalFilters(new ExceptionErrorFilter());
+  app.useGlobalFilters(new ExceptionErrorFilter())
   // Pipes
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }));
   // Cors
