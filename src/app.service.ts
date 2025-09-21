@@ -15,4 +15,4 @@ export class AppService {
               </div>
             </div>`;
   }
-};
+}

@@ -1,7 +1,5 @@
 export enum Gender {
-
-    male = "masculino",
-    female = "femenino",
-    unisex = "unisex"
-
-};
+  male = 'masculino',
+  female = 'femenino',
+  unisex = 'unisex',
+}

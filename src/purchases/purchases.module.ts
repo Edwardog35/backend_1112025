@@ -7,6 +7,6 @@ import { CartsModule } from 'src/carts/carts.module';
 @Module({
   controllers: [PurchasesController],
   providers: [PurchasesService],
-  imports: [ ProductsModule, CartsModule ]
+  imports: [ProductsModule, CartsModule],
 })
 export class PurchasesModule {}

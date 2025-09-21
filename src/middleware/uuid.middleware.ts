@@ -5,8 +5,8 @@ import { randomUUID } from 'crypto';
 export class UuidMiddleware implements NestMiddleware {
   use(req: any, res: any, next: () => void) {
     const uuid = randomUUID();
-    req["requestId"] = uuid;
-    console.log("Middleware:");
+    req['requestId'] = uuid;
+    console.log('Middleware:');
     console.log(`requestId: ${req.requestId}`);
     next();
   }

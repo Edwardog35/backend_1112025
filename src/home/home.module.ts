@@ -5,6 +5,6 @@ import { ProductsModule } from 'src/products/products.module';
 @Module({
   controllers: [HomeController],
   providers: [],
-  imports: [ProductsModule]
+  imports: [ProductsModule],
 })
 export class HomeModule {}

@@ -11,17 +11,25 @@ import { ConfigModule } from '@nestjs/config';
 import { UuidMiddleware } from './middleware/uuid.middleware';
 
 @Module({
-  imports: [ProductsModule, CartsModule, EquipoModule, EcommerceModule, PurchasesModule, HomeModule, ConfigModule.forRoot({
+  imports: [
+    ProductsModule,
+    CartsModule,
+    EquipoModule,
+    EcommerceModule,
+    PurchasesModule,
+    HomeModule,
+    ConfigModule.forRoot({
       isGlobal: true, // hace que esté disponible en toda la app sin volver a importarlo
       envFilePath: '.env.example',
-    }),],
+    }),
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
-      .apply(UuidMiddleware)  // el middleware que creaste
+      .apply(UuidMiddleware) // el middleware que creaste
       .forRoutes('*'); // lo aplicas a todas las rutas, o puedes pasar controladores específicos
   }
-};
+}

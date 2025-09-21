@@ -4,6 +4,6 @@ import { EcommerceController } from './ecommerce.controller';
 
 @Module({
   providers: [EcommerceService],
-  controllers: [EcommerceController]
+  controllers: [EcommerceController],
 })
 export class EcommerceModule {}

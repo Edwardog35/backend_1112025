@@ -1,7 +1,5 @@
 export enum Area {
-
-    UxUi = "Ux/Ui",
-    Frontend = "Frontend",
-    Backend = "Backend"
-
-};
+  UxUi = 'Ux/Ui',
+  Frontend = 'Frontend',
+  Backend = 'Backend',
+}

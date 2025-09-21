@@ -1,22 +1,18 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty } from '@nestjs/swagger';
 
 export default class CartDto {
+  @ApiProperty({ description: 'id del carrito' })
+  id: string;
 
-    @ApiProperty({ description: "id del carrito" })
-    id: string;
+  @ApiProperty({ description: 'productos del carrito' })
+  products: any[];
 
-    @ApiProperty({ description: "productos del carrito" })
-    products: any[];
+  @ApiProperty({ description: 'precio total' })
+  total: number;
 
-    @ApiProperty({ description: "precio total" })
-    total: number;
-
-    constructor(
-        id: string,
-    ) {
-        this.id = id;
-        this.products = [];
-        this.total = 0;
-    };
-
-};
+  constructor(id: string) {
+    this.id = id;
+    this.products = [];
+    this.total = 0;
+  }
+}
