@@ -30,7 +30,7 @@ async function bootstrap() {
   app.enableCors();
   // Swagger Config
   const config = new DocumentBuilder()
-  .setTitle(pkg.name)
+  .setTitle(`${pkg.group} - ${pkg.name}`)
   .setDescription(pkg.description)
   .setVersion(pkg.version)
   .setLicense(pkg.license, pkg.url)
@@ -43,7 +43,6 @@ async function bootstrap() {
   const documentCarts = SwaggerModule.createDocument(app, config, { include: [CartsModule] });
   const documentPurchases = SwaggerModule.createDocument(app, config, { include: [PurchasesModule] });
   const documentHome = SwaggerModule.createDocument(app, config, { include: [HomeModule] });
-  console.log(documentCarts);
   // Swagger Setup
   SwaggerModule.setup('docs/ecommerce', app, documentEcommerce);
   SwaggerModule.setup('docs/equipo', app, documentEquipo);
