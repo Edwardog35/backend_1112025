@@ -20,7 +20,6 @@ async function bootstrap() {
   // Variables
   const PORT: number = configService.get<number>('PORT') || 8080;
   const HOST: string = configService.get<string>('HOST') || '127.0.0.1';
-  let modulo: string = "";
   // Interceptors
   app.useGlobalInterceptors(new MostrarUuidInterceptor());
   // Filters
@@ -43,7 +42,7 @@ async function bootstrap() {
   // Swagger Config
   modulos.forEach(({ name, include }) => {
     const config = new DocumentBuilder()
-      .setTitle(`${pkg.name} - Módulo: ${name.toUpperCase()}`)
+      .setTitle(`${pkg.name} - Módulo: ${name}`)
       .setDescription(pkg.description)
       .setVersion(pkg.version)
       .setLicense(pkg.license, pkg.url)
