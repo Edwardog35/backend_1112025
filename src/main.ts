@@ -12,7 +12,6 @@ import { MostrarUuidInterceptor } from './interceptor/mostrar-uuid.interceptor';
 import { ConfigService } from '@nestjs/config';
 import { ExceptionErrorFilter } from './filter/exception-error.filter';
 import pkg from 'package.json';
-import { Modulo } from './enum/modulo.enum';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -31,15 +30,16 @@ async function bootstrap() {
   );
   // Cors
   app.enableCors();
-  // Swagger Config
+  // Modulos
   const modulos = [
-    { name: Modulo.products, include: [ProductsModule] },
-    { name: Modulo.carts, include: [CartsModule] },
-    { name: Modulo.equipo, include: [EquipoModule] },
-    { name: Modulo.purchases, include: [PurchasesModule] },
-    { name: Modulo.ecommerce, include: [EcommerceModule] },
-    { name: Modulo.home, include: [HomeModule] },
+    { name: "Products", include: [ProductsModule] },
+    { name: "Carts", include: [CartsModule] },
+    { name: "Equipo", include: [EquipoModule] },
+    { name: "Purchases", include: [PurchasesModule] },
+    { name: "Ecommerce", include: [EcommerceModule] },
+    { name: "Home", include: [HomeModule] },
   ];
+  // Swagger Config
   modulos.forEach(({ name, include }) => {
     const config = new DocumentBuilder()
       .setTitle(`${pkg.name} - Módulo: ${name}`)
