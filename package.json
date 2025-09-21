@@ -1,8 +1,14 @@
 {
-  "name": "back-end",
-  "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "group": "loopi",
+  "name": "kids4kids",
+  "version": "0.0.4",
+  "description": "API Taller U de Chile – Backend",
+  "url": "www.kids4kids.com",
+  "author": {
+    "name": "José Pablo Lubiano",
+    "email": "lubiano83@gmail.com",
+    "url": "https://www.linkedin.com/in/jos%C3%A9-pablo-lubiano-08559b9a/"
+  },
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
