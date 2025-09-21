@@ -12,6 +12,7 @@ import { MostrarUuidInterceptor } from './interceptor/mostrar-uuid.interceptor';
 import { ConfigService } from '@nestjs/config';
 import { ExceptionErrorFilter } from './filter/exception-error.filter';
 import pkg from 'package.json';
+import { Modulo } from './enum/modulo.enum';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -31,39 +32,25 @@ async function bootstrap() {
   // Cors
   app.enableCors();
   // Swagger Config
-  const config = new DocumentBuilder()
-    .setTitle(`${pkg.group} - ${pkg.name}`)
-    .setDescription(pkg.description)
-    .setVersion(pkg.version)
-    .setLicense(pkg.license, pkg.url)
-    .setContact(pkg.author.name, pkg.author.url, pkg.author.email)
-    .build();
-  // Swagger Document
-  const documentEcommerce = SwaggerModule.createDocument(app, config, {
-    include: [EcommerceModule],
-  });
-  const documentEquipo = SwaggerModule.createDocument(app, config, {
-    include: [EquipoModule],
-  });
-  const documentProducts = SwaggerModule.createDocument(app, config, {
-    include: [ProductsModule],
-  });
-  const documentCarts = SwaggerModule.createDocument(app, config, {
-    include: [CartsModule],
-  });
-  const documentPurchases = SwaggerModule.createDocument(app, config, {
-    include: [PurchasesModule],
-  });
-  const documentHome = SwaggerModule.createDocument(app, config, {
-    include: [HomeModule],
-  });
-  // Swagger Setup
-  SwaggerModule.setup('docs/ecommerce', app, documentEcommerce);
-  SwaggerModule.setup('docs/equipo', app, documentEquipo);
-  SwaggerModule.setup('docs/products', app, documentProducts);
-  SwaggerModule.setup('docs/carts', app, documentCarts);
-  SwaggerModule.setup('docs/purchases', app, documentPurchases);
-  SwaggerModule.setup('docs/home', app, documentHome);
+  const modulos = [
+    { name: Modulo.products, include: [ProductsModule] },
+    { name: Modulo.carts, include: [CartsModule] },
+    { name: Modulo.equipo, include: [EquipoModule] },
+    { name: Modulo.purchases, include: [PurchasesModule] },
+    { name: Modulo.ecommerce, include: [EcommerceModule] },
+    { name: Modulo.home, include: [HomeModule] },
+  ];
+  modulos.forEach(({ name, include }) => {
+    const config = new DocumentBuilder()
+      .setTitle(`${pkg.name} - Módulo: ${name}`)
+      .setDescription(pkg.description)
+      .setVersion(pkg.version)
+      .setLicense(pkg.license, pkg.url)
+      .setContact(pkg.author.name, pkg.author.url, pkg.author.email)
+      .build();
+  const document = SwaggerModule.createDocument(app, config, { include });
+  SwaggerModule.setup(`docs/${name}`, app, document);
+});
   // Listen
   await app.listen(PORT);
   console.log(`Escuchando en http://${HOST}:${PORT}`);
