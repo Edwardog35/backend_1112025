@@ -60,7 +60,7 @@ bash:
 
 
 ## 3. Configuración
-**El proyecto utiliza variables de entorno desde un archivo .env**
+**El proyecto utiliza variables de entorno desde el archivo .env.example**
 
 **Ejemplo de configuración:**
 
@@ -76,7 +76,7 @@ Usa .env.example como plantilla para configurar tu entorno.
 
 bash:
 
-`npm run start`
+`npm run dev`
 
 
 ## 5. Ejecución - Producción
