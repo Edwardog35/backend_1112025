@@ -12,6 +12,7 @@ import { MostrarUuidInterceptor } from './interceptor/mostrar-uuid.interceptor';
 import { ConfigService } from '@nestjs/config';
 import { ExceptionErrorFilter } from './filter/exception-error.filter';
 import pkg from 'package.json';
+import { DocsModule } from './docs/docs.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -39,6 +40,7 @@ async function bootstrap() {
     { name: "Purchases", include: [PurchasesModule] },
     { name: "Ecommerce", include: [EcommerceModule] },
     { name: "Home", include: [HomeModule] },
+    { name: "Docs", include: [DocsModule] },
   ];
   // Swagger Config
   modulos.forEach(({ name, include }) => {
@@ -50,7 +52,7 @@ async function bootstrap() {
       .setContact(pkg.author.name, pkg.author.url, pkg.author.email)
       .build();
     const document = SwaggerModule.createDocument(app, config, { include });
-    SwaggerModule.setup(`docs/${name}`, app, document);
+    SwaggerModule.setup(`api/${name}`, app, document);
   });
   // Listen
   await app.listen(PORT);
