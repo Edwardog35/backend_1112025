@@ -9,6 +9,7 @@ import { PurchasesModule } from './purchases/purchases.module';
 import { HomeModule } from './home/home.module';
 import { ConfigModule } from '@nestjs/config';
 import { UuidMiddleware } from './middleware/uuid.middleware';
+import { DocsModule } from './docs/docs.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { UuidMiddleware } from './middleware/uuid.middleware';
       isGlobal: true, // hace que esté disponible en toda la app sin volver a importarlo
       envFilePath: '.env.example',
     }),
+    DocsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
