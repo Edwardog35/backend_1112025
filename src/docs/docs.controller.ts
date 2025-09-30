@@ -8,7 +8,7 @@ import { State } from 'src/products/enums/state.enum';
 @Controller('docs')
 export class DocsController {
 
-    @Get('products/categories')
+    @Get('products-categories')
     @ApiResponse({ status: 200, description: 'Todos las categorias' })
     @ApiOperation({
         summary: 'Muestra las Categorias',
@@ -19,7 +19,7 @@ export class DocsController {
         return Object.values(Category);
     };
 
-    @Get('products/genders')
+    @Get('products-genders')
     @ApiResponse({ status: 200, description: 'Todos los generos' })
     @ApiOperation({
         summary: 'Muestra los Generos',
@@ -30,7 +30,7 @@ export class DocsController {
         return Object.values(Gender);
     };
 
-    @Get('products/outstandings')
+    @Get('products-outstandings')
     @ApiResponse({ status: 200, description: 'Todos los destacados' })
     @ApiOperation({
         summary: 'Muestra los Destacados',
@@ -41,7 +41,7 @@ export class DocsController {
         return Object.values(Outstanding);
     };
 
-    @Get('products/states')
+    @Get('products-states')
     @ApiResponse({ status: 200, description: 'Todos los estados' })
     @ApiOperation({
         summary: 'Muestra los Estados',
