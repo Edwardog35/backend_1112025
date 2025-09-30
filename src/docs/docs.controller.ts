@@ -1,9 +1,9 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { Category, categoryArray } from 'src/products/enums/category.enum';
-import { Gender, genderArray } from 'src/products/enums/gender.emun';
-import { Outstanding, outstandingArray } from 'src/products/enums/outstanding.enum';
-import { State, stateArray } from 'src/products/enums/state.enum';
+import { Category } from 'src/products/enums/category.enum';
+import { Gender } from 'src/products/enums/gender.emun';
+import { Outstanding } from 'src/products/enums/outstanding.enum';
+import { State } from 'src/products/enums/state.enum';
 
 @Controller('docs')
 export class DocsController {
@@ -16,7 +16,7 @@ export class DocsController {
         'Muestra todas las categorias de los productos utilizadas para filtrar',
     })
     getCategoriesFromProducts(): Category[] {
-        return categoryArray;
+        return Object.values(Category);
     };
 
     @Get('products/genders')
@@ -27,7 +27,7 @@ export class DocsController {
         'Muestra todos las generos de los productos utilizadas para filtrar',
     })
     getGenderFromProducts(): Gender[] {
-        return genderArray;
+        return Object.values(Gender);
     };
 
     @Get('products/outstandings')
@@ -38,7 +38,7 @@ export class DocsController {
         'Muestra todos las destacados de los productos utilizadas para filtrar',
     })
     getOutstandingFromProducts(): Outstanding[] {
-        return outstandingArray;
+        return Object.values(Outstanding);
     };
 
     @Get('products/states')
@@ -49,7 +49,7 @@ export class DocsController {
         'Muestra todos los estados de los productos utilizadas para filtrar',
     })
     getStateFromProducts(): State[] {
-        return stateArray;
+        return Object.values(State);
     };
 
 };

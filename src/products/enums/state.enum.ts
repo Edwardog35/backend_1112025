@@ -3,5 +3,3 @@ export enum State {
   lowUsage = 'poco uso',
   likeNew = 'como nuevo',
 };
-
-export const stateArray = Object.values(State);

@@ -9,5 +9,3 @@ export enum Category {
   category8 = 'buzos',
   category9 = 'sandalias',
 };
-
-export const categoryArray = Object.values(Category);
