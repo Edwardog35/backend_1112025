@@ -35,14 +35,14 @@ async function bootstrap() {
   app.enableCors();
   // Modulos
   const modulos = [
-    { name: "Products", include: [ProductsModule] },
-    { name: "Carts", include: [CartsModule] },
-    { name: "Equipo", include: [EquipoModule] },
-    { name: "Purchases", include: [PurchasesModule] },
-    { name: "Ecommerce", include: [EcommerceModule] },
-    { name: "Users", include: [UsersModule] },
-    { name: "Home", include: [HomeModule] },
-    { name: "Docs", include: [DocsModule] },
+    { name: 'Products', include: [ProductsModule] },
+    { name: 'Carts', include: [CartsModule] },
+    { name: 'Equipo', include: [EquipoModule] },
+    { name: 'Purchases', include: [PurchasesModule] },
+    { name: 'Ecommerce', include: [EcommerceModule] },
+    { name: 'Users', include: [UsersModule] },
+    { name: 'Home', include: [HomeModule] },
+    { name: 'Docs', include: [DocsModule] },
   ];
   // Swagger Config
   modulos.forEach(({ name, include }) => {
