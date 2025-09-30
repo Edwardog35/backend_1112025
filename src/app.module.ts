@@ -10,6 +10,7 @@ import { HomeModule } from './home/home.module';
 import { ConfigModule } from '@nestjs/config';
 import { UuidMiddleware } from './middleware/uuid.middleware';
 import { DocsModule } from './docs/docs.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { DocsModule } from './docs/docs.module';
       envFilePath: '.env.example',
     }),
     DocsModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
