@@ -21,7 +21,8 @@ async function bootstrap() {
   // Variables
   const PORT: number = configService.get<number>('PORT') || 8080;
   const HOST: string = configService.get<string>('HOST') || '127.0.0.1';
-  const AMBIENTE: string = configService.get<string>('AMBIENTE') || 'Produccion';
+  const AMBIENTE: string =
+    configService.get<string>('AMBIENTE') || 'Produccion';
   // Interceptors
   app.useGlobalInterceptors(new MostrarUuidInterceptor());
   // Filters
@@ -34,13 +35,13 @@ async function bootstrap() {
   app.enableCors();
   // Modulos
   const modulos = [
-    { name: "Products", include: [ProductsModule] },
-    { name: "Carts", include: [CartsModule] },
-    { name: "Equipo", include: [EquipoModule] },
-    { name: "Purchases", include: [PurchasesModule] },
-    { name: "Ecommerce", include: [EcommerceModule] },
-    { name: "Home", include: [HomeModule] },
-    { name: "Docs", include: [DocsModule] },
+    { name: 'Products', include: [ProductsModule] },
+    { name: 'Carts', include: [CartsModule] },
+    { name: 'Equipo', include: [EquipoModule] },
+    { name: 'Purchases', include: [PurchasesModule] },
+    { name: 'Ecommerce', include: [EcommerceModule] },
+    { name: 'Home', include: [HomeModule] },
+    { name: 'Docs', include: [DocsModule] },
   ];
   // Swagger Config
   modulos.forEach(({ name, include }) => {

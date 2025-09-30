@@ -1,5 +1,6 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import ProductDto from 'src/products/dtos/product.dto';
 import { Category } from 'src/products/enums/category.enum';
 import { Gender } from 'src/products/enums/gender.emun';
 import { Outstanding } from 'src/products/enums/outstanding.enum';
@@ -24,7 +25,7 @@ export class HomeController {
     default: '5',
   })
   @Get('ultimos-productos-agregados')
-  ultimosProductosAgregados(@Query('quantity') quantity: string) {
+  ultimosProductosAgregados(@Query('quantity') quantity: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .slice(-Number(quantity))
@@ -44,7 +45,7 @@ export class HomeController {
     enum: [Outstanding.true, Outstanding.false],
   })
   @Get('productos-destacados')
-  productosDestacados(@Query('outstanding') outstanding: string) {
+  productosDestacados(@Query('outstanding') outstanding: string): ProductDto[] {
     const outstandingTrue =
       outstanding?.toLowerCase().trim() === 'true' ? true : false;
     return this.productsService
@@ -75,7 +76,7 @@ export class HomeController {
     ],
   })
   @Get('productos-por-categoria')
-  productosPorCategoria(@Query('category') category: string) {
+  productosPorCategoria(@Query('category') category: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .filter((product) => product.category === category.toLowerCase().trim());
@@ -94,7 +95,7 @@ export class HomeController {
     enum: [State.withOutDetail, State.likeNew, State.lowUsage],
   })
   @Get('productos-por-estado')
-  productosPorEstado(@Query('state') state: string) {
+  productosPorEstado(@Query('state') state: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .filter((product) => product.state === state.toLowerCase().trim());
@@ -113,9 +114,30 @@ export class HomeController {
     enum: [Gender.male, Gender.female, Gender.unisex],
   })
   @Get('productos-por-genero')
-  productosPorGenero(@Query('gender') gender: string) {
+  productosPorGenero(@Query('gender') gender: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .filter((product) => product.gender === gender.toLowerCase().trim());
+  }
+
+  @ApiResponse({ status: 200, description: 'Productos mas baratos' })
+  @ApiOperation({
+    summary: 'Productos mas baratos',
+    description:
+      'Muestra los productos mas baratos dela coleccion de productos',
+  })
+  @ApiQuery({
+    name: 'quantity',
+    required: true,
+    type: String,
+    description: 'Cantidad de productos que deseas ver (obligatorio)',
+    default: '5',
+  })
+  @Get('productos-mas-baratos')
+  productosMasBaratos(@Query('quantity') quantity: string): ProductDto[] {
+    return this.productsService
+      .getProducts()
+      .sort((a, b) => a.price - b.price)
+      .slice(0, Number(quantity));
   }
 }
