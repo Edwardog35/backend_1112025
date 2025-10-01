@@ -22,7 +22,8 @@ async function bootstrap() {
   // Variables
   const PORT: number = configService.get<number>('PORT') || 8080;
   const HOST: string = configService.get<string>('HOST') || '127.0.0.1';
-  const AMBIENTE: string = configService.get<string>('AMBIENTE') || 'Produccion';
+  const AMBIENTE: string =
+    configService.get<string>('AMBIENTE') || 'Produccion';
   // Interceptors
   app.useGlobalInterceptors(new MostrarUuidInterceptor());
   // Filters

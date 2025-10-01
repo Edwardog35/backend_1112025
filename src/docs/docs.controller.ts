@@ -7,49 +7,47 @@ import { State } from 'src/products/enums/state.enum';
 
 @Controller('docs')
 export class DocsController {
+  @Get('products-categories')
+  @ApiResponse({ status: 200, description: 'Todos las categorias' })
+  @ApiOperation({
+    summary: 'Muestra las Categorias',
+    description:
+      'Muestra todas las categorias de los productos utilizadas para filtrar',
+  })
+  getCategoriesFromProducts(): Category[] {
+    return Object.values(Category);
+  }
 
-    @Get('products-categories')
-    @ApiResponse({ status: 200, description: 'Todos las categorias' })
-    @ApiOperation({
-        summary: 'Muestra las Categorias',
-        description:
-        'Muestra todas las categorias de los productos utilizadas para filtrar',
-    })
-    getCategoriesFromProducts(): Category[] {
-        return Object.values(Category);
-    };
+  @Get('products-genders')
+  @ApiResponse({ status: 200, description: 'Todos los generos' })
+  @ApiOperation({
+    summary: 'Muestra los Generos',
+    description:
+      'Muestra todos las generos de los productos utilizadas para filtrar',
+  })
+  getGenderFromProducts(): Gender[] {
+    return Object.values(Gender);
+  }
 
-    @Get('products-genders')
-    @ApiResponse({ status: 200, description: 'Todos los generos' })
-    @ApiOperation({
-        summary: 'Muestra los Generos',
-        description:
-        'Muestra todos las generos de los productos utilizadas para filtrar',
-    })
-    getGenderFromProducts(): Gender[] {
-        return Object.values(Gender);
-    };
+  @Get('products-outstandings')
+  @ApiResponse({ status: 200, description: 'Todos los destacados' })
+  @ApiOperation({
+    summary: 'Muestra los Destacados',
+    description:
+      'Muestra todos las destacados de los productos utilizadas para filtrar',
+  })
+  getOutstandingFromProducts(): Outstanding[] {
+    return Object.values(Outstanding);
+  }
 
-    @Get('products-outstandings')
-    @ApiResponse({ status: 200, description: 'Todos los destacados' })
-    @ApiOperation({
-        summary: 'Muestra los Destacados',
-        description:
-        'Muestra todos las destacados de los productos utilizadas para filtrar',
-    })
-    getOutstandingFromProducts(): Outstanding[] {
-        return Object.values(Outstanding);
-    };
-
-    @Get('products-states')
-    @ApiResponse({ status: 200, description: 'Todos los estados' })
-    @ApiOperation({
-        summary: 'Muestra los Estados',
-        description:
-        'Muestra todos los estados de los productos utilizadas para filtrar',
-    })
-    getStateFromProducts(): State[] {
-        return Object.values(State);
-    };
-
-};
+  @Get('products-states')
+  @ApiResponse({ status: 200, description: 'Todos los estados' })
+  @ApiOperation({
+    summary: 'Muestra los Estados',
+    description:
+      'Muestra todos los estados de los productos utilizadas para filtrar',
+  })
+  getStateFromProducts(): State[] {
+    return Object.values(State);
+  }
+}
