@@ -15,7 +15,7 @@ import { CartsService } from 'src/carts/carts.service';
 
 @Injectable()
 export class UsersService {
-  users: UserDto[] = [];
+  private users: UserDto[] = [];
 
   constructor( private readonly cartsService: CartsService ) {
     this.users.push(
@@ -44,8 +44,8 @@ export class UsersService {
       new UserDto(
         'Eduardo',
         'Orellana',
-        '+56912345678',
-        'emailtres@email.com',
+        '+56999419236',
+        "eduardoorellana@hotmail.com",
         '123456',
         Role.developer,
         this.cartsService.createCart()
@@ -143,7 +143,7 @@ export class UsersService {
 
   changePassword = (id: string, changePasswordDto: ChangePasswordDto): UserDto => {
     try {
-      const user = this.getUserById(id);
+      let user = this.getUserById(id);
       if(user.password !== changePasswordDto.oldPassword || changePasswordDto.newPassword !== changePasswordDto.repeatPassword) throw new BadRequestException("Los campos no coinciden..");
       user.password = changePasswordDto.newPassword;
       user.updatedAt = new Date();
@@ -156,7 +156,7 @@ export class UsersService {
 
   changeRole = (id: string, changeRoleDto: ChangeRoleDto) => {
     try {
-      const user = this.getUserById(id);
+      let user = this.getUserById(id);
       user.role = changeRoleDto.role;
       user.updatedAt = new Date();
       return user;
