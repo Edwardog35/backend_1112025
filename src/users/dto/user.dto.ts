@@ -1,28 +1,59 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty } from '@nestjs/swagger';
+import { randomUUID } from 'crypto';
+import { Role } from '../enums/role.enum';
 
 export class UserDto {
-  @ApiProperty({description: 'Id del usuario'})
+  @ApiProperty({ description: 'Id del usuario' })
   id: string;
-  
-  @ApiProperty({description: 'Nombre del usuario'})
-   name: string;
 
-   @ApiProperty({description: 'Apellido del usuario'})
-   lastname: string;
+  @ApiProperty({ description: 'Nombre del usuario' })
+  name: string;
 
-   @ApiProperty({description: 'Email del usuario'})
-   email: string;
+  @ApiProperty({ description: 'Apellido del usuario' })
+  lastname: string;
 
-   @ApiProperty({description: 'Usuario'})
-   login: boolean;
+  @ApiProperty({ description: 'Email del usuario' })
+  email: string;
 
-   constructor(id: string, name: string, lastname: string, email: string, login: boolean) {
-    this.id = id;
+  @ApiProperty({ description: "Password del usuario" })
+  password: string
+
+  @ApiProperty({ description: 'Telefono del usuario' })
+  phone: string;
+
+  @ApiProperty({ description: 'Usuario activo' })
+  isActive: boolean;
+
+  @ApiProperty({ description: 'Role del usuario', enum: Role })
+  role: Role;
+
+  @ApiProperty({ description: 'Fecha de Registro' })
+  createdAt: Date;
+
+  @ApiProperty({ description: 'Fecha de Modificacion' })
+  updatedAt: Date;
+
+  @ApiProperty({ description: 'Intento de login' })
+  loginAttempts: number;
+
+  constructor(
+    name: string,
+    lastname: string,
+    phone: string,
+    email: string,
+    password: string,
+    role: Role
+  ) {
+    this.id = randomUUID();
     this.name = name.toLocaleLowerCase().trim();
-    this.lastname = lastname.toLocaleLowerCase().trim();
+    this.lastname = lastname.toLowerCase().trim();
+    this.phone = phone.trim();
     this.email = email.toLocaleLowerCase().trim();
-    this.login = login;
-   }
-
-
+    this.password = password.trim();
+    this.isActive = false;
+    this.role = role;
+    this.createdAt = new Date();
+    this.updatedAt = new Date();
+    this.loginAttempts = 0;
+  }
 }

@@ -1,8 +1,10 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsBoolean } from "class-validator";
+import { IsString, MaxLength, MinLength } from "class-validator";
 
 export class LoginUserDto {
-    @IsBoolean({message: 'El login es de tipo boolean'})
-    @ApiProperty({description: 'Usuario conectado', example: false})
-    login: boolean;
-}
+    @ApiProperty({ description: "Password del usuario", example: "123456" })
+    @IsString()
+    @MinLength(6)
+    @MaxLength(10)
+    password: string;
+};

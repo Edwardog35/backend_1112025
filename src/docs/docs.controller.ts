@@ -4,6 +4,7 @@ import { Category } from 'src/products/enums/category.enum';
 import { Gender } from 'src/products/enums/gender.emun';
 import { Outstanding } from 'src/products/enums/outstanding.enum';
 import { State } from 'src/products/enums/state.enum';
+import { Role } from 'src/users/enums/role.enum';
 
 @Controller('docs')
 export class DocsController {
@@ -49,5 +50,16 @@ export class DocsController {
   })
   getStateFromProducts(): State[] {
     return Object.values(State);
+  }
+
+  @Get('users-role')
+  @ApiResponse({ status: 200, description: 'Todos los roles' })
+  @ApiOperation({
+    summary: 'Muestra los roles',
+    description:
+      'Muestra todos los roles de los usuarios',
+  })
+  getRoleFromUsers(): Role[] {
+    return Object.values(Role);
   }
 }
