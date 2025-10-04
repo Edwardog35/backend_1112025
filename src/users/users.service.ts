@@ -11,6 +11,9 @@ import { Role } from './enums/role.enum';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { ChangeRoleDto } from './dto/change-role.dto';
 import { LoginUserDto } from './dto/login-user.dto';
+import { CartsService } from 'src/carts/carts.service';
+import CartDto from 'src/carts/dtos/cart.dto';
+import { LogoutUserDto } from './dto/logout-user.dto';
 
 @Injectable()
 export class UsersService {

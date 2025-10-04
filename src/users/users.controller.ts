@@ -97,6 +97,34 @@ export class UsersController {
     return this.usersService.loginUser(id, loginUserDto);
   }
 
+  @ApiResponse({
+    status: 200,
+    description: 'Logout del usuario modificado por el id',
+    type: UserDto,
+  })
+  @ApiResponse({status: 404, description: ' Usuario no encontrado'})
+  @ApiParam({name: 'id', description: 'id del usuario'})
+  @ApiBody({ type: LogoutUserDto})
+  @ApiOperation({
+    summary: 'Logout del usuario',
+    description: 'Permite modificar el logout del usuario  a true ingresando los datos en el body y el id en el param'
+  })
+  @Patch(':id/logout')
+  logoutUser(@Param('id') id: string, @Body() logoutUserDto: LogoutUserDto) {
+    return this.usersService.logoutUser(id, logoutUserDto);
+  }
+  @ApiResponse({
+    status: 200,
+    description: 'Usuario eliminado por el id',
+    type: String,
+  })
+  
+  @ApiResponse({status: 404, description: ' Usuario no encontrado'})
+  @ApiParam({name: 'id', description: 'id del usuario'})
+  @ApiOperation({
+    summary: 'Eliminar un usuario',
+    description: 'Permite eliminar un usuario ingresando el id '
+  })
   @Delete(':id')
   @ApiResponse({
     status: 200,
