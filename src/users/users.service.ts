@@ -12,14 +12,12 @@ import { ChangePasswordDto } from './dto/change-password.dto';
 import { ChangeRoleDto } from './dto/change-role.dto';
 import { LoginUserDto } from './dto/login-user.dto';
 import { CartsService } from 'src/carts/carts.service';
-import CartDto from 'src/carts/dtos/cart.dto';
-import { LogoutUserDto } from './dto/logout-user.dto';
 
 @Injectable()
 export class UsersService {
   users: UserDto[] = [];
 
-  constructor() {
+  constructor( private readonly cartsService: CartsService ) {
     this.users.push(
       new UserDto(
         'José Pablo',
@@ -27,7 +25,8 @@ export class UsersService {
         '+56988310042',
         'lubiano83@gmail.com',
         '123456',
-        Role.developer
+        Role.developer,
+        this.cartsService.createCart()
       ),
     );
     this.users.push(
@@ -37,7 +36,8 @@ export class UsersService {
         '+56912345678',
         'emaildos@email.com',
         '123456',
-        Role.developer
+        Role.developer,
+        this.cartsService.createCart()
       ),
     );
     this.users.push(
@@ -47,7 +47,8 @@ export class UsersService {
         '+56912345678',
         'emailtres@email.com',
         '123456',
-        Role.developer
+        Role.developer,
+        this.cartsService.createCart()
       ),
     );
   }
@@ -88,7 +89,8 @@ export class UsersService {
         createUserDto.phone,
         createUserDto.email,
         createUserDto.password,
-        Role.user
+        Role.user,
+        this.cartsService.createCart()
       );
       this.users.push(newUser);
       return newUser;
@@ -114,7 +116,7 @@ export class UsersService {
 
   loginUser = (id: string, loginUserDto: LoginUserDto): UserDto => {
     try {
-      const user = this.getUserById(id);
+      let user = this.getUserById(id);
       if(user.password !== loginUserDto.password) {
         user.loginAttempts++
         throw new BadRequestException("Datos ingresados incorrectos..");
@@ -130,8 +132,8 @@ export class UsersService {
 
   logoutUser = (id: string): UserDto => {
     try {
-      const user = this.getUserById(id);
-      user.isActive === true ? !user.isActive : false;
+      let user = this.getUserById(id);
+      user.isActive = false;
       return user;
     } catch (error) {
       if (error instanceof HttpException) throw error;

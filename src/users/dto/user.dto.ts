@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { randomUUID } from 'crypto';
 import { Role } from '../enums/role.enum';
+import CartDto from 'src/carts/dtos/cart.dto';
 
 export class UserDto {
   @ApiProperty({ description: 'Id del usuario' })
@@ -27,6 +28,9 @@ export class UserDto {
   @ApiProperty({ description: 'Role del usuario', enum: Role })
   role: Role;
 
+  @ApiProperty({ description: 'Role del usuario', enum: Role })
+  cart: CartDto;
+
   @ApiProperty({ description: 'Fecha de Registro' })
   createdAt: Date;
 
@@ -42,7 +46,8 @@ export class UserDto {
     phone: string,
     email: string,
     password: string,
-    role: Role
+    role: Role,
+    cart: CartDto
   ) {
     this.id = randomUUID();
     this.name = name.toLocaleLowerCase().trim();
@@ -52,6 +57,7 @@ export class UserDto {
     this.password = password.trim();
     this.isActive = false;
     this.role = role;
+    this.cart = cart;
     this.createdAt = new Date();
     this.updatedAt = new Date();
     this.loginAttempts = 0;

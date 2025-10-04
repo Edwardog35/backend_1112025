@@ -7,6 +7,7 @@ import { ChangeRoleDto } from './dto/change-role.dto';
 import { LoginUserDto } from './dto/login-user.dto';
 import { ApiBody, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { UserDto } from './dto/user.dto';
+import { LogoutUserDto } from './dto/logout-user.dto';
 
 @Controller('users')
 @ApiTags('Documentación Usuarios:')
@@ -97,22 +98,6 @@ export class UsersController {
     return this.usersService.loginUser(id, loginUserDto);
   }
 
-  @ApiResponse({
-    status: 200,
-    description: 'Logout del usuario modificado por el id',
-    type: UserDto,
-  })
-  @ApiResponse({status: 404, description: ' Usuario no encontrado'})
-  @ApiParam({name: 'id', description: 'id del usuario'})
-  @ApiBody({ type: LogoutUserDto})
-  @ApiOperation({
-    summary: 'Logout del usuario',
-    description: 'Permite modificar el logout del usuario  a true ingresando los datos en el body y el id en el param'
-  })
-  @Patch(':id/logout')
-  logoutUser(@Param('id') id: string, @Body() logoutUserDto: LogoutUserDto) {
-    return this.usersService.logoutUser(id, logoutUserDto);
-  }
   @ApiResponse({
     status: 200,
     description: 'Usuario eliminado por el id',

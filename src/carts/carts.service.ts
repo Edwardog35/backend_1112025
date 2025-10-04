@@ -9,13 +9,7 @@ import { randomUUID } from 'crypto';
 
 @Injectable()
 export class CartsService {
-  carts: CartDto[] = [];
-
-  constructor() {
-    this.carts.push(new CartDto(randomUUID()));
-    this.carts.push(new CartDto(randomUUID()));
-    this.carts.push(new CartDto(randomUUID()));
-  }
+  private carts: CartDto[] = [];
 
   getCarts = (): CartDto[] => {
     try {
