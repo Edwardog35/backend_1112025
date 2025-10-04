@@ -1,102 +1,98 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Patch,
-  Param,
-  Delete,
-} from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Put } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { ChangePasswordDto } from './dto/change-password.dto';
+import { ChangeRoleDto } from './dto/change-role.dto';
 import { LoginUserDto } from './dto/login-user.dto';
-import { LogoutUserDto } from './dto/logout-user.dto';
-import { ApiBody, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { UserDto } from './dto/user.dto';
 
 @Controller('users')
+@ApiTags('Documentación Usuarios:')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @ApiResponse({
-    status: 201,
-    description: 'Usuario creado con exito',
-    type: UserDto,
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Este usuario ya fue registrado',
-  })
-  @ApiBody({ type: CreateUserDto})
-  @ApiOperation({
-    summary: 'Crea un usuario',
-    description: 'Permite crear usuario ingresando los datos en el body',
-  })
-  @Post()
-  createUser(@Body() createUserDto: CreateUserDto) {
-    return this.usersService.createUser(createUserDto);
-  }
+  @Get()
   @ApiResponse({
     status: 200,
     description: 'Todos los usuarios',
     type: UserDto,
   })
   @ApiOperation({
-    summary: 'Muestra los usuarios',
-    description: 'Muestra todos los usuarios existentes'
+      summary: 'Muestra los usuarios',
+      description: 'Muestra todos los usuarios registrados',
   })
-  @Get()
-  findAllUsers() {
-    return this.usersService.findAllUsers();
+  getUsers() {
+    return this.usersService.getUsers();
   }
-
+  
+  @Get(':id')
   @ApiResponse({
     status: 200,
-    description: 'Usuario encontrado por el id',
+    description: 'Usuario obtenido por el id',
     type: UserDto,
   })
-  @ApiResponse({
-    status: 404,
-    description: 'Usuario no encontrado',
-  })
+  @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiOperation({
     summary: 'Muestra un usuario',
-    description: 'Muestra la información de un usario por su id',
+    description: 'Muestra el detalle de un usuario por el id',
   })
-  @Get(':id')
-  findOneUserById(@Param('id') id: string) {
-    return this.usersService.findOneUserById(id);
+  getUserById(@Param('id') id: string) {
+    return this.usersService.getUserById(id);
   }
+
+  @Post()
   @ApiResponse({
     status: 200,
-    description: 'Contraseña del usuario modificada por el id',
+    description: 'Usuario creado con exito',
     type: UserDto,
   })
-  @ApiResponse({status: 404, description: ' Usuario no encontrado'})
-  @ApiParam({name: 'id', description: 'id del usuario'})
-  @ApiBody({ type: UpdateUserDto})
-  @ApiOperation({
-    summary: 'Modifica la contraseña del usuario',
-    description: 'Permite modificar la contraseña del usuario ingresando la nueva contraseña en el body y el id en el param'
+  @ApiResponse({
+    status: 400,
+    description: 'Ya existe un usuario con ese email..',
   })
-  @Patch(':id')
-  updateUserPassword(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
-    return this.usersService.updateUserPassword(id, updateUserDto);
+  @ApiBody({ type: CreateUserDto })
+  @ApiOperation({
+    summary: 'Crea un usuario',
+    description: 'Permite crear un usuario ingresando los datos en el body',
+  })
+  createUser(@Body() createUserDto: CreateUserDto) {
+    return this.usersService.createUser(createUserDto);
   }
+
+  @Put(':id')
   @ApiResponse({
     status: 200,
-    description: 'Login del usuario modificado por el id',
+    description: 'Usuario modificado por el id',
     type: UserDto,
   })
-  @ApiResponse({status: 404, description: ' Usuario no encontrado'})
-  @ApiParam({name: 'id', description: 'id del usuario'})
-  @ApiBody({ type: LoginUserDto})
+  @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiParam({ name: 'id', description: 'id del usuario' })
+  @ApiBody({ type: UpdateUserDto })
   @ApiOperation({
-    summary: 'Login del usuario',
-    description: 'Permite modificar el login del usuario a true ingresando los datos en el body y el id en el param'
+    summary: 'Modifica un usuario',
+    description:
+      'Permite modificar un usuario ingresando los datos en el body y el id en el param',
   })
-  @Patch(':id/login')
+  updateUser(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+    return this.usersService.updateUser(id, updateUserDto);
+  }
+  
+  @Post(':id')
+  @ApiResponse({
+    status: 200,
+    description: 'login del usuario con exito',
+    type: UserDto,
+  })
+  @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiParam({ name: 'id', description: 'id del usuario' })
+  @ApiBody({ type: LoginUserDto })
+  @ApiOperation({
+    summary: 'login de un usuario',
+    description: 'Permite hacer login un usuario pasando la id por param y la password por el body',
+  })
   loginUser(@Param('id') id: string, @Body() loginUserDto: LoginUserDto) {
     return this.usersService.loginUser(id, loginUserDto);
   }
@@ -130,7 +126,54 @@ export class UsersController {
     description: 'Permite eliminar un usuario ingresando el id '
   })
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.usersService.removeUser(id);
+  @ApiResponse({
+    status: 200,
+    description: 'logout del usuario con exito',
+    type: UserDto,
+  })
+  @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiParam({ name: 'id', description: 'id del usuario' })
+  @ApiOperation({
+    summary: 'logout de un usuario',
+    description: 'Permite hacer logout un usuario pasando el id por params',
+  })
+  logoutUser(@Param('id') id: string) {
+    return this.usersService.logoutUser(id);
   }
+
+  @Patch('password/:id')
+  @ApiResponse({
+    status: 200,
+    description: 'Usuario modificado por el id',
+    type: UserDto,
+  })
+  @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiParam({ name: 'id', description: 'id del usuario' })
+  @ApiBody({ type: ChangePasswordDto })
+  @ApiOperation({
+    summary: 'Modifica la password de un usuario',
+    description:
+      'Permite modificar la password de un usuario ingresando los datos en el body y el id en el param',
+  })
+  changePassword(@Param('id') id: string, @Body() changePasswordDto: ChangePasswordDto) {
+    return this.usersService.changePassword(id, changePasswordDto);
+  };
+
+  @Patch('role/:id')
+  @ApiResponse({
+    status: 200,
+    description: 'Usuario modificado por el id',
+    type: UserDto,
+  })
+  @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiParam({ name: 'id', description: 'id del usuario' })
+  @ApiBody({ type: ChangeRoleDto })
+  @ApiOperation({
+    summary: 'Modifica el role de un usuario',
+    description:
+      'Permite modificar el role de un usuario ingresando los datos en el body y el id en el param',
+  })
+  changeRole(@Param('id') id: string, @Body() changeRoleDto: ChangeRoleDto) {
+    return this.usersService.changeRole(id, changeRoleDto);
+  };
 }

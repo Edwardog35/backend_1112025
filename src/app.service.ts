@@ -8,6 +8,7 @@ export class AppService {
               <div style="display: flex; justify-content: center; align-items: center; gap: 4px;">
                 <a href="http://localhost:3000/api/ecommerce" target="_blank"><button>Ecommerce</button></a>
                 <a href="http://localhost:3000/api/equipo" target="_blank"><button>Equipo</button></a>
+                <a href="http://localhost:3000/api/users" target="_blank"><button>Users</button></a>
                 <a href="http://localhost:3000/api/products" target="_blank"><button>Products</button></a>
                 <a href="http://localhost:3000/api/carts" target="_blank"><button>Carts</button></a>
                 <a href="http://localhost:3000/api/purchases" target="_blank"><button>Purchases</button></a>

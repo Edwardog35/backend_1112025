@@ -1,8 +1,15 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  HttpException,
+  Injectable,
+  InternalServerErrorException
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserDto } from './dto/user.dto';
-import { randomUUID } from 'node:crypto';
+import { Role } from './enums/role.enum';
+import { ChangePasswordDto } from './dto/change-password.dto';
+import { ChangeRoleDto } from './dto/change-role.dto';
 import { LoginUserDto } from './dto/login-user.dto';
 import { CartsService } from 'src/carts/carts.service';
 import CartDto from 'src/carts/dtos/cart.dto';
@@ -10,125 +17,150 @@ import { LogoutUserDto } from './dto/logout-user.dto';
 
 @Injectable()
 export class UsersService {
-users: UserDto[] = [];
+  users: UserDto[] = [];
 
-constructor(private readonly cartsService: CartsService) {
-  this.users.push(
-    new UserDto(
-      randomUUID(),
-      'Nombreuno',
-      'Apellidouno',
-      'emailuno@email.com',
-      false,
-      true,
-      'contraseña1',
-      this.cartsService.carts[0],
-    )
-  );
-  this.users.push(
-    new UserDto(
-      randomUUID(),
-      'Nombredos',
-      'Apellidodos',
-      'emaildos@email.com',
-      false,
-      true,
-      'contraseña2',
-      this.cartsService.carts[1],
-    )
-  );
-  this.users.push(
-    new UserDto(
-      randomUUID(),
-      'Nombretres',
-      'Apellidotres',
-      'emailtres@email.com',
-      false,
-      true,
-      'contraseña3',
-     this.cartsService.carts[2]
-    )
-  );
-}
-  
-    
-  createUser(createUserDto: CreateUserDto) {
-    const userExist = this.users.find(
-      (user: UserDto) => user.name === createUserDto.name.toLowerCase().trim()
-    && user.lastname === createUserDto.lastname.toLocaleLowerCase().trim());
-    if(userExist) {
-      throw new BadRequestException(`Ya existe un usuario registrado con el nombre y apellido: 
-      ${createUserDto.name} ${createUserDto.lastname}`);
-    }
-    const newCart =  new CartDto(randomUUID());
-    this.cartsService.carts.push(newCart);
-    
-    const newUser = new UserDto(
-      randomUUID(),
-      createUserDto.name,
-      createUserDto.lastname,
-      createUserDto.email,
-      createUserDto.login,
-      createUserDto.logout,
-      createUserDto.password,
-      newCart,
+  constructor() {
+    this.users.push(
+      new UserDto(
+        'José Pablo',
+        'Lubiano',
+        '+56988310042',
+        'lubiano83@gmail.com',
+        '123456',
+        Role.developer
+      ),
     );
-    this.users.push(newUser);
-     return newUser;
+    this.users.push(
+      new UserDto(
+        'Gabriel',
+        'Jones',
+        '+56912345678',
+        'emaildos@email.com',
+        '123456',
+        Role.developer
+      ),
+    );
+    this.users.push(
+      new UserDto(
+        'Eduardo',
+        'Orellana',
+        '+56912345678',
+        'emailtres@email.com',
+        '123456',
+        Role.developer
+      ),
+    );
   }
 
-  findAllUsers() {
-    return this.users;
-  }
-
-  findOneUserById(id: string) {
-    const user = this.users.find((user: UserDto) => user.id === id);
-    if(!user) {
-      throw new NotFoundException(`El usuario con id: ${id} no fue encontrado`);
-    }
-    return user;
-  }
-
-  updateUserPassword(id: string, updateUserDto: UpdateUserDto) {
-    const user = this.findOneUserById(id);
-    if(!user) {
-      throw new NotFoundException(`El usuario con id: ${id} no fue encontrado`);
-    }
-    user.password = updateUserDto.password;
-    return user;
-  }
-
-  loginUser(id: string, loginUserDto: LoginUserDto) {
-    
-    const user = this.findOneUserById(id);
-    if(!user) {
-      throw new NotFoundException(`El usuario con id: ${id} no fue encontrado`);
-    }
-    user.login = loginUserDto.login;
-    user.logout = false;
-    return user;
-  }
-
-  logoutUser(id: string, logoutUserDto: LogoutUserDto) {
-    const user = this.findOneUserById(id);
-    if(!user) {
-      throw new NotFoundException(`El usuario con id: ${id} no fue encontrado`);
-    }
-    user.logout = logoutUserDto.logout;
-    user.login = false;
-    return user;
-  }
-
-
-  removeUser(id: string) {
-    const user = this.findOneUserById(id);
-    if(!user) {
-      throw new NotFoundException(`El usuario con id: ${id} no fue encontrado`);
-    }
-    const userRemove = this.users.filter((user: UserDto) => user.id !== id);
-    if(userRemove) {
-      
-      return `Usuario con id: ${id}, fue eliminado con exito`;
+  getUsers(): UserDto[] {
+    try {
+      return this.users;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
     }
   }
+  
+  getUserById(id: string): UserDto {
+    try {
+      const user = this.users.find((user: UserDto) => user.id === id);
+      if (!user) throw new BadRequestException(`El usuario con id: ${id} no fue encontrado`);
+      return user;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  }
+
+  createUser(createUserDto: CreateUserDto): UserDto {
+    try {
+      const userExist = this.users.find(
+        (user: UserDto) =>
+          user.email === createUserDto.email.toLowerCase().trim(),
+      );
+      if (userExist)
+        throw new BadRequestException(
+          `Ya existe un usuario registrado con ese email..`,
+        );
+      const newUser = new UserDto(
+        createUserDto.name,
+        createUserDto.lastname,
+        createUserDto.phone,
+        createUserDto.email,
+        createUserDto.password,
+        Role.user
+      );
+      this.users.push(newUser);
+      return newUser;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  }
+
+  updateUser(id: string, updateUserDto: UpdateUserDto): UserDto {
+    try {
+      let user = this.getUserById(id);
+      user.name = updateUserDto.name ?? user.name;
+      user.lastname = updateUserDto.lastname ?? user.lastname;
+      user.phone = updateUserDto.phone ?? user.phone;
+      user.updatedAt = new Date()
+      return user;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  }
+
+  loginUser = (id: string, loginUserDto: LoginUserDto): UserDto => {
+    try {
+      const user = this.getUserById(id);
+      if(user.password !== loginUserDto.password) {
+        user.loginAttempts++
+        throw new BadRequestException("Datos ingresados incorrectos..");
+      }
+      user.isActive = !user.isActive;
+      user.loginAttempts = 0;
+      return user;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  }
+
+  logoutUser = (id: string): UserDto => {
+    try {
+      const user = this.getUserById(id);
+      user.isActive === true ? !user.isActive : false;
+      return user;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
+
+  changePassword = (id: string, changePasswordDto: ChangePasswordDto): UserDto => {
+    try {
+      const user = this.getUserById(id);
+      if(user.password !== changePasswordDto.oldPassword || changePasswordDto.newPassword !== changePasswordDto.repeatPassword) throw new BadRequestException("Los campos no coinciden..");
+      user.password = changePasswordDto.newPassword;
+      user.updatedAt = new Date();
+      return user;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
+
+  changeRole = (id: string, changeRoleDto: ChangeRoleDto) => {
+    try {
+      const user = this.getUserById(id);
+      user.role = changeRoleDto.role;
+      user.updatedAt = new Date();
+      return user;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
 }
