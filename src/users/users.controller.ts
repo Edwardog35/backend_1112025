@@ -7,7 +7,6 @@ import { ChangeRoleDto } from './dto/change-role.dto';
 import { LoginUserDto } from './dto/login-user.dto';
 import { ApiBody, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { UserDto } from './dto/user.dto';
-import { LogoutUserDto } from './dto/logout-user.dto';
 
 @Controller('users')
 @ApiTags('Documentación Usuarios:')
@@ -84,14 +83,14 @@ export class UsersController {
   @Post(':id')
   @ApiResponse({
     status: 200,
-    description: 'login del usuario con exito',
+    description: 'Login del usuario con exito',
     type: UserDto,
   })
   @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
   @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiBody({ type: LoginUserDto })
   @ApiOperation({
-    summary: 'login de un usuario',
+    summary: 'Login de un usuario',
     description: 'Permite hacer login un usuario pasando la id por param y la password por el body',
   })
   loginUser(@Param('id') id: string, @Body() loginUserDto: LoginUserDto) {
@@ -107,13 +106,13 @@ export class UsersController {
   @ApiResponse({status: 404, description: ' Usuario no encontrado'})
   @ApiParam({name: 'id', description: 'id del usuario'})
   @ApiOperation({
-    summary: 'Eliminar un usuario',
+    summary: 'Logout de un usuario',
     description: 'Permite eliminar un usuario ingresando el id '
   })
   @Delete(':id')
   @ApiResponse({
     status: 200,
-    description: 'logout del usuario con exito',
+    description: 'Logout del usuario con exito',
     type: UserDto,
   })
   @ApiResponse({ status: 404, description: 'Ese usuario no existe' })

@@ -30,7 +30,7 @@ export class DocsController {
     return Object.values(Gender);
   }
 
-  @Get('products-outstandings')
+  @Get('products-outstanding')
   @ApiResponse({ status: 200, description: 'Todos los destacados' })
   @ApiOperation({
     summary: 'Muestra los Destacados',
