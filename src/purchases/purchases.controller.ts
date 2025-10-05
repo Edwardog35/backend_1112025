@@ -8,6 +8,7 @@ import CartDto from 'src/carts/dtos/cart.dto';
 export class PurchasesController {
   constructor(private readonly purchasesService: PurchasesService) {}
 
+  @Post(':pid/:cid')
   @ApiResponse({
     status: 201,
     description: 'Producto agregado al carrito por el id..',
@@ -24,7 +25,6 @@ export class PurchasesController {
     description:
       'Agrega un producto especifico por el id,  a un carrito especifico por el id',
   })
-  @Post(':pid/:cid')
   addProductToCart(
     @Param('pid') pid: string,
     @Param('cid') cid: string,
@@ -32,6 +32,7 @@ export class PurchasesController {
     return this.purchasesService.addProductToCart(pid, cid);
   }
 
+  @Delete(':cid/:pid')
   @ApiResponse({
     status: 200,
     description: 'Producto rebajado del carrito..',
@@ -48,11 +49,11 @@ export class PurchasesController {
     description:
       'Elimina o rebaja en 1 la cantidad de un producto especifico por el id, en un  un producto especifico por el id,  a un carrito especifico por el id',
   })
-  @Delete(':cid/:pid')
   deleteProductFromCart(
     @Param('cid') cid: string,
     @Param('pid') pid: string,
   ): CartDto {
     return this.purchasesService.deleteProductFromCart(cid, pid);
   }
+
 }

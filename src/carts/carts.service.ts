@@ -49,4 +49,25 @@ export class CartsService {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
   };
+
+  cleanCart = (id: string) => {
+    try {
+      let cart = this.getCartById(id);
+      cart.products = [];
+      cart.total = 0;
+      return cart;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
+  
+  completePurchase = (id: string): CartDto => {
+    try {
+      return this.cleanCart(id)
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
 }

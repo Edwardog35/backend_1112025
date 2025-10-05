@@ -155,7 +155,6 @@ export class ProductsService {
     gender?: string,
   ): ProductDto[] => {
     try {
-      console.log('Paso por el controllador');
       const products =
         category && state && gender
           ? this.products.filter(
@@ -261,7 +260,7 @@ export class ProductsService {
         );
       product.name = updateProductDto.name ?? product.name;
       product.descripction =
-        updateProductDto.descripction ?? product.descripction;
+      updateProductDto.descripction ?? product.descripction;
       product.category = updateProductDto.category ?? product.category;
       product.quantity = updateProductDto.quantity ?? product.quantity;
       product.price = updateProductDto.price ?? product.price;
