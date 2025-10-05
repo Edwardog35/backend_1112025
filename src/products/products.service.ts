@@ -260,7 +260,7 @@ export class ProductsService {
         );
       product.name = updateProductDto.name ?? product.name;
       product.descripction =
-      updateProductDto.descripction ?? product.descripction;
+        updateProductDto.descripction ?? product.descripction;
       product.category = updateProductDto.category ?? product.category;
       product.quantity = updateProductDto.quantity ?? product.quantity;
       product.price = updateProductDto.price ?? product.price;

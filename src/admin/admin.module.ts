@@ -4,6 +4,6 @@ import { UsersModule } from 'src/users/users.module';
 
 @Module({
   controllers: [AdminController],
-  imports: [UsersModule]
+  imports: [UsersModule],
 })
 export class AdminModule {}

@@ -1,11 +1,26 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Put } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Put,
+} from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { ChangeRoleDto } from './dto/change-role.dto';
 import { LoginUserDto } from './dto/login-user.dto';
-import { ApiBody, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { UserDto } from './dto/user.dto';
 
 @Controller('users')
@@ -20,13 +35,13 @@ export class UsersController {
     type: UserDto,
   })
   @ApiOperation({
-      summary: 'Muestra los usuarios',
-      description: 'Muestra todos los usuarios registrados',
+    summary: 'Muestra los usuarios',
+    description: 'Muestra todos los usuarios registrados',
   })
   getUsers() {
     return this.usersService.getUsers();
   }
-  
+
   @Get(':id')
   @ApiResponse({
     status: 200,
@@ -79,7 +94,7 @@ export class UsersController {
   updateUser(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.usersService.updateUser(id, updateUserDto);
   }
-  
+
   @Post(':id')
   @ApiResponse({
     status: 200,
@@ -91,7 +106,8 @@ export class UsersController {
   @ApiBody({ type: LoginUserDto })
   @ApiOperation({
     summary: 'Login de un usuario',
-    description: 'Permite hacer login un usuario pasando la id por param y la password por el body',
+    description:
+      'Permite hacer login un usuario pasando la id por param y la password por el body',
   })
   loginUser(@Param('id') id: string, @Body() loginUserDto: LoginUserDto) {
     return this.usersService.loginUser(id, loginUserDto);
@@ -102,12 +118,11 @@ export class UsersController {
     description: 'Usuario eliminado por el id',
     type: String,
   })
-  
-  @ApiResponse({status: 404, description: ' Usuario no encontrado'})
-  @ApiParam({name: 'id', description: 'id del usuario'})
+  @ApiResponse({ status: 404, description: ' Usuario no encontrado' })
+  @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiOperation({
     summary: 'Logout de un usuario',
-    description: 'Permite eliminar un usuario ingresando el id '
+    description: 'Permite eliminar un usuario ingresando el id ',
   })
   @Delete(':id')
   @ApiResponse({
@@ -139,9 +154,12 @@ export class UsersController {
     description:
       'Permite modificar la password de un usuario ingresando los datos en el body y el id en el param',
   })
-  changePassword(@Param('id') id: string, @Body() changePasswordDto: ChangePasswordDto) {
+  changePassword(
+    @Param('id') id: string,
+    @Body() changePasswordDto: ChangePasswordDto,
+  ) {
     return this.usersService.changePassword(id, changePasswordDto);
-  };
+  }
 
   @Patch('role/:id')
   @ApiResponse({
@@ -159,5 +177,5 @@ export class UsersController {
   })
   changeRole(@Param('id') id: string, @Body() changeRoleDto: ChangeRoleDto) {
     return this.usersService.changeRole(id, changeRoleDto);
-  };
+  }
 }

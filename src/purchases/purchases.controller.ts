@@ -55,5 +55,4 @@ export class PurchasesController {
   ): CartDto {
     return this.purchasesService.deleteProductFromCart(cid, pid);
   }
-
 }

@@ -2,7 +2,7 @@ import {
   BadRequestException,
   HttpException,
   Injectable,
-  InternalServerErrorException
+  InternalServerErrorException,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -17,7 +17,7 @@ import { CartsService } from 'src/carts/carts.service';
 export class UsersService {
   private users: UserDto[] = [];
 
-  constructor( private readonly cartsService: CartsService ) {
+  constructor(private readonly cartsService: CartsService) {
     this.users.push(
       new UserDto(
         'José Pablo',
@@ -26,7 +26,7 @@ export class UsersService {
         'lubiano83@gmail.com',
         '123456',
         Role.developer,
-        this.cartsService.createCart()
+        this.cartsService.createCart(),
       ),
     );
     this.users.push(
@@ -37,7 +37,7 @@ export class UsersService {
         'jones.gabriel.a4@gmail.com',
         '123456',
         Role.developer,
-        this.cartsService.createCart()
+        this.cartsService.createCart(),
       ),
     );
     this.users.push(
@@ -45,10 +45,10 @@ export class UsersService {
         'Eduardo',
         'Orellana',
         '+56999419236',
-        "eduardoorellana@hotmail.com",
+        'eduardoorellana@hotmail.com',
         '123456',
         Role.developer,
-        this.cartsService.createCart()
+        this.cartsService.createCart(),
       ),
     );
   }
@@ -61,11 +61,14 @@ export class UsersService {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
   }
-  
+
   getUserById(id: string): UserDto {
     try {
       const user = this.users.find((user: UserDto) => user.id === id);
-      if (!user) throw new BadRequestException(`El usuario con id: ${id} no fue encontrado`);
+      if (!user)
+        throw new BadRequestException(
+          `El usuario con id: ${id} no fue encontrado`,
+        );
       return user;
     } catch (error) {
       if (error instanceof HttpException) throw error;
@@ -90,7 +93,7 @@ export class UsersService {
         createUserDto.email,
         createUserDto.password,
         Role.user,
-        this.cartsService.createCart()
+        this.cartsService.createCart(),
       );
       this.users.push(newUser);
       return newUser;
@@ -106,7 +109,7 @@ export class UsersService {
       user.name = updateUserDto.name ?? user.name;
       user.lastname = updateUserDto.lastname ?? user.lastname;
       user.phone = updateUserDto.phone ?? user.phone;
-      user.updatedAt = new Date()
+      user.updatedAt = new Date();
       return user;
     } catch (error) {
       if (error instanceof HttpException) throw error;
@@ -117,9 +120,9 @@ export class UsersService {
   loginUser = (id: string, loginUserDto: LoginUserDto): UserDto => {
     try {
       let user = this.getUserById(id);
-      if(user.password !== loginUserDto.password) {
-        user.loginAttempts++
-        throw new BadRequestException("Datos ingresados incorrectos..");
+      if (user.password !== loginUserDto.password) {
+        user.loginAttempts++;
+        throw new BadRequestException('Datos ingresados incorrectos..');
       }
       user.isActive = !user.isActive;
       user.loginAttempts = 0;
@@ -128,7 +131,7 @@ export class UsersService {
       if (error instanceof HttpException) throw error;
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
-  }
+  };
 
   logoutUser = (id: string): UserDto => {
     try {
@@ -141,10 +144,17 @@ export class UsersService {
     }
   };
 
-  changePassword = (id: string, changePasswordDto: ChangePasswordDto): UserDto => {
+  changePassword = (
+    id: string,
+    changePasswordDto: ChangePasswordDto,
+  ): UserDto => {
     try {
       let user = this.getUserById(id);
-      if(user.password !== changePasswordDto.oldPassword || changePasswordDto.newPassword !== changePasswordDto.repeatPassword) throw new BadRequestException("Los campos no coinciden..");
+      if (
+        user.password !== changePasswordDto.oldPassword ||
+        changePasswordDto.newPassword !== changePasswordDto.repeatPassword
+      )
+        throw new BadRequestException('Los campos no coinciden..');
       user.password = changePasswordDto.newPassword;
       user.updatedAt = new Date();
       return user;

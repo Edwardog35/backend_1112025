@@ -56,8 +56,7 @@ export class DocsController {
   @ApiResponse({ status: 200, description: 'Todos los roles' })
   @ApiOperation({
     summary: 'Muestra los roles',
-    description:
-      'Muestra todos los roles de los usuarios',
+    description: 'Muestra todos los roles de los usuarios',
   })
   getRoleFromUsers(): Role[] {
     return Object.values(Role);

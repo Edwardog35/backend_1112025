@@ -95,7 +95,7 @@ export class CartsController {
   })
   cleanCart(@Param('id') id: string) {
     return this.cartsService.cleanCart(id);
-  };
+  }
 
   @Post(':id')
   @ApiResponse({
@@ -115,6 +115,5 @@ export class CartsController {
   })
   completePurchase(@Param('id') id: string): CartDto {
     return this.cartsService.completePurchase(id);
-  };
-  
+  }
 }

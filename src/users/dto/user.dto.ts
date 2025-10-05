@@ -16,8 +16,8 @@ export class UserDto {
   @ApiProperty({ description: 'Email del usuario' })
   email: string;
 
-  @ApiProperty({ description: "Password del usuario" })
-  password: string
+  @ApiProperty({ description: 'Password del usuario' })
+  password: string;
 
   @ApiProperty({ description: 'Telefono del usuario' })
   phone: string;
@@ -47,7 +47,7 @@ export class UserDto {
     email: string,
     password: string,
     role: Role,
-    cart: CartDto
+    cart: CartDto,
   ) {
     this.id = randomUUID();
     this.name = name.toLocaleLowerCase().trim();
