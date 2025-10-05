@@ -14,6 +14,7 @@ import { ExceptionErrorFilter } from './filter/exception-error.filter';
 import pkg from 'package.json';
 import { DocsModule } from './docs/docs.module';
 import { UsersModule } from './users/users.module';
+import { AdminModule } from './admin/admin.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -42,6 +43,7 @@ async function bootstrap() {
     { name: 'Purchases', include: [PurchasesModule] },
     { name: 'Ecommerce', include: [EcommerceModule] },
     { name: 'Users', include: [UsersModule] },
+    { name: 'Admin', include: [AdminModule] },
     { name: 'Home', include: [HomeModule] },
     { name: 'Docs', include: [DocsModule] },
   ];

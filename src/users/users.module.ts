@@ -7,5 +7,6 @@ import { CartsModule } from 'src/carts/carts.module';
   controllers: [UsersController],
   providers: [UsersService],
   imports: [CartsModule],
+  exports: [UsersService]
 })
 export class UsersModule {}

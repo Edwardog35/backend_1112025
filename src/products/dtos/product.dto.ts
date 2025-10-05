@@ -31,9 +31,6 @@ export default class ProductDto {
   @ApiProperty({ description: 'genero del producto' })
   gender: Gender;
 
-  @ApiProperty({ description: 'Producto higienizado' })
-  cleaned: boolean;
-
   constructor(
     id: string,
     name: string,
@@ -53,6 +50,5 @@ export default class ProductDto {
     this.outstanding = false;
     this.state = state;
     this.gender = gender;
-    this.cleaned = true;
   }
 }

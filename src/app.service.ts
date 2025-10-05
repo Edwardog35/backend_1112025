@@ -12,6 +12,7 @@ export class AppService {
                 <a href="http://localhost:3000/api/products" target="_blank"><button>Products</button></a>
                 <a href="http://localhost:3000/api/carts" target="_blank"><button>Carts</button></a>
                 <a href="http://localhost:3000/api/purchases" target="_blank"><button>Purchases</button></a>
+                <a href="http://localhost:3000/api/admin" target="_blank"><button>Admin</button></a>
                 <a href="http://localhost:3000/api/home" target="_blank"><button>Home</button></a>
                 <a href="http://localhost:3000/api/docs" target="_blank"><button>Docs</button></a>
               </div>

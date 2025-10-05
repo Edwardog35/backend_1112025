@@ -11,6 +11,7 @@ import { ConfigModule } from '@nestjs/config';
 import { UuidMiddleware } from './middleware/uuid.middleware';
 import { DocsModule } from './docs/docs.module';
 import { UsersModule } from './users/users.module';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { UsersModule } from './users/users.module';
     }),
     DocsModule,
     UsersModule,
+    AdminModule,
   ],
   controllers: [AppController],
   providers: [AppService],
