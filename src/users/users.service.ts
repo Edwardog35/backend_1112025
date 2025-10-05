@@ -33,8 +33,8 @@ export class UsersService {
       new UserDto(
         'Gabriel',
         'Jones',
-        '+56912345678',
-        'emaildos@email.com',
+        '+56968337725',
+        'jones.gabriel.a4@gmail.com',
         '123456',
         Role.developer,
         this.cartsService.createCart()
