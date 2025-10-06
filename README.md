@@ -130,17 +130,19 @@ src/
 ## 7. Documentación de la API
 
 
-* Ecommerce → http://localhost:3000/docs/ecommerce
+* Ecommerce → http://3.17.27.153:3001/api/Ecommerce
 
-* Equipo → http://localhost:3000/docs/equipo
+* Equipo → http://3.17.27.153:3001/api/Equipo
 
-* Products → http://localhost:3000/docs/products
+* Products → http://3.17.27.153:3001/api/Products
 
-* Carts → http://localhost:3000/docs/carts
+* Carts → http://3.17.27.153:3001/api/Carts
 
-* Purchases → http://localhost:3000/docs/purchases
+* Users → http://3.17.27.153:3001/api/Users
 
-* Home → http://localhost:3000/docs/home
+* Purchases → http://3.17.27.153:3001/api/Purchases
+
+* Home → http://3.17.27.153:3001/api/Home
 
 ## 8. Instalación en ambiente servidor
 
