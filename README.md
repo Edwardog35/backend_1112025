@@ -67,7 +67,10 @@ bash:
 `PORT=3000`
 `HOST=127.0.0.1`
 
-Usa .env.example como plantilla para configurar tu entorno.
+**Usa .env.example como plantilla para configurar tu entorno:**
+`PORT=3001`
+`HOST="3.17.27.153"`
+`AMBIENTE="AWS"`
 
 
 ## 4. Ejecución - Desarrollo
@@ -139,8 +142,14 @@ src/
 
 * Home → http://localhost:3000/docs/home
 
+## 8. Instalación en ambiente servidor
 
-## 8. Flujo de Trabajo
+### Sigue las instrucciones en este link:
+
+https://docs.google.com/document/d/1UfcKLMpRIJjSNOUA3BAfaU0yN6I3EbJqzgMqFZmqy5g/edit?tab=t.0#heading=h.hkv9pnygxleg
+
+
+## 9. Flujo de Trabajo
 
 ### Rama principal: main (contiene la ultima versión estable).
 
@@ -161,7 +170,7 @@ src/
 
 ### Revisión: cada Pull Request debe incluir una descripción clara.
 
-## 9. Contacto
+## 10. Contacto
 
 **👥 Equipo de trabajo Backend**
 
@@ -171,13 +180,13 @@ src/
 
 * **José Pablo Lubiano** – https://github.com/lubiano83
 
-## 10. Licencia
+## 11. Licencia
 
 Este proyecto está bajo la Licencia MIT.
 Puedes usar, copiar, modificar y distribuir el código libremente, siempre que mantengas el aviso de copyright.
 No se otorgan garantías de ningún tipo.
 
-## 11. Otros
+## 12. Otros
 En esta sección se listan los Endpoints principales de la API para facilitar la consulta rápida:
 
 # 🏠 Home
@@ -221,6 +230,24 @@ DELETE /carts/:id
 POST /purchases/:pid/:cid → agrega producto al carrito
 
 DELETE /purchases/:cid/:pid → elimina/rebaja producto del carrito
+
+# 💻 Users 
+
+GET/users
+
+POST/users
+
+GET/users/:id
+
+PUT/users/:id
+
+POST/users/:id
+
+DELETE/users/:id
+
+PATCH/users/password/:id
+
+PATCH/users/role/:id
 
 # 👥 Equipo
 
