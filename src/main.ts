@@ -21,9 +21,9 @@ async function bootstrap() {
   // env
   const configService = app.get(ConfigService);
   // Variables
-  const PORT: number = configService.get<number>('PORT') || 8080;
-  const HOST: string = configService.get<string>('HOST') || 'localhost';
-  const AMBIENTE: string = configService.get<string>('AMBIENTE') || 'Local';
+  const PORT: number = configService.get<number>('PORT') ?? 8080;
+  const HOST: string = configService.get<string>('HOST') ?? 'localhost';
+  const AMBIENTE: string = configService.get<string>('AMBIENTE') ?? 'Local';
   // Interceptors
   app.useGlobalInterceptors(new MostrarUuidInterceptor());
   // Filters
@@ -49,11 +49,11 @@ async function bootstrap() {
   // Swagger Config
   modulos.forEach(({ name, include }) => {
     const config = new DocumentBuilder()
-      .setTitle(`${pkg.name} - ${name} (${AMBIENTE})`)
-      .setDescription(pkg.description)
-      .setVersion(pkg.version)
-      .setLicense(pkg.license, pkg.url)
-      .setContact(pkg.author.name, pkg.author.url, pkg.author.email)
+      .setTitle(`${pkg?.name} - ${name} (${AMBIENTE})`)
+      .setDescription(pkg?.description)
+      .setVersion(pkg?.version)
+      .setLicense(pkg?.license, pkg?.url)
+      .setContact(pkg?.author?.name, pkg?.author?.url, pkg?.author?.email)
       .build();
     const document = SwaggerModule.createDocument(app, config, { include });
     SwaggerModule.setup(`api/${name}`, app, document);
