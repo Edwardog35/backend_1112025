@@ -1,4 +1,4 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, ParseEnumPipe, Query } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import ProductDto from 'src/products/dtos/product.dto';
 import { Category } from 'src/products/enums/category.enum';
@@ -45,9 +45,8 @@ export class HomeController {
     enum: [Outstanding.true, Outstanding.false],
   })
   @Get('productos-destacados')
-  productosDestacados(@Query('outstanding') outstanding: string): ProductDto[] {
-    const outstandingTrue =
-      outstanding?.toLowerCase().trim() === 'true' ? true : false;
+  productosDestacados(@Query('outstanding', new ParseEnumPipe(Outstanding)) outstanding: string): ProductDto[] {
+    const outstandingTrue = outstanding?.toLowerCase().trim() === 'true' ? true : false;
     return this.productsService
       .getProducts()
       .filter((product) => product.outstanding === outstandingTrue);
@@ -76,7 +75,7 @@ export class HomeController {
     ],
   })
   @Get('productos-por-categoria')
-  productosPorCategoria(@Query('category') category: string): ProductDto[] {
+  productosPorCategoria(@Query('category', new ParseEnumPipe(Category)) category: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .filter((product) => product.category === category.toLowerCase().trim());
@@ -95,7 +94,7 @@ export class HomeController {
     enum: [State.withOutDetail, State.likeNew, State.lowUsage],
   })
   @Get('productos-por-estado')
-  productosPorEstado(@Query('state') state: string): ProductDto[] {
+  productosPorEstado(@Query('state', new ParseEnumPipe(State)) state: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .filter((product) => product.state === state.toLowerCase().trim());
@@ -114,7 +113,7 @@ export class HomeController {
     enum: [Gender.male, Gender.female, Gender.unisex],
   })
   @Get('productos-por-genero')
-  productosPorGenero(@Query('gender') gender: string): ProductDto[] {
+  productosPorGenero(@Query('gender', new ParseEnumPipe(Gender)) gender: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .filter((product) => product.gender === gender.toLowerCase().trim());

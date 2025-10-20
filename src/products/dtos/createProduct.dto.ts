@@ -19,7 +19,7 @@ export default class CreateProductDto {
   })
   @IsString({ message: 'la desripcion es un string' })
   @Length(30, 100, {
-    message: 'La descripcion debe contener entre 10 a 50 caracteres',
+    message: 'La descripcion debe contener entre 30 a 100 caracteres',
   })
   descripction: string;
 
@@ -38,7 +38,7 @@ export default class CreateProductDto {
     minimum: 100,
   })
   @IsInt({ message: 'el precio es un numero' })
-  @Min(1000, { message: 'el precio minimo es 1000' })
+  @Min(100, { message: 'el precio minimo es 100' })
   price: number;
 
   @ApiProperty({ description: 'estado del producto', example: 'como nuevo' })

@@ -19,7 +19,7 @@ export default class UpdateProductDto {
   })
   @IsString({ message: 'la desripcion es un string' })
   @Length(30, 100, {
-    message: 'La descripcion debe contener entre 10 a 50 caracteres',
+    message: 'La descripcion debe contener entre 30 a 100 caracteres',
   })
   descripction?: string;
 

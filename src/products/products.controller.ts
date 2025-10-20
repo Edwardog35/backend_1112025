@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseEnumPipe,
   Patch,
   Post,
   Query,
@@ -74,9 +75,9 @@ export class ProductsController {
   })
   @Get()
   getProducts(
-    @Query('category') category?: string,
-    @Query('state') state?: string,
-    @Query('gender') gender?: string,
+    @Query('category', new ParseEnumPipe(Category)) category?: string,
+    @Query('state', new ParseEnumPipe(State)) state?: string,
+    @Query('gender', new ParseEnumPipe(State)) gender?: string,
   ): ProductDto[] {
     return this.productsService.getProducts(category, state, gender);
   }

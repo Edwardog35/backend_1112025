@@ -1,10 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, MaxLength, MinLength } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 
 export class LoginUserDto {
   @ApiProperty({ description: 'Password del usuario', example: '123456' })
-  @IsString()
-  @MinLength(6)
-  @MaxLength(10)
+  @IsString({ message: 'la contraseña es un string' })
+  @Length(6, 10, { message: 'la contraseña debe contener entre 6 a 10 caracteres' })
   password: string;
 }

@@ -8,7 +8,7 @@ export class ChangeRoleDto {
     enum: Role,
     example: Role.admin,
   })
-  @IsString()
+  @IsString({ message: 'el role es un string' })
   @IsEnum(Role, {
     message: 'El rol debe ser uno de los valores válidos del enum Role',
   })
