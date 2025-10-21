@@ -34,6 +34,10 @@ export class UsersController {
     description: 'Todos los usuarios',
     type: UserDto,
   })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Muestra los usuarios',
     description: 'Muestra todos los usuarios registrados',
@@ -49,6 +53,10 @@ export class UsersController {
     type: UserDto,
   })
   @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiOperation({
     summary: 'Muestra un usuario',
@@ -68,6 +76,10 @@ export class UsersController {
     status: 400,
     description: 'Ya existe un usuario con ese email..',
   })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiBody({ type: CreateUserDto })
   @ApiOperation({
     summary: 'Crea un usuario',
@@ -84,6 +96,10 @@ export class UsersController {
     type: UserDto,
   })
   @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiBody({ type: UpdateUserDto })
   @ApiOperation({
@@ -102,6 +118,10 @@ export class UsersController {
     type: UserDto,
   })
   @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiBody({ type: LoginUserDto })
   @ApiOperation({
@@ -113,17 +133,6 @@ export class UsersController {
     return this.usersService.loginUser(id, loginUserDto);
   }
 
-  @ApiResponse({
-    status: 200,
-    description: 'Usuario eliminado por el id',
-    type: String,
-  })
-  @ApiResponse({ status: 404, description: ' Usuario no encontrado' })
-  @ApiParam({ name: 'id', description: 'id del usuario' })
-  @ApiOperation({
-    summary: 'Logout de un usuario',
-    description: 'Permite eliminar un usuario ingresando el id ',
-  })
   @Delete(':id')
   @ApiResponse({
     status: 200,
@@ -131,6 +140,10 @@ export class UsersController {
     type: UserDto,
   })
   @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiOperation({
     summary: 'logout de un usuario',
@@ -147,6 +160,10 @@ export class UsersController {
     type: UserDto,
   })
   @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiBody({ type: ChangePasswordDto })
   @ApiOperation({
@@ -168,6 +185,10 @@ export class UsersController {
     type: UserDto,
   })
   @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiBody({ type: ChangeRoleDto })
   @ApiOperation({

@@ -18,37 +18,50 @@ import { Rut } from './enums/rut.enum';
 export class EquipoController {
   constructor(private readonly equipoService: EquipoService) {}
 
+  @Get()
   @ApiResponse({
     status: 200,
     description: 'Obtiene el equipo',
     type: EquipoDTO,
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
   })
   @ApiOperation({
     summary: 'Muestra al equipo',
     description:
       'Muestra la informacion del equipo con sus grupos e integrantes',
   })
-  @Get()
   getEquipo(): EquipoDTO {
     return this.equipoService.getEquipo();
   }
 
+  @Get('areas')
   @ApiResponse({ status: 200, description: 'Obtiene las Areas', type: AreaDTO })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Muestra las areas',
     description: 'Muestra cada area con sus respectivos integrantes',
   })
-  @Get('areas')
   getAreas(): AreaDTO {
     return this.equipoService.getAreas();
   }
 
+  @Get('integrantes')
   @ApiResponse({
     status: 200,
     description: 'Obtiene el equipo',
     type: IntegranteDto,
   })
   @ApiResponse({ status: 404, description: 'Esa area no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiQuery({
     name: 'liderEquipo',
     required: false,
@@ -72,7 +85,6 @@ export class EquipoController {
     description:
       'Muestra los integrantes y permite filtrar por lider de equipo, lider de area o por area',
   })
-  @Get('integrantes')
   getIntegrantes(
     @Query('liderEquipo') liderEquipo?: string,
     @Query('liderArea') liderArea?: string,
@@ -81,6 +93,7 @@ export class EquipoController {
     return this.equipoService.getIntegrantes(liderEquipo, liderArea, area);
   }
 
+  @Get('integrantes/:rut')
   @ApiResponse({
     status: 200,
     description: 'Obtiene el detalle de un integrante',
@@ -89,6 +102,10 @@ export class EquipoController {
   @ApiResponse({
     status: 404,
     description: 'El integrante con ese rut no existe',
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
   })
   @ApiParam({
     name: 'rut',
@@ -111,7 +128,6 @@ export class EquipoController {
     summary: 'Muestra un integrante por el rut',
     description: 'Muestra el detalle de un integrante por el rut',
   })
-  @Get('integrantes/:rut')
   getByRut(@Param('rut') rut: string): IntegranteDto {
     return this.equipoService.getByRut(rut);
   }

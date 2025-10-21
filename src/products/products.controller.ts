@@ -33,10 +33,15 @@ import { ExceptionErrorFilter } from 'src/filter/exception-error.filter';
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
+  @Get()
   @ApiResponse({
     status: 200,
     description: 'Todos los productos',
     type: ProductDto,
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
   })
   @ApiQuery({
     name: 'category',
@@ -73,7 +78,6 @@ export class ProductsController {
     summary: 'Muestra los productos',
     description: 'Muestra los productos pudiendo filtrar por la categoria',
   })
-  @Get()
   getProducts(
     @Query('category', new ParseEnumPipe(Category, { optional: true })) category?: string,
     @Query('state', new ParseEnumPipe(State, { optional: true })) state?: string,
@@ -82,22 +86,27 @@ export class ProductsController {
     return this.productsService.getProducts(category, state, gender);
   }
 
+  @Get(':id')
   @ApiResponse({
     status: 200,
     description: 'Producto obtenido por el id',
     type: ProductDto,
   })
   @ApiResponse({ status: 404, description: 'Ese producto no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del producto' })
   @ApiOperation({
     summary: 'Muestra un producto',
     description: 'Muestra el detalle de un producto por el id',
   })
-  @Get(':id')
   getProductById(@Param('id') id: string): ProductDto {
     return this.productsService.getProductById(id);
   }
 
+  @Post()
   @ApiResponse({
     status: 200,
     description: 'Producto creado con exito',
@@ -107,22 +116,30 @@ export class ProductsController {
     status: 400,
     description: 'Ese producto con ese nombre ya existe',
   })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiBody({ type: CreateProductDto })
   @ApiOperation({
     summary: 'Crea un producto',
     description: 'Permite crear un producto ingresando los datos en el body',
   })
-  @Post()
   createProduct(@Body() createProductDto: CreateProductDto): ProductDto {
     return this.productsService.createProduct(createProductDto);
   }
 
+  @Patch(':id')
   @ApiResponse({
     status: 200,
     description: 'Producto modificado por el id',
     type: ProductDto,
   })
   @ApiResponse({ status: 404, description: 'Ese producto no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del producto' })
   @ApiBody({ type: UpdateProductDto })
   @ApiOperation({
@@ -130,7 +147,6 @@ export class ProductsController {
     description:
       'Permite modificar un producto ingresando los datos en el body y el id en el param',
   })
-  @Patch(':id')
   updateProduct(
     @Param('id') id: string,
     @Body() updateProductDto: UpdateProductDto,
@@ -138,34 +154,42 @@ export class ProductsController {
     return this.productsService.updateProduct(id, updateProductDto);
   }
 
+  @Patch('outstanding/:id')
   @ApiResponse({
     status: 200,
     description: 'Producto modificado por el id',
     type: ProductDto,
   })
   @ApiResponse({ status: 404, description: 'Ese producto no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del producto' })
   @ApiOperation({
     summary: 'Modifica un producto',
     description: 'Permite colocar un producto como destacado o no destacado',
   })
-  @Patch('outstanding/:id')
   changeOutstanding(@Param('id') id: string): ProductDto {
     return this.productsService.changeOutstanding(id);
   }
 
+  @Delete(':id')
   @ApiResponse({
     status: 200,
     description: 'Producto eliminado por el id',
     type: ProductDto,
   })
   @ApiResponse({ status: 404, description: 'Ese producto no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del producto' })
   @ApiOperation({
     summary: 'Elimina un producto',
     description: 'Permite Eliminar un producto por el id',
   })
-  @Delete(':id')
   deleteProduct(@Param('id') id: string): ProductDto {
     return this.productsService.deleteProduct(id);
   }

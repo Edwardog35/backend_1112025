@@ -10,6 +10,10 @@ import { Role } from 'src/users/enums/role.enum';
 export class DocsController {
   @Get('products-categories')
   @ApiResponse({ status: 200, description: 'Todos las categorias' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Muestra las Categorias',
     description:
@@ -21,6 +25,10 @@ export class DocsController {
 
   @Get('products-genders')
   @ApiResponse({ status: 200, description: 'Todos los generos' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Muestra los Generos',
     description:
@@ -32,6 +40,10 @@ export class DocsController {
 
   @Get('products-outstanding')
   @ApiResponse({ status: 200, description: 'Todos los destacados' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Muestra los Destacados',
     description:
@@ -43,6 +55,10 @@ export class DocsController {
 
   @Get('products-states')
   @ApiResponse({ status: 200, description: 'Todos los estados' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Muestra los Estados',
     description:
@@ -54,6 +70,10 @@ export class DocsController {
 
   @Get('users-role')
   @ApiResponse({ status: 200, description: 'Todos los roles' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Muestra los roles',
     description: 'Muestra todos los roles de los usuarios',

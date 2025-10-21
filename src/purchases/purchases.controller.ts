@@ -18,6 +18,10 @@ export class PurchasesController {
     status: 404,
     description: 'Ese producto o carrito no existe..',
   })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'pid', description: 'id del producto' })
   @ApiParam({ name: 'cid', description: 'id del carrito' })
   @ApiOperation({
@@ -41,6 +45,10 @@ export class PurchasesController {
   @ApiResponse({
     status: 404,
     description: 'Ese carrito o producto no existe..',
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
   })
   @ApiParam({ name: 'cid', description: 'id del carrito' })
   @ApiParam({ name: 'pid', description: 'id del producto' })

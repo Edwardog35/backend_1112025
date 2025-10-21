@@ -11,6 +11,10 @@ export class AdminController {
     status: 200,
     description: 'Cuenta todos los usuarios registrados',
   })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Numero de usuarios registrados',
     description: 'Muestra la cantidad todos los usuarios registrados',
@@ -24,6 +28,10 @@ export class AdminController {
   @ApiResponse({
     status: 200,
     description: 'Cuenta todos los usuarios logeados',
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
   })
   @ApiOperation({
     summary: 'Numero de usuarios logeados',

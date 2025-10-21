@@ -23,6 +23,10 @@ export class CartsController {
     description: 'Todos los carritos..',
     type: CartDto,
   })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Muestra los carritos',
     description: 'Muestra todos los carritos creados',
@@ -38,6 +42,10 @@ export class CartsController {
     type: CartDto,
   })
   @ApiResponse({ status: 404, description: 'Ese carrito no existe..' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del carrito' })
   @ApiOperation({
     summary: 'Muestra un carrito',
@@ -52,6 +60,10 @@ export class CartsController {
     status: 200,
     description: 'Carrito creado con exito..',
     type: CartDto,
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
   })
   @ApiOperation({
     summary: 'Crea un carrito',
@@ -68,6 +80,10 @@ export class CartsController {
     type: CartDto,
   })
   @ApiResponse({ status: 404, description: 'Ese carrito no existe..' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiParam({ name: 'id', description: 'id del carrito' })
   @ApiOperation({
     summary: 'Elimina un carrito',
@@ -86,6 +102,10 @@ export class CartsController {
   @ApiResponse({
     status: 404,
     description: 'Ese carrito no existe..',
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
   })
   @ApiParam({ name: 'id', description: 'id del carrito' })
   @ApiOperation({
@@ -106,6 +126,10 @@ export class CartsController {
   @ApiResponse({
     status: 404,
     description: 'Ese carrito no existe..',
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
   })
   @ApiParam({ name: 'id', description: 'id del carrito' })
   @ApiOperation({
