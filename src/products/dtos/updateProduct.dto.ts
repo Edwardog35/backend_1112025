@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { State } from '../enums/state.enum';
 import { Category } from '../enums/category.enum';
-import { IsInt, IsString, Length, Min } from 'class-validator';
+import { IsEnum, IsInt, IsString, Length, Min } from 'class-validator';
 import { Gender } from '../enums/gender.emun';
 
 export default class UpdateProductDto {
@@ -28,6 +28,7 @@ export default class UpdateProductDto {
     example: Category.category3,
   })
   @IsString({ message: 'la categoria es un string' })
+  @IsEnum( Category, { message: 'La categoria debe ser uno de los valores válidos del enum Category' })
   category?: Category;
 
   @ApiProperty({
@@ -50,9 +51,11 @@ export default class UpdateProductDto {
 
   @ApiProperty({ description: 'estado del producto', example: State.likeNew })
   @IsString({ message: 'el estado es un string' })
+  @IsEnum( State, { message: 'El estado debe ser uno de los valores válidos del enum State' })
   state?: State;
 
   @ApiProperty({ description: 'genero del producto', example: State.likeNew })
   @IsString({ message: 'el genero es un string' })
+  @IsEnum( Gender, { message: 'El genero debe ser uno de los valores válidos del enum Gender' })
   gender?: Gender;
 }
