@@ -12,7 +12,12 @@ import { ProductsService } from 'src/products/products.service';
 export class HomeController {
   constructor(private readonly productsService: ProductsService) {}
 
+  @Get('ultimos-productos-agregados')
   @ApiResponse({ status: 200, description: 'Ultimos productos' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Ultimos productos agregados',
     description: 'Muestra los ultimos 5 productos agregados',
@@ -24,7 +29,6 @@ export class HomeController {
     description: 'Cantidad de productos que deseas ver (obligatorio)',
     default: '5',
   })
-  @Get('ultimos-productos-agregados')
   ultimosProductosAgregados(@Query('quantity') quantity: string): ProductDto[] {
     return this.productsService
       .getProducts()
@@ -32,7 +36,12 @@ export class HomeController {
       .reverse();
   }
 
+  @Get('productos-destacados')
   @ApiResponse({ status: 200, description: 'Productos destacados' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Productos destacados',
     description: 'Muestra todos los productos destacados',
@@ -44,15 +53,19 @@ export class HomeController {
     description: 'Si es un Producto destacado no (obligatorio)',
     enum: [Outstanding.true, Outstanding.false],
   })
-  @Get('productos-destacados')
   productosDestacados(@Query('outstanding', new ParseEnumPipe(Outstanding)) outstanding: string): ProductDto[] {
     const outstandingTrue = outstanding?.toLowerCase().trim() === 'true' ? true : false;
     return this.productsService
       .getProducts()
       .filter((product) => product.outstanding === outstandingTrue);
   }
-
+  
+  @Get('productos-por-categoria')
   @ApiResponse({ status: 200, description: 'Productos por categoria' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Productos por categoria',
     description: 'Muestra todos los productos de una categoria determinada',
@@ -74,14 +87,18 @@ export class HomeController {
       Category.category9,
     ],
   })
-  @Get('productos-por-categoria')
   productosPorCategoria(@Query('category', new ParseEnumPipe(Category)) category: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .filter((product) => product.category === category.toLowerCase().trim());
   }
 
+  @Get('productos-por-estado')
   @ApiResponse({ status: 200, description: 'Productos por estado' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Productos por estado',
     description: 'Muestra todos los productos de un estado determinado',
@@ -93,14 +110,18 @@ export class HomeController {
     description: 'Estado del producto (obligatorio)',
     enum: [State.withOutDetail, State.likeNew, State.lowUsage],
   })
-  @Get('productos-por-estado')
   productosPorEstado(@Query('state', new ParseEnumPipe(State)) state: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .filter((product) => product.state === state.toLowerCase().trim());
   }
 
+  @Get('productos-por-genero')
   @ApiResponse({ status: 200, description: 'Productos por genero' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Productos por genero',
     description: 'Muestra todos los productos de un genero determinado',
@@ -112,14 +133,18 @@ export class HomeController {
     description: 'Estado del producto (obligatorio)',
     enum: [Gender.male, Gender.female, Gender.unisex],
   })
-  @Get('productos-por-genero')
   productosPorGenero(@Query('gender', new ParseEnumPipe(Gender)) gender: string): ProductDto[] {
     return this.productsService
       .getProducts()
       .filter((product) => product.gender === gender.toLowerCase().trim());
   }
 
+  @Get('productos-mas-baratos')
   @ApiResponse({ status: 200, description: 'Productos mas baratos' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
   @ApiOperation({
     summary: 'Productos mas baratos',
     description:
@@ -132,7 +157,6 @@ export class HomeController {
     description: 'Cantidad de productos que deseas ver (obligatorio)',
     default: '5',
   })
-  @Get('productos-mas-baratos')
   productosMasBaratos(@Query('quantity') quantity: string): ProductDto[] {
     return this.productsService
       .getProducts()
