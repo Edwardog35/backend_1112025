@@ -54,7 +54,7 @@ export default class UpdateProductDto {
   @IsEnum( State, { message: 'El estado debe ser uno de los valores válidos del enum State' })
   state?: State;
 
-  @ApiProperty({ description: 'genero del producto', example: State.likeNew })
+  @ApiProperty({ description: 'genero del producto', example: Gender.male })
   @IsString({ message: 'el genero es un string' })
   @IsEnum( Gender, { message: 'El genero debe ser uno de los valores válidos del enum Gender' })
   gender?: Gender;
