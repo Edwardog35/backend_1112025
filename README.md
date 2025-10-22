@@ -6,7 +6,7 @@ Incluye:
 - **Middleware** de UUID → expone `X-Request-Id`
 - **Interceptor** global → logs de entrada/salida con `requestId`
 - **Filtro** global de excepciones → respuesta estandarizada con `requestId`
-- **Swagger por módulo** (rutas `/docs/<Módulo>`)
+- **Swagger por módulo** (rutas `/api/<Módulo>`)
 - **DTOs** con `class-validator` y **coherencia** con Swagger
 
 ---
@@ -62,13 +62,13 @@ bash:
 ## 3. Configuración
 **El proyecto utiliza variables de entorno desde el archivo .env.example**
 
-**Ejemplo de configuración:**
+**Ejemplo de configuración local:**
 
-`PORT=3000`
+`PORT=8080`
 `HOST=127.0.0.1`
 
 **Usa .env.example como plantilla para configurar tu entorno:**
-`PORT=3001`
+`PORT=3002`
 `HOST="3.17.27.153"`
 `AMBIENTE="AWS"`
 
@@ -84,6 +84,9 @@ bash:
 
 ## 5. Ejecución - Producción
 **Compila y ejecuta desde dist/:**
+
+bash:
+`npm run build`
 
 bash:
 
@@ -117,7 +120,7 @@ src/
 |    ├── products.controller.ts
 |    ├── products.module.ts
 |    └── products.service.ts
-├── purchases/           # Módulo Compras
+├── purchases/           # Módulo Gestión de producutos
 |    ├── purchases.controller.ts
 |    ├── purchases.module.ts
 |    └── purchases.service.ts
@@ -130,17 +133,19 @@ src/
 ## 7. Documentación de la API
 
 
-* Ecommerce → http://localhost:3000/docs/ecommerce
+* Ecommerce → http://localhost:8080/api/ecommerce
 
-* Equipo → http://localhost:3000/docs/equipo
+* Equipo → http://localhost:8080/api/equipo
 
-* Products → http://localhost:3000/docs/products
+* Users → http://localhost:8080/api/users
 
-* Carts → http://localhost:3000/docs/carts
+* Products → http://localhost:8080/api/products
 
-* Purchases → http://localhost:3000/docs/purchases
+* Carts → http://localhost:8080/api/carts
 
-* Home → http://localhost:3000/docs/home
+* Purchases → http://localhost:8080/api/purchases
+
+* Home → http://localhost:8080/api/home
 
 ## 8. Instalación en ambiente servidor
 
@@ -186,7 +191,7 @@ Este proyecto está bajo la Licencia MIT.
 Puedes usar, copiar, modificar y distribuir el código libremente, siempre que mantengas el aviso de copyright.
 No se otorgan garantías de ningún tipo.
 
-## 12. Otros
+## 12. Endpoints
 En esta sección se listan los Endpoints principales de la API para facilitar la consulta rápida:
 
 # 🏠 Home
@@ -225,7 +230,7 @@ POST /carts
 
 DELETE /carts/:id
 
-# 🧾 Purchases
+# 🧾 Purchases (Gestión de productos)
 
 POST /purchases/:pid/:cid → agrega producto al carrito
 
