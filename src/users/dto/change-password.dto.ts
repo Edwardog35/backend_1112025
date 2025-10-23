@@ -14,7 +14,9 @@ export class ChangePasswordDto {
     example: '654321',
   })
   @IsString({ message: 'la contraseña es un string' })
-  @Length(6, 10, { message: 'la contraseña debe contener entre 6 a 10 caracteres' })
+  @Length(6, 10, {
+    message: 'la contraseña debe contener entre 6 a 10 caracteres',
+  })
   newPassword: string;
 
   @ApiProperty({
@@ -22,6 +24,8 @@ export class ChangePasswordDto {
     example: '654321',
   })
   @IsString({ message: 'la contraseña es un string' })
-  @Length(6, 10, { message: 'la contraseña debe contener entre 6 a 10 caracteres' })
+  @Length(6, 10, {
+    message: 'la contraseña debe contener entre 6 a 10 caracteres',
+  })
   repeatPassword: string;
 }

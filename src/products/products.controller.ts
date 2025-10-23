@@ -79,9 +79,12 @@ export class ProductsController {
     description: 'Muestra los productos pudiendo filtrar por la categoria',
   })
   getProducts(
-    @Query('category', new ParseEnumPipe(Category, { optional: true })) category?: string,
-    @Query('state', new ParseEnumPipe(State, { optional: true })) state?: string,
-    @Query('gender', new ParseEnumPipe(State, { optional: true })) gender?: string,
+    @Query('category', new ParseEnumPipe(Category, { optional: true }))
+    category?: string,
+    @Query('state', new ParseEnumPipe(State, { optional: true }))
+    state?: string,
+    @Query('gender', new ParseEnumPipe(State, { optional: true }))
+    gender?: string,
   ): ProductDto[] {
     return this.productsService.getProducts(category, state, gender);
   }

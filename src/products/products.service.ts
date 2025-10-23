@@ -223,7 +223,7 @@ export class ProductsService {
           product.name === createProductDto.name.toLowerCase().trim(),
       );
 
-      console.log("existe:", productExist)
+      console.log('existe:', productExist);
       if (productExist)
         throw new BadRequestException(
           'Ese producto con ese nombre ya existe..',
@@ -300,7 +300,7 @@ export class ProductsService {
     }
   };
 
-    changeAvailable = (id: string): ProductDto => {
+  changeAvailable = (id: string): ProductDto => {
     try {
       let product = this.getProductById(id);
       product.available = !product.available;

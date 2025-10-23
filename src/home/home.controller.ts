@@ -23,7 +23,11 @@ export class HomeController {
     description: 'Muestra todos los productos disponibles con stock mayor a 0',
   })
   productosDisponibles(): ProductDto[] {
-    return this.productsService.getProducts().filter( producto => producto.quantity > 0 && producto.available === true );
+    return this.productsService
+      .getProducts()
+      .filter(
+        (producto) => producto.quantity > 0 && producto.available === true,
+      );
   }
 
   @Get('ultimos-productos-agregados')
@@ -44,9 +48,7 @@ export class HomeController {
     default: '5',
   })
   ultimosProductosAgregados(@Query('quantity') quantity: string): ProductDto[] {
-    return this.productosDisponibles()
-      .slice(-Number(quantity))
-      .reverse();
+    return this.productosDisponibles().slice(-Number(quantity)).reverse();
   }
 
   @Get('productos-destacados')
@@ -66,12 +68,16 @@ export class HomeController {
     description: 'Si es un Producto destacado no (obligatorio)',
     enum: [Outstanding.true, Outstanding.false],
   })
-  productosDestacados(@Query('outstanding', new ParseEnumPipe(Outstanding)) outstanding: string): ProductDto[] {
-    const outstandingTrue = outstanding?.toLowerCase().trim() === 'true' ? true : false;
-    return this.productosDisponibles()
-      .filter((product) => product.outstanding === outstandingTrue);
+  productosDestacados(
+    @Query('outstanding', new ParseEnumPipe(Outstanding)) outstanding: string,
+  ): ProductDto[] {
+    const outstandingTrue =
+      outstanding?.toLowerCase().trim() === 'true' ? true : false;
+    return this.productosDisponibles().filter(
+      (product) => product.outstanding === outstandingTrue,
+    );
   }
-  
+
   @Get('productos-por-categoria')
   @ApiResponse({ status: 200, description: 'Productos por categoria' })
   @ApiResponse({
@@ -99,9 +105,12 @@ export class HomeController {
       Category.category9,
     ],
   })
-  productosPorCategoria(@Query('category', new ParseEnumPipe(Category)) category: string): ProductDto[] {
-    return this.productosDisponibles()
-      .filter((product) => product.category === category.toLowerCase().trim());
+  productosPorCategoria(
+    @Query('category', new ParseEnumPipe(Category)) category: string,
+  ): ProductDto[] {
+    return this.productosDisponibles().filter(
+      (product) => product.category === category.toLowerCase().trim(),
+    );
   }
 
   @Get('productos-por-estado')
@@ -121,9 +130,12 @@ export class HomeController {
     description: 'Estado del producto (obligatorio)',
     enum: [State.withOutDetail, State.likeNew, State.lowUsage],
   })
-  productosPorEstado(@Query('state', new ParseEnumPipe(State)) state: string): ProductDto[] {
-    return this.productosDisponibles()
-      .filter((product) => product.state === state.toLowerCase().trim());
+  productosPorEstado(
+    @Query('state', new ParseEnumPipe(State)) state: string,
+  ): ProductDto[] {
+    return this.productosDisponibles().filter(
+      (product) => product.state === state.toLowerCase().trim(),
+    );
   }
 
   @Get('productos-por-genero')
@@ -143,9 +155,12 @@ export class HomeController {
     description: 'Estado del producto (obligatorio)',
     enum: [Gender.male, Gender.female, Gender.unisex],
   })
-  productosPorGenero(@Query('gender', new ParseEnumPipe(Gender)) gender: string): ProductDto[] {
-    return this.productosDisponibles()
-      .filter((product) => product.gender === gender.toLowerCase().trim());
+  productosPorGenero(
+    @Query('gender', new ParseEnumPipe(Gender)) gender: string,
+  ): ProductDto[] {
+    return this.productosDisponibles().filter(
+      (product) => product.gender === gender.toLowerCase().trim(),
+    );
   }
 
   @Get('productos-mas-baratos')

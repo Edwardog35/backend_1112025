@@ -2,7 +2,6 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-
   getHello(): string {
     return `<div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
               <h1>Proyecto backend grupo 4</h1>

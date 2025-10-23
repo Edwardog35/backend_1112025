@@ -1,10 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsEmail,
-  IsPhoneNumber,
-  IsString,
-  Length
-} from 'class-validator';
+import { IsEmail, IsPhoneNumber, IsString, Length } from 'class-validator';
 
 export class CreateUserDto {
   @ApiProperty({ description: 'Nombre del usuario', example: 'nombre-nuevo' })
@@ -17,7 +12,9 @@ export class CreateUserDto {
     example: 'apellido-nuevo',
   })
   @IsString({ message: 'el apellido es un string' })
-  @Length(3, 20, { message: 'el apellido debe contener entre 3 a 20 caracteres' })
+  @Length(3, 20, {
+    message: 'el apellido debe contener entre 3 a 20 caracteres',
+  })
   lastname: string;
 
   @ApiProperty({ description: 'Telefono del usuario', example: '+56988310042' })
@@ -34,6 +31,8 @@ export class CreateUserDto {
 
   @ApiProperty({ description: 'Password del usuario', example: '123456' })
   @IsString({ message: 'la contraseña es un string' })
-  @Length(6, 10, { message: 'la contraseña debe contener entre 6 a 10 caracteres' })
+  @Length(6, 10, {
+    message: 'la contraseña debe contener entre 6 a 10 caracteres',
+  })
   password: string;
 }

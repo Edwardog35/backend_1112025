@@ -23,9 +23,15 @@ export default class CreateProductDto {
   })
   descripction: string;
 
-  @ApiProperty({ description: 'categoria del producto', example: Category.category3 })
+  @ApiProperty({
+    description: 'categoria del producto',
+    example: Category.category3,
+  })
   @IsString({ message: 'la categoria es un string' })
-  @IsEnum( Category, { message: 'La categoria debe ser uno de los valores válidos del enum Category' })
+  @IsEnum(Category, {
+    message:
+      'La categoria debe ser uno de los valores válidos del enum Category',
+  })
   category: Category;
 
   @ApiProperty({ description: 'cantidad del producto', example: 5, minimum: 1 })
@@ -44,11 +50,15 @@ export default class CreateProductDto {
 
   @ApiProperty({ description: 'estado del producto', example: State.likeNew })
   @IsString({ message: 'el estado es un string' })
-  @IsEnum( State, { message: 'El estado debe ser uno de los valores válidos del enum State' })
+  @IsEnum(State, {
+    message: 'El estado debe ser uno de los valores válidos del enum State',
+  })
   state: State;
 
   @ApiProperty({ description: 'genero del producto', example: Gender.male })
   @IsString({ message: 'el genero es un string' })
-  @IsEnum( Gender, { message: 'El genero debe ser uno de los valores válidos del enum Gender' })
+  @IsEnum(Gender, {
+    message: 'El genero debe ser uno de los valores válidos del enum Gender',
+  })
   gender: Gender;
 }

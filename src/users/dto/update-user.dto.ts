@@ -14,7 +14,9 @@ export class UpdateUserDto {
     description: 'Apellido del usuario',
     example: 'apellido-modificado',
   })
-  @Length(3, 20, { message: 'el apellido debe contener entre 3 a 20 caracteres' })
+  @Length(3, 20, {
+    message: 'el apellido debe contener entre 3 a 20 caracteres',
+  })
   @IsString({ message: 'el apellido es un string' })
   lastname?: string;
 
