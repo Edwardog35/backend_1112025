@@ -31,6 +31,9 @@ export default class ProductDto {
   @ApiProperty({ description: 'genero del producto' })
   gender: Gender;
 
+  @ApiProperty({ description: 'producto disponible o no' })
+  available: boolean;
+
   constructor(
     id: string,
     name: string,
@@ -50,5 +53,6 @@ export default class ProductDto {
     this.outstanding = false;
     this.state = state;
     this.gender = gender;
+    this.available = true;
   }
 }

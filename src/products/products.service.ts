@@ -299,4 +299,15 @@ export class ProductsService {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
   };
+
+    changeAvailable = (id: string): ProductDto => {
+    try {
+      let product = this.getProductById(id);
+      product.available = !product.available;
+      return product;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
 }

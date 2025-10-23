@@ -193,4 +193,24 @@ export class ProductsController {
   deleteProduct(@Param('id') id: string): ProductDto {
     return this.productsService.deleteProduct(id);
   }
+
+  @Patch('available/:id')
+  @ApiResponse({
+    status: 200,
+    description: 'Producto modificado por el id',
+    type: ProductDto,
+  })
+  @ApiResponse({ status: 404, description: 'Ese producto no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
+  @ApiParam({ name: 'id', description: 'id del producto' })
+  @ApiOperation({
+    summary: 'Modifica un producto',
+    description: 'Permite colocar un producto disponible o no disponible',
+  })
+  changeAvailable(@Param('id') id: string): ProductDto {
+    return this.productsService.changeAvailable(id);
+  }
 }
