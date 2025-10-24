@@ -200,7 +200,7 @@ export class ProductsService {
                       : this.products;
       return products.sort(
         (a, b) => Number(b.outstanding) - Number(a.outstanding),
-      ).filter(product => product.available === true && product.quantity > 0);
+      ).filter(product => product.available === true);
     } catch (error) {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
