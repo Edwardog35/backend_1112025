@@ -88,9 +88,8 @@ export class PurchasesService {
       let cart = this.cartsService.getCartById(cid);
       cart.products.forEach(product => {
         let productInfo = this.productsService.getProductById(product.id);
-        if(productInfo.available === false) throw new ConflictException(`El producto con id: ${product.id}, no se encuentra disponible para la venta.`);
+        if(productInfo.available === false || productInfo.quantity < product.quantity) throw new ConflictException(`El producto con id: ${product.id}, no se encuentra disponible para la venta.`);
         let data: UpdateProductDto = new UpdateProductDto();
-        if(productInfo.quantity < product.quantity) throw new ConflictException(`El stock del producto con id: ${product.id}, no esta disponible.`);
         data.quantity = productInfo.quantity - product.quantity;
         this.productsService.updateProduct(product.id , data);
         if(productInfo.quantity === 0) {
