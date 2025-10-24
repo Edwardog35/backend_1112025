@@ -85,10 +85,13 @@ export class PurchasesService {
     try {
       let cart = this.cartsService.getCartById(cid);
       cart.products.forEach(product => {
-        const productInfo = this.productsService.getProductById(product.id);
+        let productInfo = this.productsService.getProductById(product.id);
         let data: UpdateProductDto = new UpdateProductDto();
         data.quantity = productInfo.quantity - product.quantity;
         this.productsService.updateProduct(product.id , data);
+        if(productInfo.quantity === 0) {
+          productInfo.available = !productInfo.available;
+        };
       });
       return this.cartsService.cleanCart(cid);
     } catch (error) {
