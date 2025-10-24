@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   HttpException,
   Injectable,
   InternalServerErrorException,
@@ -21,6 +22,7 @@ export class PurchasesService {
   addProductToCart = (pid: string, cid: string): CartDto => {
     try {
       const product = this.productsService.getProductById(pid);
+      if(product.available === false) throw new ConflictException('El producto no se encuentra disponible para la venta.');
       const cart = this.cartsService.getCartById(cid);
       const newProduct = new ProductToCart(
         product.id,
@@ -86,6 +88,7 @@ export class PurchasesService {
       let cart = this.cartsService.getCartById(cid);
       cart.products.forEach(product => {
         let productInfo = this.productsService.getProductById(product.id);
+        if(productInfo.available === false) throw new ConflictException(`El producto con id: ${product.id}, no se encuentra disponible para la venta.`);
         let data: UpdateProductDto = new UpdateProductDto();
         data.quantity = productInfo.quantity - product.quantity;
         this.productsService.updateProduct(product.id , data);
