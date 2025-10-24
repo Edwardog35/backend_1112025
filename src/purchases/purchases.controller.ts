@@ -75,6 +75,10 @@ export class PurchasesController {
     description: 'Ese carrito no existe..',
   })
   @ApiResponse({
+    status: 409,
+    description: 'Ese producto no esta disponible o no tiene stock suficiente..',
+  })
+  @ApiResponse({
     status: 500,
     description: 'Error del servidor',
   })
