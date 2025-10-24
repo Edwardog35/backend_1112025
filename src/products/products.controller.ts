@@ -83,7 +83,7 @@ export class ProductsController {
     category?: string,
     @Query('state', new ParseEnumPipe(State, { optional: true }))
     state?: string,
-    @Query('gender', new ParseEnumPipe(State, { optional: true }))
+    @Query('gender', new ParseEnumPipe(Gender, { optional: true }))
     gender?: string,
   ): ProductDto[] {
     return this.productsService.getProducts(category, state, gender);

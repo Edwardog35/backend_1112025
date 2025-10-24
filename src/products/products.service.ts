@@ -255,7 +255,7 @@ export class ProductsService {
       let product = this.getProductById(id);
       const productExist = this.products.find(
         (product) =>
-          product.name === updateProductDto?.name?.toLowerCase().trim(),
+          product.name === updateProductDto?.name?.toLowerCase().trim() && product.id !== id,
       );
       if (productExist)
         throw new BadRequestException(

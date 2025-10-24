@@ -45,6 +45,7 @@ export class CartsService {
     try {
       const cart = this.getCartById(id);
       const cartsFiltered = this.carts.filter((cart) => cart.id !== id);
+      this.carts = cartsFiltered;
       return cartsFiltered;
     } catch (error) {
       throw new InternalServerErrorException('Hubo un error en el backend..');

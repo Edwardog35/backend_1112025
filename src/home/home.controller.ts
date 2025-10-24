@@ -1,4 +1,4 @@
-import { Controller, Get, ParseEnumPipe, Query } from '@nestjs/common';
+import { Controller, Get, ParseEnumPipe, Query, ParseIntPipe } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import ProductDto from 'src/products/dtos/product.dto';
 import { Category } from 'src/products/enums/category.enum';
@@ -29,8 +29,8 @@ export class HomeController {
     description: 'Cantidad de productos que deseas ver (obligatorio)',
     default: '5',
   })
-  ultimosProductosAgregados(@Query('quantity') quantity: string): ProductDto[] {
-    return this.productsService.getProducts().slice(-Number(quantity)).reverse();
+  ultimosProductosAgregados(@Query('quantity', new ParseIntPipe()) quantity: string): ProductDto[] {
+    return this.productsService.getProducts().slice(-quantity).reverse();
   }
 
   @Get('productos-destacados')
