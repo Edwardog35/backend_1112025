@@ -15,7 +15,8 @@ import { Gender } from './enums/gender.emun';
 
 @Injectable()
 export class ProductsService {
-  private products: ProductDto[] = [];
+  
+  products: ProductDto[] = [];
 
   constructor() {
     this.products.push(

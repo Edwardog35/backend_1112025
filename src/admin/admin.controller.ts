@@ -1,10 +1,14 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ProductsService } from 'src/products/products.service';
 import { UsersService } from 'src/users/users.service';
 
 @Controller('admin')
 export class AdminController {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly productsService: ProductsService
+  ) {}
 
   @Get('users-registered')
   @ApiResponse({
@@ -42,4 +46,21 @@ export class AdminController {
     const usersLogged = users.filter((user) => user.isActive === true);
     return usersLogged.length;
   }
+
+  @Get('all-products')
+  @ApiResponse({
+    status: 200,
+    description: 'Obtenemos todos los productos',
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
+  @ApiOperation({
+    summary: 'Muestra todos los productos',
+    description: 'Muestra todos los productos, ya sean no disponibles o con stock igual a 0',
+  })
+  getAllProducts() {
+    return this.productsService.products;
+  };
 }
