@@ -90,6 +90,7 @@ export class PurchasesService {
         let productInfo = this.productsService.getProductById(product.id);
         if(productInfo.available === false) throw new ConflictException(`El producto con id: ${product.id}, no se encuentra disponible para la venta.`);
         let data: UpdateProductDto = new UpdateProductDto();
+        if(productInfo.quantity < product.quantity) throw new BadRequestException(`El stock del producto con id: ${product.id}, no esta disponible.`);
         data.quantity = productInfo.quantity - product.quantity;
         this.productsService.updateProduct(product.id , data);
         if(productInfo.quantity === 0) {
