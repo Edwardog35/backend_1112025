@@ -8,7 +8,7 @@ import CartDto from 'src/carts/dtos/cart.dto';
 export class PurchasesController {
   constructor(private readonly purchasesService: PurchasesService) {}
 
-  @Post(':pid/:cid')
+  @Post('add/:pid/:cid')
   @ApiResponse({
     status: 201,
     description: 'Producto agregado al carrito por el id..',
@@ -36,7 +36,7 @@ export class PurchasesController {
     return this.purchasesService.addProductToCart(pid, cid);
   }
 
-  @Delete(':cid/:pid')
+  @Delete('delete/:cid/:pid')
   @ApiResponse({
     status: 200,
     description: 'Producto rebajado del carrito..',
@@ -62,5 +62,29 @@ export class PurchasesController {
     @Param('pid') pid: string,
   ): CartDto {
     return this.purchasesService.deleteProductFromCart(cid, pid);
+  }
+
+  @Post('completed/:cid')
+  @ApiResponse({
+    status: 201,
+    description: 'Compra realizada con exito..',
+    type: CartDto,
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Ese carrito no existe..',
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
+  @ApiParam({ name: 'cid', description: 'id del carrito' })
+  @ApiOperation({
+    summary: 'Realiza la compra del carrito',
+    description:
+      'Realiza la compra del carrito y envia los producos comprados al registro de compras',
+  })
+  completePurchase(@Param('cid') cid: string): CartDto {
+    return this.purchasesService.completePurchase(cid);
   }
 }

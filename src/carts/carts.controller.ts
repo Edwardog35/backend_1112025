@@ -117,27 +117,4 @@ export class CartsController {
     return this.cartsService.cleanCart(id);
   }
 
-  @Post(':id')
-  @ApiResponse({
-    status: 201,
-    description: 'Compra realizada con exito..',
-    type: CartDto,
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Ese carrito no existe..',
-  })
-  @ApiResponse({
-    status: 500,
-    description: 'Error del servidor',
-  })
-  @ApiParam({ name: 'id', description: 'id del carrito' })
-  @ApiOperation({
-    summary: 'Realiza la compra del carrito',
-    description:
-      'Realiza la compra del carrito y envia los producos comprados al registro de compras',
-  })
-  completePurchase(@Param('id') id: string): CartDto {
-    return this.cartsService.completePurchase(id);
-  }
 }

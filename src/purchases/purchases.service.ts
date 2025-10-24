@@ -9,18 +9,19 @@ import { CartsService } from 'src/carts/carts.service';
 import CartDto from './../carts/dtos/cart.dto';
 import { ProductsService } from 'src/products/products.service';
 import ProductToCart from './dtos/productToCart.dto';
+import UpdateProductDto from 'src/products/dtos/updateProduct.dto';
 
 @Injectable()
 export class PurchasesService {
   constructor(
     private readonly productsService: ProductsService,
-    private readonly cartService: CartsService,
+    private readonly cartsService: CartsService,
   ) {}
 
   addProductToCart = (pid: string, cid: string): CartDto => {
     try {
       const product = this.productsService.getProductById(pid);
-      const cart = this.cartService.getCartById(cid);
+      const cart = this.cartsService.getCartById(cid);
       const newProduct = new ProductToCart(
         product.id,
         product.name,
@@ -54,7 +55,7 @@ export class PurchasesService {
 
   deleteProductFromCart = (cid: string, pid: string): CartDto => {
     try {
-      let cart = this.cartService.getCartById(cid);
+      let cart = this.cartsService.getCartById(cid);
       this.productsService.getProductById(pid);
       const productFounded = cart.products.find(
         (product) => product.id === pid,
@@ -74,6 +75,22 @@ export class PurchasesService {
       }, 0);
       cart.total = cartTotal;
       return cart;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
+
+  completePurchase = (cid: string): CartDto => {
+    try {
+      let cart = this.cartsService.getCartById(cid);
+      cart.products.forEach(product => {
+        const productInfo = this.productsService.getProductById(product.id);
+        let data: UpdateProductDto = new UpdateProductDto();
+        data.quantity = productInfo.quantity - product.quantity;
+        this.productsService.updateProduct(product.id , data);
+      });
+      return this.cartsService.cleanCart(cid);
     } catch (error) {
       if (error instanceof HttpException) throw error;
       throw new InternalServerErrorException('Hubo un error en el backend..');

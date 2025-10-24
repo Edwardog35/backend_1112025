@@ -199,7 +199,7 @@ export class ProductsService {
                       : this.products;
       return products.sort(
         (a, b) => Number(b.outstanding) - Number(a.outstanding),
-      );
+      ).filter(product => product.available === true && product.quantity > 0);
     } catch (error) {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
@@ -256,7 +256,7 @@ export class ProductsService {
         (product) =>
           product.name === updateProductDto?.name?.toLowerCase().trim(),
       );
-      if (productExist?.id !== product?.id)
+      if (productExist)
         throw new BadRequestException(
           'Ese producto con ese nombre ya existe..',
         );
