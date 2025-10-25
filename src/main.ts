@@ -15,6 +15,7 @@ import pkg from 'package.json';
 import { DocsModule } from './docs/docs.module';
 import { UsersModule } from './users/users.module';
 import { AdminModule } from './admin/admin.module';
+import { CheckoutsModule } from './checkouts/checkouts.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -40,6 +41,7 @@ async function bootstrap() {
   const modulos = [
     { name: 'Products', include: [ProductsModule] },
     { name: 'Carts', include: [CartsModule] },
+    { name: 'Checkouts', include: [CheckoutsModule] },
     { name: 'Equipo', include: [EquipoModule] },
     { name: 'Purchases', include: [PurchasesModule] },
     { name: 'Ecommerce', include: [EcommerceModule] },

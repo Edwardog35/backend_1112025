@@ -12,6 +12,7 @@ import { UuidMiddleware } from './middleware/uuid.middleware';
 import { DocsModule } from './docs/docs.module';
 import { UsersModule } from './users/users.module';
 import { AdminModule } from './admin/admin.module';
+import { CheckoutsModule } from './checkouts/checkouts.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { AdminModule } from './admin/admin.module';
     DocsModule,
     UsersModule,
     AdminModule,
+    CheckoutsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

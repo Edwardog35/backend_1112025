@@ -11,12 +11,15 @@ import CartDto from './../carts/dtos/cart.dto';
 import { ProductsService } from 'src/products/products.service';
 import ProductToCart from './dtos/productToCart.dto';
 import UpdateProductDto from 'src/products/dtos/updateProduct.dto';
+import { CheckoutsService } from 'src/checkouts/checkouts.service';
+import { CreateCheckoutDto } from 'src/checkouts/dtos/create-checkout.dto';
 
 @Injectable()
 export class PurchasesService {
   constructor(
     private readonly productsService: ProductsService,
     private readonly cartsService: CartsService,
+    private readonly checkoutsService: CheckoutsService
   ) {}
 
   addProductToCart = (pid: string, cid: string): CartDto => {
@@ -96,6 +99,9 @@ export class PurchasesService {
           productInfo.available = !productInfo.available;
         };
       });
+      const productsInCart = cart.products.map(product => ({ ...product }));
+      const createCheckout: CreateCheckoutDto = new CreateCheckoutDto( cart.id, productsInCart, cart.total );
+      this.checkoutsService.createCheckout( createCheckout );
       return this.cartsService.cleanCart(cid);
     } catch (error) {
       if (error instanceof HttpException) throw error;
