@@ -7,7 +7,7 @@ export class CheckoutsService {3
 
     private checkouts: CheckoutDto[] = [];
 
-    getCheckouts = () => {
+    getCheckouts = (): CheckoutDto[] => {
         try {
             return this.checkouts;
         } catch (error) {
@@ -16,7 +16,7 @@ export class CheckoutsService {3
         }
     };
 
-    createCheckout = (createCheckoutdto: CreateCheckoutDto) => {
+    createCheckout = (createCheckoutdto: CreateCheckoutDto): CheckoutDto => {
         try {
             const newCheckout: CheckoutDto = new CheckoutDto( createCheckoutdto.cartId, createCheckoutdto.products, createCheckoutdto.total );
             this.checkouts.push(newCheckout);
