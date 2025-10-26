@@ -114,8 +114,9 @@ export class PurchasesService {
         productsInCart,
         cart.total,
       );
-      this.ordersService.createOrder(createOrder);
-      return this.cartsService.cleanCart(cid);
+      const newOrder = this.ordersService.createOrder(createOrder);
+      this.cartsService.cleanCart(cid);
+      return newOrder;
     } catch (error) {
       if (error instanceof HttpException) throw error;
       throw new InternalServerErrorException('Hubo un error en el backend..');

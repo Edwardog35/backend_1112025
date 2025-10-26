@@ -60,6 +60,16 @@ export class OrdersService {
     }
   };
 
+  getOrderById = (oid: string) => {
+    try {
+      const order = this.orders.filter(order => order.id === oid);
+      return order;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
+
   createOrder = (createOrderDto: CreateOrderDto): OrderDto => {
     try {
       const newOrder: OrderDto = new OrderDto(

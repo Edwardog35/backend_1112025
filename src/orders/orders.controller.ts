@@ -1,7 +1,7 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { OrderDto } from './dtos/order-dto';
-import { ApiOperation, ApiQuery, ApiResponse } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
 
 @Controller('orders')
 export class OrdersController {
@@ -47,4 +47,24 @@ export class OrdersController {
   ): OrderDto[] {
     return this.ordersService.getOrders(cid, uid, pid);
   }
+
+  @Get('id')
+  @ApiResponse({
+    status: 200,
+    description: 'Orden obtenida por el id',
+    type: OrderDto,
+  })
+  @ApiResponse({ status: 404, description: 'Esa orden no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
+  @ApiParam({ name: 'id', description: 'id de la orden' })
+  @ApiOperation({
+    summary: 'Muestra una orden',
+    description: 'Muestra el detalle de una orden por el id',
+  })
+  getOrderById(@Param('id') id: string) {
+    return this.ordersService.getOrderById(id);
+  };
 }
