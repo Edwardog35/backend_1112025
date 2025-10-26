@@ -1,6 +1,6 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { OrdersService } from './orders.service';
-import { OrderDto } from './dtos/order-dto';
+import { OrderDto } from './dto/order-dto';
 import { ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
 
 @Controller('orders')

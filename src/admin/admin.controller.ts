@@ -1,5 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ProductDao } from 'src/products/dao/product.dao';
 import { ProductsService } from 'src/products/products.service';
 import { UsersService } from 'src/users/users.service';
 
@@ -7,7 +8,7 @@ import { UsersService } from 'src/users/users.service';
 export class AdminController {
   constructor(
     private readonly usersService: UsersService,
-    private readonly productsService: ProductsService,
+    private readonly productDao: ProductDao
   ) {}
 
   @Get('users-registered')
@@ -62,6 +63,6 @@ export class AdminController {
       'Muestra todos los productos, ya sean no disponibles o con stock igual a 0',
   })
   getAllProducts() {
-    return this.productsService.products;
+    return this.productDao.getProducts();
   }
 }

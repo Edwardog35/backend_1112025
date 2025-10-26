@@ -7,12 +7,12 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { CartsService } from 'src/carts/carts.service';
-import CartDto from './../carts/dtos/cart.dto';
+import CartDto from '../carts/dto/cart.dto';
 import { ProductsService } from 'src/products/products.service';
-import ProductToCart from './dtos/productToCart.dto';
-import UpdateProductDto from 'src/products/dtos/updateProduct.dto';
+import ProductToCart from './dto/productToCart.dto';
+import UpdateProductDto from 'src/products/dto/updateProduct.dto';
 import { OrdersService } from 'src/orders/orders.service';
-import { CreateOrderDto } from 'src/orders/dtos/create-order.dto';
+import { CreateOrderDto } from 'src/orders/dto/create-order.dto';
 
 @Injectable()
 export class PurchasesService {

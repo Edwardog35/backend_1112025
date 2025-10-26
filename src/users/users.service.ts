@@ -4,13 +4,13 @@ import {
   Injectable,
   InternalServerErrorException,
 } from '@nestjs/common';
-import { CreateUserDto } from './dtos/create-user.dto';
-import { UpdateUserDto } from './dtos/update-user.dto';
-import { UserDto } from './dtos/user.dto';
+import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
+import { UserDto } from './dto/user.dto';
 import { Role } from './enums/role.enum';
-import { ChangePasswordDto } from './dtos/change-password.dto';
-import { ChangeRoleDto } from './dtos/change-role.dto';
-import { LoginUserDto } from './dtos/login-user.dto';
+import { ChangePasswordDto } from './dto/change-password.dto';
+import { ChangeRoleDto } from './dto/change-role.dto';
+import { LoginUserDto } from './dto/login-user.dto';
 import { UserDao } from './dao/user.dao';
 import { CartsService } from 'src/carts/carts.service';
 

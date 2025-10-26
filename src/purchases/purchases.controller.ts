@@ -1,7 +1,7 @@
 import { Controller, Delete, Param, Post } from '@nestjs/common';
 import { PurchasesService } from './purchases.service';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
-import CartDto from 'src/carts/dtos/cart.dto';
+import CartDto from 'src/carts/dto/cart.dto';
 
 @ApiTags('Documentación Purchases:')
 @Controller('purchases')

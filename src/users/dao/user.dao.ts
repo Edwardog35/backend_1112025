@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { UserDto } from "../dtos/user.dto";
+import { UserDto } from "../dto/user.dto";
 import { CartsService } from "src/carts/carts.service";
 import { Role } from "../enums/role.enum";
 

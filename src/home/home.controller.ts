@@ -6,7 +6,7 @@ import {
   ParseIntPipe,
 } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
-import ProductDto from 'src/products/dtos/product.dto';
+import ProductDto from 'src/products/dto/product.dto';
 import { Category } from 'src/products/enums/category.enum';
 import { Gender } from 'src/products/enums/gender.emun';
 import { Outstanding } from 'src/products/enums/outstanding.enum';

@@ -3,15 +3,18 @@ import {
   Injectable,
   InternalServerErrorException,
 } from '@nestjs/common';
-import { OrderDto } from './dtos/order-dto';
-import { CreateOrderDto } from './dtos/create-order.dto';
+import { OrderDto } from './dto/order-dto';
+import { CreateOrderDto } from './dto/create-order.dto';
 import { UsersService } from 'src/users/users.service';
+import { OrderDao } from './dao/order.dao';
 
 @Injectable()
 export class OrdersService {
-  private orders: OrderDto[] = [];
 
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly orderDao: OrderDao
+  ) {}
 
   getOrders = (cid?: string, uid?: string, pid?: string): OrderDto[] => {
     try {
@@ -19,40 +22,40 @@ export class OrdersService {
       const userModify = { ...user };
       const orders =
         cid && uid && pid
-          ? this.orders.filter(
+          ? this.orderDao.getOrders().filter(
               (order) =>
                 order.cartId === cid &&
                 order.cartId === userModify?.cart?.id &&
                 order.products.some((product) => product.id === pid),
             )
           : cid && uid
-            ? this.orders.filter(
+            ? this.orderDao.getOrders().filter(
                 (order) =>
                   order.cartId === cid && order.cartId === userModify?.cart?.id,
               )
             : cid && pid
-              ? this.orders.filter(
+              ? this.orderDao.getOrders().filter(
                   (order) =>
                     order.cartId === cid &&
                     order.products.some((product) => product.id === pid),
                 )
               : uid && pid
-                ? this.orders.filter(
+                ? this.orderDao.getOrders().filter(
                     (order) =>
                       order.cartId === userModify?.cart?.id &&
                       order.products.some((product) => product.id === pid),
                   )
                 : cid
-                  ? this.orders.filter((order) => order.cartId === cid)
+                  ? this.orderDao.getOrders().filter((order) => order.cartId === cid)
                   : uid
-                    ? this.orders.filter(
+                    ? this.orderDao.getOrders().filter(
                         (order) => order.cartId === userModify?.cart?.id,
                       )
                     : pid
-                      ? this.orders.filter((order) =>
+                      ? this.orderDao.getOrders().filter((order) =>
                           order.products.some((product) => product.id === pid),
                         )
-                      : this.orders;
+                      : this.orderDao.getOrders();
       return orders;
     } catch (error) {
       if (error instanceof HttpException) throw error;
@@ -60,9 +63,9 @@ export class OrdersService {
     }
   };
 
-  getOrderById = (oid: string) => {
+  getOrderById = (id: string) => {
     try {
-      const order = this.orders.filter((order) => order.id === oid);
+      const order = this.orderDao.getOrderById(id);
       return order;
     } catch (error) {
       if (error instanceof HttpException) throw error;
@@ -77,7 +80,7 @@ export class OrdersService {
         createOrderDto.products,
         createOrderDto.total,
       );
-      this.orders.push(newOrder);
+      this.orderDao.createOrder(newOrder);
       return newOrder;
     } catch (error) {
       if (error instanceof HttpException) throw error;

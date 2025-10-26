@@ -5,149 +5,16 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
-import ProductDto from './dtos/product.dto';
-import CreateProductDto from './dtos/createProduct.dto';
-import UpdateProductDto from './dtos/updateProduct.dto';
-import { State } from './enums/state.enum';
-import { Category } from './enums/category.enum';
+import ProductDto from './dto/product.dto';
+import CreateProductDto from './dto/createProduct.dto';
+import UpdateProductDto from './dto/updateProduct.dto';
 import { randomUUID } from 'crypto';
-import { Gender } from './enums/gender.emun';
+import { ProductDao } from './dao/product.dao';
 
 @Injectable()
 export class ProductsService {
-  products: ProductDto[] = [];
 
-  constructor() {
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'chaqueta invierno niño',
-        'Chaqueta térmica impermeable para niños de 5 a 7 años, con forro polar interior y capucha desmontable.',
-        Category.category1,
-        4,
-        35000,
-        State.likeNew,
-        Gender.male,
-      ),
-    );
-
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'pantalón jeans niña',
-        'Jeans elasticados para niñas de 6 a 8 años, corte slim fit, color azul oscuro.',
-        Category.category2,
-        6,
-        22000,
-        State.lowUsage,
-        Gender.female,
-      ),
-    );
-
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'zapatillas deportivas unisex',
-        'Zapatillas deportivas livianas, con suela antideslizante y ventilación, tallas 28 a 33.',
-        Category.category3,
-        10,
-        28000,
-        State.withOutDetail,
-        Gender.unisex,
-      ),
-    );
-
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'polerón niño',
-        'Polerón de algodón con cierre frontal y bolsillos, ideal para días fríos de otoño e invierno.',
-        Category.category4,
-        5,
-        18000,
-        State.likeNew,
-        Gender.male,
-      ),
-    );
-
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'vestido niña verano',
-        'Vestido de algodón fresco, estampado floral, ideal para niñas de 3 a 5 años en días soleados.',
-        Category.category5,
-        3,
-        25000,
-        State.lowUsage,
-        Gender.female,
-      ),
-    );
-
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'camisa manga larga niño',
-        'Camisa de algodón 100%, color celeste, con botones al frente y bolsillo lateral.',
-        Category.category6,
-        7,
-        21000,
-        State.withOutDetail,
-        Gender.male,
-      ),
-    );
-
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'falda plisada niña',
-        'Falda plisada en tela ligera, color rosado pastel, con elástico ajustable en la cintura.',
-        Category.category7,
-        4,
-        19000,
-        State.likeNew,
-        Gender.female,
-      ),
-    );
-
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'buzo deportivo unisex',
-        'Conjunto deportivo de dos piezas (chaqueta + pantalón), material respirable, ideal para actividad física.',
-        Category.category8,
-        8,
-        30000,
-        State.lowUsage,
-        Gender.unisex,
-      ),
-    );
-
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'chaqueta jeans niña',
-        'Chaqueta de mezclilla clásica, resistente y con bolsillos frontales, tallas 6 a 10 años.',
-        Category.category1,
-        5,
-        27000,
-        State.withOutDetail,
-        Gender.female,
-      ),
-    );
-
-    this.products.push(
-      new ProductDto(
-        randomUUID(),
-        'sandalias verano unisex',
-        'Sandalias cómodas con ajuste de velcro, suela antideslizante, disponibles en tallas 25 a 30.',
-        Category.category9,
-        12,
-        15000,
-        State.likeNew,
-        Gender.unisex,
-      ),
-    );
-  }
+  constructor( private readonly productDao: ProductDao ) {};
 
   getProducts = (
     category?: string,
@@ -157,46 +24,46 @@ export class ProductsService {
     try {
       const products =
         category && state && gender
-          ? this.products.filter(
+          ? this.productDao.getProducts().filter(
               (product) =>
                 product.category === category.toLowerCase().trim() &&
                 product.state === state.toLowerCase().trim() &&
                 product.gender === gender.toLowerCase().trim(),
             )
           : category && state
-            ? this.products.filter(
+            ? this.productDao.getProducts().filter(
                 (product) =>
                   product.category === category.toLowerCase().trim() &&
                   product.state === state.toLowerCase().trim(),
               )
             : category && gender
-              ? this.products.filter(
+              ? this.productDao.getProducts().filter(
                   (product) =>
                     product.category === category.toLowerCase().trim() &&
                     product.gender === gender.toLowerCase().trim(),
                 )
               : state && gender
-                ? this.products.filter(
+                ? this.productDao.getProducts().filter(
                     (product) =>
                       product.state === state.toLowerCase().trim() &&
                       product.gender === gender.toLowerCase().trim(),
                   )
                 : category
-                  ? this.products.filter(
+                  ? this.productDao.getProducts().filter(
                       (product) =>
                         product.category === category.toLowerCase().trim(),
                     )
                   : state
-                    ? this.products.filter(
+                    ? this.productDao.getProducts().filter(
                         (product) =>
                           product.state === state.toLowerCase().trim(),
                       )
                     : gender
-                      ? this.products.filter(
+                      ? this.productDao.getProducts().filter(
                           (product) =>
                             product.gender === gender.toLowerCase().trim(),
                         )
-                      : this.products;
+                      : this.productDao.getProducts();
       return products
         .sort((a, b) => Number(b.outstanding) - Number(a.outstanding))
         .filter((product) => product.available === true);
@@ -205,9 +72,9 @@ export class ProductsService {
     }
   };
 
-  getProductById = (id?: string): ProductDto => {
+  getProductById = (id: string): ProductDto => {
     try {
-      const product = this.products.find((product) => product.id === id);
+      const product = this.productDao.getProductById(id);
       if (!product) throw new NotFoundException('Ese producto no existe..');
       return product;
     } catch (error) {
@@ -218,12 +85,7 @@ export class ProductsService {
 
   createProduct = (createProductDto: CreateProductDto): ProductDto => {
     try {
-      const productExist = this.products.find(
-        (product) =>
-          product.name === createProductDto.name.toLowerCase().trim(),
-      );
-
-      console.log('existe:', productExist);
+      const productExist = this.productDao.getProductByName(createProductDto.name);
       if (productExist)
         throw new BadRequestException(
           'Ese producto con ese nombre ya existe..',
@@ -238,7 +100,7 @@ export class ProductsService {
         createProductDto.state,
         createProductDto.gender,
       );
-      this.products.push(newProduct);
+      this.productDao.createProduct(newProduct);
       return newProduct;
     } catch (error) {
       if (error instanceof HttpException) throw error;
@@ -252,11 +114,7 @@ export class ProductsService {
   ): ProductDto => {
     try {
       let product = this.getProductById(id);
-      const productExist = this.products.find(
-        (product) =>
-          product.name === updateProductDto?.name?.toLowerCase().trim() &&
-          product.id !== id,
-      );
+      const productExist = updateProductDto.name && this.productDao.getProductByName(updateProductDto.name) && !this.productDao.getProductById(id);
       if (productExist)
         throw new BadRequestException(
           'Ese producto con ese nombre ya existe..',
@@ -290,10 +148,9 @@ export class ProductsService {
   deleteProduct = (id: string): ProductDto => {
     try {
       const product = this.getProductById(id);
-      const productDeleted = this.products.filter(
-        (product) => product.id !== id,
-      );
-      this.products = productDeleted;
+      const productDeleted = this.productDao.deleteProduct(id);
+      let allProduct = this.productDao.getProducts();
+      allProduct = productDeleted;
       return product;
     } catch (error) {
       if (error instanceof HttpException) throw error;

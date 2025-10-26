@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { randomUUID } from 'crypto';
 import { Role } from '../enums/role.enum';
-import CartDto from 'src/carts/dtos/cart.dto';
+import CartDto from 'src/carts/dto/cart.dto';
 
 export class UserDto {
   @ApiProperty({ description: 'Id del usuario' })

@@ -4,16 +4,18 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
-import CartDto from './dtos/cart.dto';
+import CartDto from './dto/cart.dto';
 import { randomUUID } from 'crypto';
+import { CartDao } from './dao/cart.dao';
 
 @Injectable()
 export class CartsService {
-  private carts: CartDto[] = [];
+
+  constructor( private readonly cartDao: CartDao ) {};
 
   getCarts = (): CartDto[] => {
     try {
-      return this.carts;
+      return this.cartDao.getCarts();
     } catch (error) {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
@@ -21,7 +23,7 @@ export class CartsService {
 
   getCartById = (id: string): CartDto => {
     try {
-      const cart = this.carts.find((cart) => cart.id === id);
+      const cart = this.cartDao.getCartById(id);
       if (!cart) throw new NotFoundException('Ese carrito no existe..');
       return cart;
     } catch (error) {
@@ -33,7 +35,7 @@ export class CartsService {
   createCart = (): CartDto => {
     try {
       const newCart = new CartDto(randomUUID());
-      this.carts.push(newCart);
+      this.cartDao.createCart(newCart);
       return newCart;
     } catch (error) {
       throw new InternalServerErrorException('Hubo un error en el backend..');
@@ -43,8 +45,9 @@ export class CartsService {
   deleteCart = (id: string): CartDto[] => {
     try {
       const cart = this.getCartById(id);
-      const cartsFiltered = this.carts.filter((cart) => cart.id !== id);
-      this.carts = cartsFiltered;
+      const cartsFiltered = this.cartDao.deleteCart(id);
+      let allCarts = this.cartDao.getCarts();
+      allCarts = cartsFiltered;
       return cartsFiltered;
     } catch (error) {
       throw new InternalServerErrorException('Hubo un error en el backend..');

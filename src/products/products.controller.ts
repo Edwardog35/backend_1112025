@@ -11,8 +11,8 @@ import {
   UseFilters,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
-import CreateProductDto from './dtos/createProduct.dto';
-import UpdateProductDto from './dtos/updateProduct.dto';
+import CreateProductDto from './dto/createProduct.dto';
+import UpdateProductDto from './dto/updateProduct.dto';
 import {
   ApiBody,
   ApiOperation,
@@ -23,7 +23,7 @@ import {
 } from '@nestjs/swagger';
 import { Category } from './enums/category.enum';
 import { State } from './enums/state.enum';
-import ProductDto from './dtos/product.dto';
+import ProductDto from './dto/product.dto';
 import { Gender } from './enums/gender.emun';
 import { ExceptionErrorFilter } from 'src/filter/exception-error.filter';
 
