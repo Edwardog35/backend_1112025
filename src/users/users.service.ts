@@ -11,51 +11,20 @@ import { Role } from './enums/role.enum';
 import { ChangePasswordDto } from './dtos/change-password.dto';
 import { ChangeRoleDto } from './dtos/change-role.dto';
 import { LoginUserDto } from './dtos/login-user.dto';
+import { UserDao } from './dao/user.dao';
 import { CartsService } from 'src/carts/carts.service';
 
 @Injectable()
 export class UsersService {
-  private users: UserDto[] = [];
 
-  constructor(private readonly cartsService: CartsService) {
-    this.users.push(
-      new UserDto(
-        'José Pablo',
-        'Lubiano',
-        '+56988310042',
-        'lubiano83@gmail.com',
-        '123456',
-        Role.developer,
-        this.cartsService.createCart(),
-      ),
-    );
-    this.users.push(
-      new UserDto(
-        'Gabriel',
-        'Jones',
-        '+56968337725',
-        'jones.gabriel.a4@gmail.com',
-        '123456',
-        Role.developer,
-        this.cartsService.createCart(),
-      ),
-    );
-    this.users.push(
-      new UserDto(
-        'Eduardo',
-        'Orellana',
-        '+56999419236',
-        'eduardoorellana@hotmail.com',
-        '123456',
-        Role.developer,
-        this.cartsService.createCart(),
-      ),
-    );
-  }
+  constructor(
+    private readonly userDao: UserDao,
+    private readonly cartsService: CartsService
+   ) {};
 
   getUsers = (): UserDto[] => {
     try {
-      return this.users;
+      return this.userDao.getUsers();
     } catch (error) {
       if (error instanceof HttpException) throw error;
       throw new InternalServerErrorException('Hubo un error en el backend..');
@@ -64,7 +33,7 @@ export class UsersService {
 
   getUserById = (id: string): UserDto => {
     try {
-      const user = this.users.find((user: UserDto) => user.id === id);
+      const user = this.userDao.getUserById(id);
       if (!user)
         throw new BadRequestException(
           `El usuario con id: ${id} no fue encontrado`,
@@ -75,13 +44,27 @@ export class UsersService {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
   };
-
-  getUserByCartId = (cid: string): UserDto => {
+  
+  getUserByEmail = (email: string): UserDto => {
     try {
-      const user = this.users.find((user: UserDto) => user.cart.id === cid);
+      const user = this.userDao.getUserByEmail(email);
       if (!user)
         throw new BadRequestException(
-          `El carrito con id: ${cid} no fue encontrado`,
+          `El usuario con email: ${email} no fue encontrado`,
+        );
+      return user;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
+
+  getUserByCartId = (id: string): UserDto => {
+    try {
+      const user = this.userDao.getUserByCartId(id);
+      if (!user)
+        throw new BadRequestException(
+          `El carrito con id: ${id} no fue encontrado`,
         );
       return user;
     } catch (error) {
@@ -92,10 +75,7 @@ export class UsersService {
 
   createUser = (createUserDto: CreateUserDto): UserDto => {
     try {
-      const userExist = this.users.find(
-        (user: UserDto) =>
-          user.email === createUserDto.email.toLowerCase().trim(),
-      );
+      const userExist = this.userDao.getUserByEmail(createUserDto.email);
       if (userExist)
         throw new BadRequestException(
           `Ya existe un usuario registrado con ese email..`,
@@ -109,7 +89,7 @@ export class UsersService {
         Role.user,
         this.cartsService.createCart(),
       );
-      this.users.push(newUser);
+      this.userDao.createUser(newUser);
       return newUser;
     } catch (error) {
       if (error instanceof HttpException) throw error;
