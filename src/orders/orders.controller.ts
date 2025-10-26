@@ -66,5 +66,5 @@ export class OrdersController {
   })
   getOrderById(@Param('id') id: string) {
     return this.ordersService.getOrderById(id);
-  };
+  }
 }
