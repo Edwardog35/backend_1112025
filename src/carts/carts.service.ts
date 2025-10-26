@@ -9,7 +9,6 @@ import { randomUUID } from 'crypto';
 
 @Injectable()
 export class CartsService {
-  
   private carts: CartDto[] = [];
 
   getCarts = (): CartDto[] => {
@@ -63,5 +62,4 @@ export class CartsService {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
   };
-
 }

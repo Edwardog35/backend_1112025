@@ -3,11 +3,11 @@ import { PurchasesController } from './purchases.controller';
 import { PurchasesService } from './purchases.service';
 import { ProductsModule } from 'src/products/products.module';
 import { CartsModule } from 'src/carts/carts.module';
-import { CheckoutsModule } from 'src/checkouts/checkouts.module';
+import { OrdersModule } from 'src/orders/orders.module';
 
 @Module({
   controllers: [PurchasesController],
   providers: [PurchasesService],
-  imports: [ProductsModule, CartsModule, CheckoutsModule],
+  imports: [ProductsModule, CartsModule, OrdersModule],
 })
 export class PurchasesModule {}

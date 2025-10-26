@@ -1,0 +1,50 @@
+import { Controller, Get, Query } from '@nestjs/common';
+import { OrdersService } from './orders.service';
+import { OrderDto } from './dtos/order-dto';
+import { ApiOperation, ApiQuery, ApiResponse } from '@nestjs/swagger';
+
+@Controller('orders')
+export class OrdersController {
+  constructor(private readonly ordersService: OrdersService) {}
+
+  @Get()
+  @ApiResponse({
+    status: 200,
+    description: 'Todas las ordenes',
+    type: OrderDto,
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
+  @ApiQuery({
+    name: 'cid',
+    required: false,
+    type: String,
+    description: 'Id del carrito del usuario',
+  })
+  @ApiQuery({
+    name: 'uid',
+    required: false,
+    type: String,
+    description: 'Id del usuario',
+  })
+  @ApiQuery({
+    name: 'pid',
+    required: false,
+    type: String,
+    description: 'Id del producto',
+  })
+  @ApiOperation({
+    summary: 'Muestra las ordenes',
+    description:
+      'Muestra las ordenes pudiendo filtrar por el id del carrito, usuario o producto',
+  })
+  getOrders(
+    @Query('cid') cid?: string,
+    @Query('uid') uid?: string,
+    @Query('pid') pid?: string,
+  ): OrderDto[] {
+    return this.ordersService.getOrders(cid, uid, pid);
+  }
+}

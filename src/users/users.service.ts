@@ -53,16 +53,16 @@ export class UsersService {
     );
   }
 
-  getUsers(): UserDto[] {
+  getUsers = (): UserDto[] => {
     try {
       return this.users;
     } catch (error) {
       if (error instanceof HttpException) throw error;
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
-  }
+  };
 
-  getUserById(id: string): UserDto {
+  getUserById = (id: string): UserDto => {
     try {
       const user = this.users.find((user: UserDto) => user.id === id);
       if (!user)
@@ -74,9 +74,23 @@ export class UsersService {
       if (error instanceof HttpException) throw error;
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
-  }
+  };
 
-  createUser(createUserDto: CreateUserDto): UserDto {
+  getUserByCartId = (cid: string): UserDto => {
+    try {
+      const user = this.users.find((user: UserDto) => user.cart.id === cid);
+      if (!user)
+        throw new BadRequestException(
+          `El carrito con id: ${cid} no fue encontrado`,
+        );
+      return user;
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException('Hubo un error en el backend..');
+    }
+  };
+
+  createUser = (createUserDto: CreateUserDto): UserDto => {
     try {
       const userExist = this.users.find(
         (user: UserDto) =>
@@ -101,9 +115,9 @@ export class UsersService {
       if (error instanceof HttpException) throw error;
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
-  }
+  };
 
-  updateUser(id: string, updateUserDto: UpdateUserDto): UserDto {
+  updateUser = (id: string, updateUserDto: UpdateUserDto): UserDto => {
     try {
       let user = this.getUserById(id);
       user.name = updateUserDto.name ?? user.name;
@@ -115,7 +129,7 @@ export class UsersService {
       if (error instanceof HttpException) throw error;
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
-  }
+  };
 
   loginUser = (id: string, loginUserDto: LoginUserDto): UserDto => {
     try {

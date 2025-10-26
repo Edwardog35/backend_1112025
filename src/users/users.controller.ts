@@ -42,7 +42,7 @@ export class UsersController {
     summary: 'Muestra los usuarios',
     description: 'Muestra todos los usuarios registrados',
   })
-  getUsers() {
+  getUsers(): UserDto[] {
     return this.usersService.getUsers();
   }
 
@@ -62,8 +62,28 @@ export class UsersController {
     summary: 'Muestra un usuario',
     description: 'Muestra el detalle de un usuario por el id',
   })
-  getUserById(@Param('id') id: string) {
+  getUserById(@Param('id') id: string): UserDto {
     return this.usersService.getUserById(id);
+  }
+
+  @Get('cart/:cid')
+  @ApiResponse({
+    status: 200,
+    description: 'Usuario obtenido por el cart id',
+    type: UserDto,
+  })
+  @ApiResponse({ status: 404, description: 'Ese usuario no existe' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
+  @ApiParam({ name: 'cid', description: 'id del carrito del usuario' })
+  @ApiOperation({
+    summary: 'Muestra un usuario',
+    description: 'Muestra el detalle de un usuario por el id del carrito',
+  })
+  getUserByCartId(@Param('cid') cid: string): UserDto {
+    return this.usersService.getUserByCartId(cid);
   }
 
   @Post()
@@ -85,7 +105,7 @@ export class UsersController {
     summary: 'Crea un usuario',
     description: 'Permite crear un usuario ingresando los datos en el body',
   })
-  createUser(@Body() createUserDto: CreateUserDto) {
+  createUser(@Body() createUserDto: CreateUserDto): UserDto {
     return this.usersService.createUser(createUserDto);
   }
 
@@ -107,7 +127,10 @@ export class UsersController {
     description:
       'Permite modificar un usuario ingresando los datos en el body y el id en el param',
   })
-  updateUser(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+  updateUser(
+    @Param('id') id: string,
+    @Body() updateUserDto: UpdateUserDto,
+  ): UserDto {
     return this.usersService.updateUser(id, updateUserDto);
   }
 
@@ -129,7 +152,10 @@ export class UsersController {
     description:
       'Permite hacer login un usuario pasando la id por param y la password por el body',
   })
-  loginUser(@Param('id') id: string, @Body() loginUserDto: LoginUserDto) {
+  loginUser(
+    @Param('id') id: string,
+    @Body() loginUserDto: LoginUserDto,
+  ): UserDto {
     return this.usersService.loginUser(id, loginUserDto);
   }
 
@@ -149,7 +175,7 @@ export class UsersController {
     summary: 'logout de un usuario',
     description: 'Permite hacer logout un usuario pasando el id por params',
   })
-  logoutUser(@Param('id') id: string) {
+  logoutUser(@Param('id') id: string): UserDto {
     return this.usersService.logoutUser(id);
   }
 
@@ -174,7 +200,7 @@ export class UsersController {
   changePassword(
     @Param('id') id: string,
     @Body() changePasswordDto: ChangePasswordDto,
-  ) {
+  ): UserDto {
     return this.usersService.changePassword(id, changePasswordDto);
   }
 
@@ -196,7 +222,10 @@ export class UsersController {
     description:
       'Permite modificar el role de un usuario ingresando los datos en el body y el id en el param',
   })
-  changeRole(@Param('id') id: string, @Body() changeRoleDto: ChangeRoleDto) {
+  changeRole(
+    @Param('id') id: string,
+    @Body() changeRoleDto: ChangeRoleDto,
+  ): UserDto {
     return this.usersService.changeRole(id, changeRoleDto);
   }
 }

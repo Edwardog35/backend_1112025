@@ -15,7 +15,6 @@ import { Gender } from './enums/gender.emun';
 
 @Injectable()
 export class ProductsService {
-  
   products: ProductDto[] = [];
 
   constructor() {
@@ -198,9 +197,9 @@ export class ProductsService {
                             product.gender === gender.toLowerCase().trim(),
                         )
                       : this.products;
-      return products.sort(
-        (a, b) => Number(b.outstanding) - Number(a.outstanding),
-      ).filter(product => product.available === true);
+      return products
+        .sort((a, b) => Number(b.outstanding) - Number(a.outstanding))
+        .filter((product) => product.available === true);
     } catch (error) {
       throw new InternalServerErrorException('Hubo un error en el backend..');
     }
@@ -255,7 +254,8 @@ export class ProductsService {
       let product = this.getProductById(id);
       const productExist = this.products.find(
         (product) =>
-          product.name === updateProductDto?.name?.toLowerCase().trim() && product.id !== id,
+          product.name === updateProductDto?.name?.toLowerCase().trim() &&
+          product.id !== id,
       );
       if (productExist)
         throw new BadRequestException(

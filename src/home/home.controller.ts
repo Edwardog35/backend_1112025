@@ -1,4 +1,10 @@
-import { Controller, Get, ParseEnumPipe, Query, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  ParseEnumPipe,
+  Query,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import ProductDto from 'src/products/dtos/product.dto';
 import { Category } from 'src/products/enums/category.enum';
@@ -29,7 +35,9 @@ export class HomeController {
     description: 'Cantidad de productos que deseas ver (obligatorio)',
     default: '5',
   })
-  ultimosProductosAgregados(@Query('quantity', new ParseIntPipe()) quantity: string): ProductDto[] {
+  ultimosProductosAgregados(
+    @Query('quantity', new ParseIntPipe()) quantity: string,
+  ): ProductDto[] {
     return this.productsService.getProducts().slice(-quantity).reverse();
   }
 
@@ -55,9 +63,9 @@ export class HomeController {
   ): ProductDto[] {
     const outstandingTrue =
       outstanding?.toLowerCase().trim() === 'true' ? true : false;
-    return this.productsService.getProducts().filter(
-      (product) => product.outstanding === outstandingTrue,
-    );
+    return this.productsService
+      .getProducts()
+      .filter((product) => product.outstanding === outstandingTrue);
   }
 
   @Get('productos-por-categoria')
@@ -90,9 +98,9 @@ export class HomeController {
   productosPorCategoria(
     @Query('category', new ParseEnumPipe(Category)) category: string,
   ): ProductDto[] {
-    return this.productsService.getProducts().filter(
-      (product) => product.category === category.toLowerCase().trim(),
-    );
+    return this.productsService
+      .getProducts()
+      .filter((product) => product.category === category.toLowerCase().trim());
   }
 
   @Get('productos-por-estado')
@@ -115,9 +123,9 @@ export class HomeController {
   productosPorEstado(
     @Query('state', new ParseEnumPipe(State)) state: string,
   ): ProductDto[] {
-    return this.productsService.getProducts().filter(
-      (product) => product.state === state.toLowerCase().trim(),
-    );
+    return this.productsService
+      .getProducts()
+      .filter((product) => product.state === state.toLowerCase().trim());
   }
 
   @Get('productos-por-genero')
@@ -140,9 +148,9 @@ export class HomeController {
   productosPorGenero(
     @Query('gender', new ParseEnumPipe(Gender)) gender: string,
   ): ProductDto[] {
-    return this.productsService.getProducts().filter(
-      (product) => product.gender === gender.toLowerCase().trim(),
-    );
+    return this.productsService
+      .getProducts()
+      .filter((product) => product.gender === gender.toLowerCase().trim());
   }
 
   @Get('productos-mas-baratos')
@@ -164,7 +172,8 @@ export class HomeController {
     default: '5',
   })
   productosMasBaratos(@Query('quantity') quantity: string): ProductDto[] {
-    return this.productsService.getProducts()
+    return this.productsService
+      .getProducts()
       .sort((a, b) => a.price - b.price)
       .slice(0, Number(quantity));
   }

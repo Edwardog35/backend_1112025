@@ -80,7 +80,8 @@ export class PurchasesController {
   })
   @ApiResponse({
     status: 409,
-    description: 'Ese producto no esta disponible o no tiene stock suficiente..',
+    description:
+      'Ese producto no esta disponible o no tiene stock suficiente..',
   })
   @ApiResponse({
     status: 500,

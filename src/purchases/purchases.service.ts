@@ -11,21 +11,24 @@ import CartDto from './../carts/dtos/cart.dto';
 import { ProductsService } from 'src/products/products.service';
 import ProductToCart from './dtos/productToCart.dto';
 import UpdateProductDto from 'src/products/dtos/updateProduct.dto';
-import { CheckoutsService } from 'src/checkouts/checkouts.service';
-import { CreateCheckoutDto } from 'src/checkouts/dtos/create-checkout.dto';
+import { OrdersService } from 'src/orders/orders.service';
+import { CreateOrderDto } from 'src/orders/dtos/create-order.dto';
 
 @Injectable()
 export class PurchasesService {
   constructor(
     private readonly productsService: ProductsService,
     private readonly cartsService: CartsService,
-    private readonly checkoutsService: CheckoutsService
+    private readonly ordersService: OrdersService,
   ) {}
 
   addProductToCart = (pid: string, cid: string): CartDto => {
     try {
       const product = this.productsService.getProductById(pid);
-      if(product.available === false) throw new ConflictException('El producto no se encuentra disponible para la venta.');
+      if (product.available === false)
+        throw new ConflictException(
+          'El producto no se encuentra disponible para la venta.',
+        );
       const cart = this.cartsService.getCartById(cid);
       const newProduct = new ProductToCart(
         product.id,
@@ -89,19 +92,29 @@ export class PurchasesService {
   completePurchase = (cid: string): CartDto => {
     try {
       let cart = this.cartsService.getCartById(cid);
-      cart.products.forEach(product => {
+      cart.products.forEach((product) => {
         let productInfo = this.productsService.getProductById(product.id);
-        if(productInfo.available === false || productInfo.quantity < product.quantity) throw new ConflictException(`El producto con id: ${product.id}, no se encuentra disponible para la venta o no tiene stock suficiente.`);
+        if (
+          productInfo.available === false ||
+          productInfo.quantity < product.quantity
+        )
+          throw new ConflictException(
+            `El producto con id: ${product.id}, no se encuentra disponible para la venta o no tiene stock suficiente.`,
+          );
         let data: UpdateProductDto = new UpdateProductDto();
         data.quantity = productInfo.quantity - product.quantity;
-        this.productsService.updateProduct(product.id , data);
-        if(productInfo.quantity === 0) {
+        this.productsService.updateProduct(product.id, data);
+        if (productInfo.quantity === 0) {
           productInfo.available = !productInfo.available;
-        };
+        }
       });
-      const productsInCart = cart.products.map(product => ({ ...product }));
-      const createCheckout: CreateCheckoutDto = new CreateCheckoutDto( cart.id, productsInCart, cart.total );
-      this.checkoutsService.createCheckout( createCheckout );
+      const productsInCart = cart.products.map((product) => ({ ...product }));
+      const createOrder: CreateOrderDto = new CreateOrderDto(
+        cart.id,
+        productsInCart,
+        cart.total,
+      );
+      this.ordersService.createOrder(createOrder);
       return this.cartsService.cleanCart(cid);
     } catch (error) {
       if (error instanceof HttpException) throw error;
