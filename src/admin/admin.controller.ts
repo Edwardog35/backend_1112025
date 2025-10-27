@@ -1,7 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { ProductDao } from 'src/products/dao/product.dao';
-import { ProductsService } from 'src/products/products.service';
 import { UsersService } from 'src/users/users.service';
 
 @Controller('admin')
