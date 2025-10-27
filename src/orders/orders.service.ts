@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   HttpException,
   Injectable,
   InternalServerErrorException,
@@ -75,6 +76,7 @@ export class OrdersService {
 
   createOrder = (createOrderDto: CreateOrderDto): OrderDto => {
     try {
+      if(createOrderDto.products.length === 0) throw new BadRequestException("El carrito esta vacio..");
       const newOrder: OrderDto = new OrderDto(
         createOrderDto.cartId,
         createOrderDto.products,
