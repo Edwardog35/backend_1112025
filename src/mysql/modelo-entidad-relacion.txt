@@ -1,0 +1,48 @@
+Table users {
+  id              varchar(36)   [pk, note: 'UUID']
+  name            varchar(20)  [not null]
+  lastname        varchar(20)  [not null]
+  phone           varchar(12)   [not null]
+  email           varchar(50)  [not null, unique]
+  password        varchar(10)  [not null]
+  is_active       boolean       [not null, default: false]
+  role            varchar(30)          [not null]
+  created_at      datetime      [not null]
+  updated_at      datetime      [not null]
+  login_attempts  int           [not null, default: 0]
+  cart_id         varchar(36)   [unique, note: '1:1 con carts.id']
+}
+
+Table products {
+  id            varchar(36)   [pk, note: 'UUID']
+  name          varchar(30)  [not null]
+  description   varchar(100)          [not null]
+  category      varchar(30)   [not null]
+  size          varchar(30)   [not null]
+  quantity      int           [not null, default: 0]
+  price         int           [not null]
+  outstanding   boolean       [not null, default: false]
+  state         varchar(30)   [not null]
+  gender        varchar(30)   [not null]
+  available     boolean       [not null, default: true]
+  created_at    datetime      [not null]
+  updated_at    datetime      [not null]
+}
+
+Table carts {
+  id          varchar(36)  [pk, note: 'UUID']
+  products    varchar(36)  [not null]
+  total       int          [not null, default: 0]
+}
+
+Ref: carts.id > users.cart_id
+Ref: carts.products > products.id
+
+Table orders {
+  id          varchar(36)  [pk, note: 'UUID']
+  cart_id     varchar(36)  [not null]
+  total       int          [not null]
+  created_at  datetime     [not null]
+}
+
+Ref: orders.cart_id > carts.id
