@@ -8,6 +8,6 @@ import { UserDao } from './dao/user.dao';
   controllers: [UsersController],
   providers: [UsersService, UserDao],
   imports: [CartsModule],
-  exports: [UsersService],
+  exports: [UsersService, UserDao],
 })
 export class UsersModule {}

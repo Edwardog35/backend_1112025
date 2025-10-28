@@ -1,13 +1,14 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { ProductDao } from 'src/products/dao/product.dao';
-import { UsersService } from 'src/users/users.service';
+import ProductDto from 'src/products/dto/product.dto';
+import { UserDao } from 'src/users/dao/user.dao';
 
 @Controller('admin')
 export class AdminController {
   constructor(
-    private readonly usersService: UsersService,
-    private readonly productDao: ProductDao
+    private readonly productDao: ProductDao,
+    private readonly userDao: UserDao
   ) {}
 
   @Get('users-registered')
@@ -24,8 +25,7 @@ export class AdminController {
     description: 'Muestra la cantidad todos los usuarios registrados',
   })
   userRegistered(): number {
-    const users = this.usersService.getUsers();
-    return users.length;
+    return this.userDao.getUsers().length;
   }
 
   @Get('users-logged')
@@ -42,9 +42,7 @@ export class AdminController {
     description: 'Muestra la cantidad todos los usuarios logeados',
   })
   usersLogged(): number {
-    const users = this.usersService.getUsers();
-    const usersLogged = users.filter((user) => user.isActive === true);
-    return usersLogged.length;
+    return this.userDao.getUsers().filter((user) => user.isActive === true).length;
   }
 
   @Get('all-products')
@@ -61,7 +59,7 @@ export class AdminController {
     description:
       'Muestra todos los productos, ya sean no disponibles o con stock igual a 0',
   })
-  getAllProducts() {
+  getAllProducts(): ProductDto[] {
     return this.productDao.getProducts();
   }
 }

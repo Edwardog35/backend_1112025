@@ -111,9 +111,9 @@ export class UsersService {
     }
   };
 
-  loginUser = (id: string, loginUserDto: LoginUserDto): UserDto => {
+  loginUser = (loginUserDto: LoginUserDto): UserDto => {
     try {
-      let user = this.getUserById(id);
+      let user = this.getUserByEmail(loginUserDto.email);
       if (user.password !== loginUserDto.password) {
         user.loginAttempts++;
         throw new BadRequestException('Datos ingresados incorrectos..');

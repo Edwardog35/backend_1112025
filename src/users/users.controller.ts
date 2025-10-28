@@ -145,7 +145,6 @@ export class UsersController {
     status: 500,
     description: 'Error del servidor',
   })
-  @ApiParam({ name: 'id', description: 'id del usuario' })
   @ApiBody({ type: LoginUserDto })
   @ApiOperation({
     summary: 'Login de un usuario',
@@ -153,10 +152,9 @@ export class UsersController {
       'Permite hacer login un usuario pasando la id por param y la password por el body',
   })
   loginUser(
-    @Param('id') id: string,
     @Body() loginUserDto: LoginUserDto,
   ): UserDto {
-    return this.usersService.loginUser(id, loginUserDto);
+    return this.usersService.loginUser(loginUserDto);
   }
 
   @Delete(':id')
