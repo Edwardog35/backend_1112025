@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Category } from '../enums/category.enum';
 import { State } from '../enums/state.enum';
 import { Gender } from '../enums/gender.emun';
+import { Size } from '../enums/size.enum';
 
 export default class ProductDto {
   @ApiProperty({ description: 'id del producto' })
@@ -15,6 +16,9 @@ export default class ProductDto {
 
   @ApiProperty({ description: 'categoria del producto' })
   category: Category;
+
+  @ApiProperty({ description: 'talla del producto' })
+  size: Size;
 
   @ApiProperty({ description: 'cantidad del producto' })
   quantity: number;
@@ -39,6 +43,7 @@ export default class ProductDto {
     name: string,
     descripction: string,
     category: Category,
+    size: Size,
     quantity: number,
     price: number,
     state: State,
@@ -48,6 +53,7 @@ export default class ProductDto {
     this.name = name.toLowerCase().trim();
     this.descripction = descripction.toLowerCase().trim();
     this.category = category;
+    this.size = size;
     this.quantity = Number(quantity);
     this.price = Number(price);
     this.outstanding = false;

@@ -26,6 +26,7 @@ import { State } from './enums/state.enum';
 import ProductDto from './dto/product.dto';
 import { Gender } from './enums/gender.emun';
 import { ExceptionErrorFilter } from 'src/filter/exception-error.filter';
+import { Size } from './enums/size.enum';
 
 @UseFilters(new ExceptionErrorFilter())
 @ApiTags('Documentación Productos:')
@@ -74,9 +75,27 @@ export class ProductsController {
     description: 'Producto por genero (opcional)',
     enum: [Gender.male, Gender.female, Gender.unisex],
   })
+  @ApiQuery({
+    name: 'size',
+    required: false,
+    type: String,
+    description: 'Producto por talla (opcional)',
+    enum: [
+      Size.size1,
+      Size.size2,
+      Size.size3,
+      Size.size4,
+      Size.size5,
+      Size.size6,
+      Size.size7,
+      Size.size8,
+      Size.size9,
+      Size.size10
+    ],
+  })
   @ApiOperation({
     summary: 'Muestra los productos',
-    description: 'Muestra los productos pudiendo filtrar por la categoria',
+    description: 'Muestra los productos pudiendo filtrar por la categoria, estado, genero o talla.',
   })
   getProducts(
     @Query('category', new ParseEnumPipe(Category, { optional: true }))
@@ -85,8 +104,10 @@ export class ProductsController {
     state?: string,
     @Query('gender', new ParseEnumPipe(Gender, { optional: true }))
     gender?: string,
+    @Query('size', new ParseEnumPipe(Size, { optional: true }))
+    size?: string,
   ): ProductDto[] {
-    return this.productsService.getProducts(category, state, gender);
+    return this.productsService.getProducts(category, state, gender, size);
   }
 
   @Get(':id')
@@ -170,7 +191,7 @@ export class ProductsController {
   })
   @ApiParam({ name: 'id', description: 'id del producto' })
   @ApiOperation({
-    summary: 'Modifica un producto',
+    summary: 'Producto destacado',
     description: 'Permite colocar un producto como destacado o no destacado',
   })
   changeOutstanding(@Param('id') id: string): ProductDto {
@@ -210,7 +231,7 @@ export class ProductsController {
   })
   @ApiParam({ name: 'id', description: 'id del producto' })
   @ApiOperation({
-    summary: 'Modifica un producto',
+    summary: 'Producto disponible',
     description: 'Permite colocar un producto disponible o no disponible',
   })
   changeAvailable(@Param('id') id: string): ProductDto {

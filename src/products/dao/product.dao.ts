@@ -4,6 +4,7 @@ import { randomUUID } from "crypto";
 import { Category } from "../enums/category.enum";
 import { State } from "../enums/state.enum";
 import { Gender } from "../enums/gender.emun";
+import { Size } from "../enums/size.enum";
 
 @Injectable()
 export class ProductDao {
@@ -15,8 +16,9 @@ export class ProductDao {
       new ProductDto(
         randomUUID(),
         'chaqueta invierno niño',
-        'Chaqueta térmica impermeable para niños de 5 a 7 años, con forro polar interior y capucha desmontable.',
+        'Chaqueta térmica impermeable para niños, con forro polar interior y capucha desmontable.',
         Category.category1,
+        Size.size1,
         4,
         35000,
         State.likeNew,
@@ -28,8 +30,9 @@ export class ProductDao {
       new ProductDto(
         randomUUID(),
         'pantalón jeans niña',
-        'Jeans elasticados para niñas de 6 a 8 años, corte slim fit, color azul oscuro.',
+        'Jeans elasticados para niñas, corte slim fit, color azul oscuro.',
         Category.category2,
+        Size.size2,
         6,
         22000,
         State.lowUsage,
@@ -41,8 +44,9 @@ export class ProductDao {
       new ProductDto(
         randomUUID(),
         'zapatillas deportivas unisex',
-        'Zapatillas deportivas livianas, con suela antideslizante y ventilación, tallas 28 a 33.',
+        'Zapatillas deportivas livianas, con suela antideslizante y ventilación.',
         Category.category3,
+        Size.size3,
         10,
         28000,
         State.withOutDetail,
@@ -56,6 +60,7 @@ export class ProductDao {
         'polerón niño',
         'Polerón de algodón con cierre frontal y bolsillos, ideal para días fríos de otoño e invierno.',
         Category.category4,
+        Size.size4,
         5,
         18000,
         State.likeNew,
@@ -67,8 +72,9 @@ export class ProductDao {
       new ProductDto(
         randomUUID(),
         'vestido niña verano',
-        'Vestido de algodón fresco, estampado floral, ideal para niñas de 3 a 5 años en días soleados.',
+        'Vestido de algodón fresco, estampado floral, ideal para niñas en días soleados.',
         Category.category5,
+        Size.size5,
         3,
         25000,
         State.lowUsage,
@@ -82,6 +88,7 @@ export class ProductDao {
         'camisa manga larga niño',
         'Camisa de algodón 100%, color celeste, con botones al frente y bolsillo lateral.',
         Category.category6,
+        Size.size6,
         7,
         21000,
         State.withOutDetail,
@@ -95,6 +102,7 @@ export class ProductDao {
         'falda plisada niña',
         'Falda plisada en tela ligera, color rosado pastel, con elástico ajustable en la cintura.',
         Category.category7,
+        Size.size7,
         4,
         19000,
         State.likeNew,
@@ -108,6 +116,7 @@ export class ProductDao {
         'buzo deportivo unisex',
         'Conjunto deportivo de dos piezas (chaqueta + pantalón), material respirable, ideal para actividad física.',
         Category.category8,
+        Size.size8,
         8,
         30000,
         State.lowUsage,
@@ -121,6 +130,7 @@ export class ProductDao {
         'chaqueta jeans niña',
         'Chaqueta de mezclilla clásica, resistente y con bolsillos frontales, tallas 6 a 10 años.',
         Category.category1,
+        Size.size9,
         5,
         27000,
         State.withOutDetail,
@@ -134,6 +144,7 @@ export class ProductDao {
         'sandalias verano unisex',
         'Sandalias cómodas con ajuste de velcro, suela antideslizante, disponibles en tallas 25 a 30.',
         Category.category9,
+        Size.size10,
         12,
         15000,
         State.likeNew,

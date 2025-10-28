@@ -2,7 +2,7 @@ import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { Category } from 'src/products/enums/category.enum';
 import { Gender } from 'src/products/enums/gender.emun';
-import { Outstanding } from 'src/products/enums/outstanding.enum';
+import { Size } from 'src/products/enums/size.enum';
 import { State } from 'src/products/enums/state.enum';
 import { Role } from 'src/users/enums/role.enum';
 
@@ -38,21 +38,6 @@ export class DocsController {
     return Object.values(Gender);
   }
 
-  @Get('products-outstanding')
-  @ApiResponse({ status: 200, description: 'Todos los destacados' })
-  @ApiResponse({
-    status: 500,
-    description: 'Error del servidor',
-  })
-  @ApiOperation({
-    summary: 'Muestra los Destacados',
-    description:
-      'Muestra todos las destacados de los productos utilizadas para filtrar',
-  })
-  getOutstandingFromProducts(): Outstanding[] {
-    return Object.values(Outstanding);
-  }
-
   @Get('products-states')
   @ApiResponse({ status: 200, description: 'Todos los estados' })
   @ApiResponse({
@@ -66,6 +51,20 @@ export class DocsController {
   })
   getStateFromProducts(): State[] {
     return Object.values(State);
+  }
+  
+  @Get('products-sizes')
+  @ApiResponse({ status: 200, description: 'Todos las tallas' })
+  @ApiResponse({
+    status: 500,
+    description: 'Error del servidor',
+  })
+  @ApiOperation({
+    summary: 'Muestra las tallas',
+    description: 'Muestra todos las tallas de los productos',
+  })
+  getSizeFromProducts(): Size[] {
+    return Object.values(Size);
   }
 
   @Get('users-role')
@@ -81,4 +80,5 @@ export class DocsController {
   getRoleFromUsers(): Role[] {
     return Object.values(Role);
   }
+
 }

@@ -4,12 +4,12 @@ import {
   ParseEnumPipe,
   Query,
   ParseIntPipe,
+  ParseBoolPipe,
 } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import ProductDto from 'src/products/dto/product.dto';
 import { Category } from 'src/products/enums/category.enum';
 import { Gender } from 'src/products/enums/gender.emun';
-import { Outstanding } from 'src/products/enums/outstanding.enum';
 import { State } from 'src/products/enums/state.enum';
 import { ProductsService } from 'src/products/products.service';
 
@@ -56,16 +56,14 @@ export class HomeController {
     required: true,
     type: String,
     description: 'Si es un Producto destacado no (obligatorio)',
-    enum: [Outstanding.true, Outstanding.false],
+    schema: { type: 'boolean', enum: [true, false], default: true },
   })
   productosDestacados(
-    @Query('outstanding', new ParseEnumPipe(Outstanding)) outstanding: string,
+    @Query('outstanding', new ParseBoolPipe()) outstanding: boolean,
   ): ProductDto[] {
-    const outstandingTrue =
-      outstanding?.toLowerCase().trim() === 'true' ? true : false;
     return this.productsService
       .getProducts()
-      .filter((product) => product.outstanding === outstandingTrue);
+      .filter((product) => product.outstanding === outstanding);
   }
 
   @Get('productos-por-categoria')

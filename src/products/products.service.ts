@@ -20,55 +20,30 @@ export class ProductsService {
     category?: string,
     state?: string,
     gender?: string,
+    size?: string,
   ): ProductDto[] => {
     try {
-      const products =
-        category && state && gender
-          ? this.productDao.getProducts().filter(
-              (product) =>
-                product.category === category.toLowerCase().trim() &&
-                product.state === state.toLowerCase().trim() &&
-                product.gender === gender.toLowerCase().trim(),
-            )
-          : category && state
-            ? this.productDao.getProducts().filter(
-                (product) =>
-                  product.category === category.toLowerCase().trim() &&
-                  product.state === state.toLowerCase().trim(),
-              )
-            : category && gender
-              ? this.productDao.getProducts().filter(
-                  (product) =>
-                    product.category === category.toLowerCase().trim() &&
-                    product.gender === gender.toLowerCase().trim(),
-                )
-              : state && gender
-                ? this.productDao.getProducts().filter(
-                    (product) =>
-                      product.state === state.toLowerCase().trim() &&
-                      product.gender === gender.toLowerCase().trim(),
-                  )
-                : category
-                  ? this.productDao.getProducts().filter(
-                      (product) =>
-                        product.category === category.toLowerCase().trim(),
-                    )
-                  : state
-                    ? this.productDao.getProducts().filter(
-                        (product) =>
-                          product.state === state.toLowerCase().trim(),
-                      )
-                    : gender
-                      ? this.productDao.getProducts().filter(
-                          (product) =>
-                            product.gender === gender.toLowerCase().trim(),
-                        )
-                      : this.productDao.getProducts();
-      return products
+      const filters: Record<string, string | undefined> = {
+        category,
+        state,
+        gender,
+        size,
+      };
+
+      const products = this.productDao.getProducts()
+        .filter((product) => {
+          return Object.entries(filters).every(([key, value]) => {
+            if (!value) return true;
+            const productValue = String(product[key])?.toLowerCase()?.trim();
+            return productValue === value.toLowerCase().trim();
+          });
+        })
         .sort((a, b) => Number(b.outstanding) - Number(a.outstanding))
         .filter((product) => product.available === true);
+
+      return products;
     } catch (error) {
-      throw new InternalServerErrorException('Hubo un error en el backend..');
+      throw new InternalServerErrorException('Hubo un error en el backend.');
     }
   };
 
@@ -95,6 +70,7 @@ export class ProductsService {
         createProductDto.name,
         createProductDto.descripction,
         createProductDto.category,
+        createProductDto.size,
         createProductDto.quantity,
         createProductDto.price,
         createProductDto.state,
@@ -120,9 +96,9 @@ export class ProductsService {
           'Ese producto con ese nombre ya existe..',
         );
       product.name = updateProductDto.name ?? product.name;
-      product.descripction =
-        updateProductDto.descripction ?? product.descripction;
+      product.descripction = updateProductDto.descripction ?? product.descripction;
       product.category = updateProductDto.category ?? product.category;
+      product.size = updateProductDto.size ?? product.size;
       product.quantity = updateProductDto.quantity ?? product.quantity;
       product.price = updateProductDto.price ?? product.price;
       product.state = updateProductDto.state ?? product.state;
