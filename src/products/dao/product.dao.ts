@@ -9,7 +9,7 @@ import { Size } from "../enums/size.enum";
 @Injectable()
 export class ProductDao {
 
-    private products: ProductDto[] = [];
+  private products: ProductDto[] = [];
 
   constructor() {
     this.products.push(
@@ -153,25 +153,24 @@ export class ProductDao {
     );
   }
 
-    getProducts = () => {
-        return this.products;
-    };
+  getProducts = () => {
+    return this.products;
+  };
 
-    getProductById = (id: string) => {
-        return this.products.find(product => product.id === id);
-    };
+  getProductById = (id: string) => {
+    return this.products.find(product => product.id === id);
+  };
 
-    getProductByName = (name: string) => {
-        return this.products.filter(product => product.name === name.toLowerCase().trim())
-    };
+  getProductByName = (name: string) => {
+    return this.products.filter(product => product.name === name.toLowerCase().trim())
+  };
 
-    createProduct = (data: any) => {
-        return this.products.push(data);
-    };
+  createProduct = (data: any) => {
+    return this.products.push(data);
+  };
 
-    deleteProduct = (id: string) => {
-        return this.products.filter(product => product.id !== id);
-    };
-
+  deleteProduct = (id: string) => {
+    return this.products.filter(product => product.id !== id);
+  };
 
 };
