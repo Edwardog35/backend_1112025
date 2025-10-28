@@ -5,6 +5,7 @@ import { Category } from "../enums/category.enum";
 import { State } from "../enums/state.enum";
 import { Gender } from "../enums/gender.emun";
 import { Size } from "../enums/size.enum";
+import UpdateProductDto from "../dto/updateProduct.dto";
 
 @Injectable()
 export class ProductDao {
