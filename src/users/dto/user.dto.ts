@@ -28,7 +28,7 @@ export class UserDto {
   @ApiProperty({ description: 'Role del usuario', enum: Role })
   role: Role;
 
-  @ApiProperty({ description: 'Role del usuario', enum: Role })
+  @ApiProperty({ description: 'id del carrito' })
   cart: CartDto;
 
   @ApiProperty({ description: 'Fecha de Registro' })
