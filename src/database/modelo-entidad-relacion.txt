@@ -1,82 +1,100 @@
 Table USERS {
   id              varchar(36)   [primary key]
-  registred_user       varchar(36)   [Ref: > REGISTRED_USER.id]
-  is_active       boolean       [not null]
-  role            varchar(30)   [not null]
-  login_attempts  int           [not null]
-  cart_id         varchar(36)   [Ref: > CARTS.id, not null, unique]
-  created_at      datetime      [not null]
-  updated_at      datetime      [not null]
-}
-
-Table REGISTRED_USER {
-  id varchar(36) [primary key]
   name            varchar(20)   [not null]
   lastname        varchar(20)   [not null]
   phone           varchar(12)   [not null]
   email           varchar(50)   [not null, unique]
-  password        varchar(10)   [not null]
+  password_hash   varchar(72)   [not null] 
+  is_active       boolean       [not null]
+  role            varchar(30)   [not null]
+  login_attempts  int           [not null, default: 0]
+  created_at      datetime      [not null]
+  updated_at      datetime      [not null]
 }
 
 Table CARTS {
-  id         varchar(36) [primary key]
-  cart_products varchar(36) [Ref: > CART_PRODUCTS.id]
+  id      varchar(36) [pk]
+  user_id varchar(36) [not null, ref: > USERS.id, unique]
 }
 
-Table CART_PRODUCTS {
-  id varchar(36) [primary key]
-  product_id varchar(36) [not null, Ref: > PRODUCTS.id]
+Table CART_ITEMS {
+  id         varchar(36) [pk]
+  cart_id    varchar(36) [not null, ref: > CARTS.id]
+  product_id varchar(36) [not null, ref: > PRODUCTS.id]
   quantity   int         [not null]
+
+  indexes {
+    (cart_id, product_id) [unique]
+    (cart_id)
+  }
 }
+
 
 Table PRODUCTS {
   id            varchar(36)   [primary key]
-  add_product varchar(36) [Ref: > ADD_PRODUCT.id]
-  available     boolean       [not null]
-  created_at    datetime      [not null]
-  updated_at    datetime      [not null]
-}
-
-Table ADD_PRODUCT {
-  id varchar(36) [primary key]
   name          varchar(30)   [not null]
   description   varchar(100)  [not null]
-  category      int   [Ref: > CATEGORIES.id, not null]
-  size          int   [Ref: > SIZES.id, not null]
   outstanding   boolean       [not null]
-  state         int   [Ref: > STATES.id, not null]
-  gender        int   [Ref: > GENDERS.id, not null]
   quantity      int           [not null]
   price         int           [not null]
+  available     boolean       [not null]
+  category      int           [Ref: > CATEGORIES.id, not null]
+  state         int           [Ref: > STATES.id, not null]
+  gender        int           [Ref: > GENDERS.id, not null]
+  size          int           [Ref: > SIZES.id, not null]
+  created_at    datetime      [not null]
+  updated_at    datetime      [not null]
+  indexes {
+    (category)
+    (state)
+    (gender)
+    (size)
+    (outstanding)
+  }
 }
 
 Table CATEGORIES {
   id int [primary key, increment]
-  category varchar(30) [not null]
+  category varchar(30) [not null, unique]
 }
 
 Table STATES {
   id int [primary key, increment]
-  state varchar(30) [not null]
+  state varchar(30) [not null, unique]
 }
 
 Table GENDERS {
   id int [primary key, increment]
-  gender varchar(30) [not null]
+  gender varchar(30) [not null, unique]
 }
 
 Table SIZES {
   id int [primary key, increment]
-  size varchar(30) [not null]
+  size varchar(30) [not null, unique]
 }
 
 Table ORDERS {
-  id          varchar(36)  [primary key]
-  order_created varchar(36) [Ref: > ORDER_CREATED.id]
+  id         varchar(36) [pk]
+  cart_id    varchar(36) [not null, ref: > CARTS.id]
+  status     varchar(20) [not null]
+  total      int         [not null]
+  created_at datetime    [not null]
+
+  indexes {
+    (cart_id)
+    (created_at)
+  }
 }
 
-Table ORDER_CREATED {
-  id varchar(36) [primary key]
-  cart_id     varchar(36) [Ref: > CARTS.id]
-  created_at  datetime     [not null]
+Table ORDER_ITEMS {
+  id         varchar(36) [pk]
+  order_id   varchar(36) [not null, ref: > ORDERS.id]
+  product_id varchar(36) [not null, ref: > PRODUCTS.id]
+  price      int         [not null]
+  quantity   int         [not null]
+
+  indexes {
+    (order_id)
+    (order_id, product_id) [unique]
+  }
 }
