@@ -1,3 +1,5 @@
+
+
 CREATE TABLE `USERS` (
   `id` varchar(36) PRIMARY KEY,
   `registred_user` varchar(36),
