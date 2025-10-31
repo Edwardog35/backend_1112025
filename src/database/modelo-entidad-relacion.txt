@@ -1,0 +1,77 @@
+Table USERS {
+  id              varchar(36)   [primary key]
+  registred_user       varchar(36)   [Ref: > REGISTRED_USER.id]
+  is_active       boolean       [not null]
+  role            varchar(30)   [not null]
+  login_attempts  int           [not null]
+  cart_id         varchar(36)   [Ref: > CARTS.id, not null, unique]
+}
+
+Table REGISTRED_USER {
+  id varchar(36) [primary key]
+  name            varchar(20)   [not null]
+  lastname        varchar(20)   [not null]
+  phone           varchar(12)   [not null]
+  email           varchar(50)   [not null, unique]
+  password        varchar(10)   [not null]
+  created_at      datetime      [not null]
+  updated_at      datetime      [not null]
+}
+
+Table CARTS {
+  id         varchar(36) [primary key]
+  cart_products varchar(36) [Ref: > CART_PRODUCTS.id]
+}
+
+Table CART_PRODUCTS {
+  id varchar(36) [primary key]
+  product_id varchar(36) [not null, Ref: > PRODUCTS.id]
+  quantity   int         [not null]
+}
+
+Table PRODUCTS {
+  id            varchar(36)   [primary key]
+  name          varchar(30)   [not null]
+  description   varchar(100)  [not null]
+  category      int   [Ref: > CATEGORIES.id, not null]
+  size          int   [Ref: > SIZES.id, not null]
+  quantity      int           [not null]
+  price         int           [not null]
+  outstanding   boolean       [not null]
+  state         int   [Ref: > STATES.id, not null]
+  gender        int   [Ref: > GENDERS.id, not null]
+  available     boolean       [not null]
+  created_at    datetime      [not null]
+  updated_at    datetime      [not null]
+}
+
+Table CATEGORIES {
+  id int [primary key, increment]
+  category varchar(30) [not null]
+}
+
+Table STATES {
+  id int [primary key, increment]
+  state varchar(30) [not null]
+}
+
+Table GENDERS {
+  id int [primary key, increment]
+  gender varchar(30) [not null]
+}
+
+Table SIZES {
+  id int [primary key, increment]
+  size varchar(30) [not null]
+}
+
+Table ORDERS {
+  id          varchar(36)  [primary key]
+  order_created varchar(36) [Ref: > ORDER_CREATED.id]
+}
+
+Table ORDER_CREATED {
+  id varchar(36) [primary key]
+  cart_id     varchar(36) [Ref: > CARTS.id]
+  created_at  datetime     [not null]
+}
