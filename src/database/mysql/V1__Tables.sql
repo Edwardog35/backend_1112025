@@ -1,4 +1,5 @@
-
+CREATE DATABASE kids4kids;
+USE kids4kids;
 
 CREATE TABLE `USERS` (
   `id` varchar(36) PRIMARY KEY,
@@ -29,7 +30,7 @@ CREATE TABLE `CART_ITEMS` (
 CREATE TABLE `PRODUCTS` (
   `id` varchar(36) PRIMARY KEY,
   `name` varchar(30) NOT NULL,
-  `description` varchar(100) NOT NULL,
+  `description` varchar(200) NOT NULL,
   `outstanding` boolean NOT NULL,
   `quantity` int NOT NULL,
   `price` int NOT NULL,
