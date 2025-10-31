@@ -4,7 +4,9 @@ CREATE TABLE `USERS` (
   `is_active` boolean NOT NULL,
   `role` varchar(30) NOT NULL,
   `login_attempts` int NOT NULL,
-  `cart_id` varchar(36) UNIQUE NOT NULL
+  `cart_id` varchar(36) UNIQUE NOT NULL,
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL
 );
 
 CREATE TABLE `REGISTRED_USER` (
@@ -13,9 +15,7 @@ CREATE TABLE `REGISTRED_USER` (
   `lastname` varchar(20) NOT NULL,
   `phone` varchar(12) NOT NULL,
   `email` varchar(50) UNIQUE NOT NULL,
-  `password` varchar(10) NOT NULL,
-  `created_at` datetime NOT NULL,
-  `updated_at` datetime NOT NULL
+  `password` varchar(10) NOT NULL
 );
 
 CREATE TABLE `CARTS` (
@@ -31,18 +31,23 @@ CREATE TABLE `CART_PRODUCTS` (
 
 CREATE TABLE `PRODUCTS` (
   `id` varchar(36) PRIMARY KEY,
+  `add_product` varchar(36),
+  `available` boolean NOT NULL,
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL
+);
+
+CREATE TABLE `ADD_PRODUCT` (
+  `id` varchar(36) PRIMARY KEY,
   `name` varchar(30) NOT NULL,
   `description` varchar(100) NOT NULL,
   `category` int NOT NULL,
   `size` int NOT NULL,
-  `quantity` int NOT NULL,
-  `price` int NOT NULL,
   `outstanding` boolean NOT NULL,
   `state` int NOT NULL,
   `gender` int NOT NULL,
-  `available` boolean NOT NULL,
-  `created_at` datetime NOT NULL,
-  `updated_at` datetime NOT NULL
+  `quantity` int NOT NULL,
+  `price` int NOT NULL
 );
 
 CREATE TABLE `CATEGORIES` (
@@ -84,13 +89,15 @@ ALTER TABLE `CARTS` ADD FOREIGN KEY (`cart_products`) REFERENCES `CART_PRODUCTS`
 
 ALTER TABLE `CART_PRODUCTS` ADD FOREIGN KEY (`product_id`) REFERENCES `PRODUCTS` (`id`);
 
-ALTER TABLE `PRODUCTS` ADD FOREIGN KEY (`category`) REFERENCES `CATEGORIES` (`id`);
+ALTER TABLE `PRODUCTS` ADD FOREIGN KEY (`add_product`) REFERENCES `ADD_PRODUCT` (`id`);
 
-ALTER TABLE `PRODUCTS` ADD FOREIGN KEY (`size`) REFERENCES `SIZES` (`id`);
+ALTER TABLE `ADD_PRODUCT` ADD FOREIGN KEY (`category`) REFERENCES `CATEGORIES` (`id`);
 
-ALTER TABLE `PRODUCTS` ADD FOREIGN KEY (`state`) REFERENCES `STATES` (`id`);
+ALTER TABLE `ADD_PRODUCT` ADD FOREIGN KEY (`size`) REFERENCES `SIZES` (`id`);
 
-ALTER TABLE `PRODUCTS` ADD FOREIGN KEY (`gender`) REFERENCES `GENDERS` (`id`);
+ALTER TABLE `ADD_PRODUCT` ADD FOREIGN KEY (`state`) REFERENCES `STATES` (`id`);
+
+ALTER TABLE `ADD_PRODUCT` ADD FOREIGN KEY (`gender`) REFERENCES `GENDERS` (`id`);
 
 ALTER TABLE `ORDERS` ADD FOREIGN KEY (`order_created`) REFERENCES `ORDER_CREATED` (`id`);
 

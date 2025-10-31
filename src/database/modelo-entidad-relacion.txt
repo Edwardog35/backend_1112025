@@ -5,6 +5,8 @@ Table USERS {
   role            varchar(30)   [not null]
   login_attempts  int           [not null]
   cart_id         varchar(36)   [Ref: > CARTS.id, not null, unique]
+  created_at      datetime      [not null]
+  updated_at      datetime      [not null]
 }
 
 Table REGISTRED_USER {
@@ -14,8 +16,6 @@ Table REGISTRED_USER {
   phone           varchar(12)   [not null]
   email           varchar(50)   [not null, unique]
   password        varchar(10)   [not null]
-  created_at      datetime      [not null]
-  updated_at      datetime      [not null]
 }
 
 Table CARTS {
@@ -31,18 +31,23 @@ Table CART_PRODUCTS {
 
 Table PRODUCTS {
   id            varchar(36)   [primary key]
+  add_product varchar(36) [Ref: > ADD_PRODUCT.id]
+  available     boolean       [not null]
+  created_at    datetime      [not null]
+  updated_at    datetime      [not null]
+}
+
+Table ADD_PRODUCT {
+  id varchar(36) [primary key]
   name          varchar(30)   [not null]
   description   varchar(100)  [not null]
   category      int   [Ref: > CATEGORIES.id, not null]
   size          int   [Ref: > SIZES.id, not null]
-  quantity      int           [not null]
-  price         int           [not null]
   outstanding   boolean       [not null]
   state         int   [Ref: > STATES.id, not null]
   gender        int   [Ref: > GENDERS.id, not null]
-  available     boolean       [not null]
-  created_at    datetime      [not null]
-  updated_at    datetime      [not null]
+  quantity      int           [not null]
+  price         int           [not null]
 }
 
 Table CATEGORIES {
