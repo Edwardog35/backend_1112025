@@ -9,8 +9,8 @@ import {
 import { CartsService } from 'src/carts/carts.service';
 import CartDto from '../carts/dto/cart.dto';
 import { ProductsService } from 'src/products/products.service';
-import ProductToCart from './dto/productToCart.dto';
-import UpdateProductDto from 'src/products/dto/updateProduct.dto';
+import ProductToCart from './dto/product-to-cart.dto';
+import UpdateProductDto from 'src/products/dto/update-product.dto';
 import { OrdersService } from 'src/orders/orders.service';
 import { CreateOrderDto } from 'src/orders/dto/create-order.dto';
 

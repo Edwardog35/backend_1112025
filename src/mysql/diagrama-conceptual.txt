@@ -1,5 +1,4 @@
 erDiagram
-    User ||--|| Cart : Tiene
-    Product }o--o| Cart : Agrega
-    User ||--o{ Order : Compra
-    Cart ||--o{ Order : Compra
+  USERS  ||--|| CARTS   : "tiene"
+  CARTS  ||--o{ PRODUCTS: "contiene"
+  CARTS  ||--o{ ORDERS  : "origina"

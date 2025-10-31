@@ -6,8 +6,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import ProductDto from './dto/product.dto';
-import CreateProductDto from './dto/createProduct.dto';
-import UpdateProductDto from './dto/updateProduct.dto';
+import CreateProductDto from './dto/create-product.dto';
+import UpdateProductDto from './dto/update-product.dto';
 import { randomUUID } from 'crypto';
 import { ProductDao } from './dao/product.dao';
 
