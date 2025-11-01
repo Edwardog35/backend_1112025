@@ -1,5 +1,5 @@
 
-USE kids4kids;
+
 
 
 INSERT INTO CATEGORIES (id, category) VALUES

@@ -1,5 +1,4 @@
-CREATE DATABASE kids4kids;
-USE kids4kids;
+
 
 CREATE TABLE `USERS` (
   `id` varchar(36) PRIMARY KEY,
