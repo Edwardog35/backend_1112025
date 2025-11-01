@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: kids4kids-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 55225522
+      MYSQL_DATABASE: kids4kids
+    
+    ports:
+    - "3307:3306"
+
+  flyway:
+    image: flyway/flyway:10.20.1-alpine
+    container_name: kids4kids-flyway
+    depends_on:
+      - mysql
+    volumes:
+      - ./src/database/mysql:/flyway/sql
+    environment:
+      FLYWAY_URL: jdbc:mysql://mysql:3306/kids4kids
+      FLYWAY_USER: root
+      FLYWAY_PASSWORD: 55225522
+      FLYWAY_SCHEMAS: kids4kids
+      FLYWAY_CONNECT_RETRIES: 60
+      FLYWAY_DRIVER_PROPERTIES: allowPublicKeyRetrieval=true
+    command: -locations=filesystem:/flyway/sql migrate
+  
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: kids4kids-api
+    depends_on:
+      - flyway
+
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASS: 55225522
+      DB_NAME: kids4kids
+    ports:
+      - "3000:8080"
+
+
